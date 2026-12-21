@@ -1,0 +1,1202 @@
+/* =============================================================
+   VIVER DE IA — Design System
+   White-first · navy + grays + black · glass on light surfaces
+   ============================================================= */
+
+/* Fonts: load via Google Fonts in consuming HTML
+   @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap');
+*/
+
+:root {
+  /* ========== COLORS ========================================== */
+
+  /* Navy — the brand color. Used for primary text and primary surfaces. */
+  --via-navy:        #0A1F3B;   /* primary navy */
+  --via-navy-deep:   #02162A;   /* deep, used for full-bleed dark moments */
+  --via-navy-darker: #010B1A;   /* darkest, footers / borders */
+  --via-blue:        #1E3A5F;   /* mid azul-escuro */
+  --via-blue-soft:   #2A4A6E;   /* hover state on navy / borders on navy */
+
+  /* Data-viz · rampa monocromática de 5 passos com separação REAL de valor
+     (navy → azul-aço → azul-claro). Resolve "cor próxima e escura": cada
+     série/segmento vira um tom nitidamente distinto, sem sair da paleta. */
+  --via-chart-1:     #0A1F3B;   /* navy — anchor, série dominante */
+  --via-chart-2:     #335379;   /* azul-aço escuro */
+  --via-chart-3:     #5E7B9E;   /* azul-aço médio */
+  --via-chart-4:     #93A8C2;   /* azul claro */
+  --via-chart-5:     #C4CFDD;   /* azul-cinza claro */
+  --via-chart-ink:   var(--via-navy);   /* cor primária de dado (linha/barra/funil) · adapta no dark */
+  --via-chart-ink-2: var(--via-blue);   /* fim do gradiente de dado */
+
+  /* Navy transparency stops (for hairlines, hovers, soft surfaces) */
+  --via-navy-80: rgba(10, 31, 59, 0.80);
+  --via-navy-60: rgba(10, 31, 59, 0.60);
+  --via-navy-40: rgba(10, 31, 59, 0.40);
+  --via-navy-30: rgba(10, 31, 59, 0.30);
+  --via-navy-25: rgba(10, 31, 59, 0.25);
+  --via-navy-22: rgba(10, 31, 59, 0.22);
+  --via-navy-20: rgba(10, 31, 59, 0.20);
+  --via-navy-18: rgba(10, 31, 59, 0.18);
+  --via-navy-16: rgba(10, 31, 59, 0.16);
+  --via-navy-14: rgba(10, 31, 59, 0.14);
+  --via-navy-12: rgba(10, 31, 59, 0.12);
+  --via-navy-10: rgba(10, 31, 59, 0.10);
+  --via-navy-08: rgba(10, 31, 59, 0.08);
+  --via-navy-06: rgba(10, 31, 59, 0.06);
+  --via-navy-05: rgba(10, 31, 59, 0.05);
+  --via-navy-04: rgba(10, 31, 59, 0.04);
+  --via-navy-03: rgba(10, 31, 59, 0.03);
+  --via-navy-02: rgba(10, 31, 59, 0.02);
+
+  /* Grayscale — the secondary palette */
+  --via-gray-50:  #F7F8FA;   /* page bg (alt) */
+  --via-gray-100: #F0F2F5;   /* subtle surface */
+  --via-gray-200: #E4E7EC;   /* hairline border */
+  --via-gray-300: #D0D5DD;   /* stronger border */
+  --via-gray-400: #98A2B3;   /* muted text on light */
+  --via-gray-500: #667085;   /* secondary text */
+  --via-gray-600: #475467;   /* tertiary text */
+  --via-gray-700: #344054;   /* body emphasis */
+  --via-gray-800: #1D2939;   /* close to navy */
+  --via-gray-900: #101828;   /* near black */
+
+  /* STAGE · fundo de "palco" (chat, overlay, empty state, streak).
+     ⚠️ BUG CORRIGIDO: estes 3 existiam SÓ em [data-theme="dark"]. No tema
+     CLARO — que é o padrão da casa — o var() ficava vazio e INVALIDAVA a
+     declaração `background` inteira, derrubando junto as camadas de
+     atmosfera. Resultado: palco chapado e, onde o texto era branco por
+     contar com fundo escuro, TEXTO INVISÍVEL (branco no branco).
+     Agora existem nos dois temas. Nunca declare um stage só no dark. */
+  --via-stage-soft: var(--via-gray-200);
+  --via-stage-1:    var(--via-gray-300);
+  --via-stage-2:    var(--via-gray-400);
+
+  --via-black: #000000;
+  --via-white: #FFFFFF;
+
+  /* Page / surface tokens — LIGHT-FIRST */
+  --via-bg:           var(--via-white);
+  --via-bg-2:         var(--via-gray-50);
+  --via-bg-3:         var(--via-gray-100);
+  --via-surface:      var(--via-white);
+  --via-surface-elev: var(--via-white);
+
+  /* Semantic text */
+  --via-text-primary:  var(--via-navy);
+  --via-text-body:     var(--via-gray-700);
+  --via-text-muted:    #4F596B;   /* secondary · passo nítido vs body e vs soft (ladder com range) */
+  --via-text-faint:    var(--via-gray-400);
+  --via-text-inverse:  var(--via-white);
+
+  /* Semantic borders */
+  --via-border-hairline: var(--via-gray-200);
+  --via-border:          rgba(10, 31, 59, 0.16);   /* hairline navy-tint p/ controles (era gray-300 frio) · visível mas glassy */
+  --via-border-soft:     rgba(10, 31, 59, 0.05);  /* hairline frameless (Apple) · 583 usos · a sombra+brilho definem o card */
+  --via-border-strong:   var(--via-navy-40);
+
+  /* Status — desaturated, navy-adjacent */
+  --via-success: #1F8A5B;
+  --via-success-text: #18744C;   /* success como TEXTO (delta, meta batida) · 5,8:1 no branco · o #1F8A5B dá 4,33 */
+  --via-warning: #0A1F3B;
+  --via-danger:  #B83A3A;
+
+  /* ========== EDITORIAL INK SCALE =============================
+     Aliases curtos · 100% mapeados nos CSS dos componentes (700+ usos)
+     Não remover sem migrar todas as referências.
+     ============================================================ */
+  --via-text:        var(--via-gray-700);   /* corpo padrão */
+  --via-text-soft:   #636D80;   /* terciário · um passo mais claro que muted · range, não colapso */
+  --via-ink-2:       #5E6B82;               /* texto secundário editorial · 76+ usos */
+  --via-ink-3:       #525C72;               /* terciário · timestamps · 224 usos · mais legível (era #5F6981) */
+
+  /* ========== ACCENT (navy / cinza · paleta restrita) ==========
+     Paleta canônica VIA: branco · off-white · cinza · azul-escuro · navy · preto.
+     Sem gold/amarelo/dourado em nenhum nível — accent é só intensidade
+     editorial dentro da própria família navy + cinza.
+     ============================================================ */
+  --via-accent:       var(--via-navy);        /* navy primário · CTA · headers fortes */
+  --via-accent-deep:  var(--via-navy-deep);   /* navy mais profundo · gradient stops */
+  --via-accent-soft:  var(--via-gray-300);    /* cinza claro · gradient highlights */
+  --via-accent-warm:  var(--via-navy-deep);   /* alias semântico legado · navy-deep */
+  --via-accent-light: var(--via-gray-300);    /* alias semântico legado · cinza claro */
+
+  /* ========== CORAL (destrutivo only) ========================= */
+  --via-coral:       #B85C5C;               /* destrutivo · cancel · error */
+  --via-coral-dark:  #8C2C2C;               /* destrutivo texto */
+  --via-coral-deep:  #A14848;               /* destrutivo hover */
+
+  /* ========== ALIASES (compat) ================================
+     Aliases curtos pra Geist Display / Mono · 159+ usos
+     ============================================================ */
+  --via-display: var(--via-font-display);
+  --via-mono:    var(--via-font-mono);
+
+  /* ========== BG SOFT (surfaces) ============================== */
+  --via-bg-soft: rgba(10, 31, 59, 0.025);   /* card soft alternate */
+}
+
+/* =============================================================
+   DARK MODE · [data-theme="dark"] no <html>
+   Mantém navy como cor central · troca surfaces white → navy-dark
+   ============================================================= */
+:root[data-theme="dark"] {
+  /* =================================================
+     SURFACES · escala com mais separação entre camadas
+     Tons levemente warm pra não ficar "preto técnico"
+     ================================================= */
+  --via-bg:           #0B1220;    /* canvas principal · warm dark */
+  --via-bg-2:         #131C30;    /* surface alt · separação clara */
+  --via-bg-3:         #1B273F;    /* surface elevated */
+  --via-surface:      #131C30;    /* card base */
+  --via-surface-elev: #1B273F;    /* card elevado · modals/popovers */
+  --via-bg-soft:      rgba(255, 255, 255, 0.04);
+
+  /* =================================================
+     GRAYS CLAROS como SUPERFÍCIE · adaptam no dark
+     Razão: gray-50/100 são usados SÓ como background
+     (0 usos como texto) em ~66 lugares · seções, painéis,
+     command palette, docs, mockups. No dark precisam virar
+     painel escuro sutil, senão viram "mancha clara" (ex: o
+     rodapé que clareava embaixo, o container dos cards da home).
+     gray-200+ NÃO adaptam (são usados como texto claro). */
+  --via-gray-50:  #0F1729;        /* painel sutil · 1 passo acima do canvas */
+  --via-gray-100: #17213A;        /* painel · 2 passos acima */
+  /* STAGE · backdrops/wells/avatares que usam gray-200/300/400 como FUNDO.
+     Não dá pra adaptar gray-200/300/400 direto (são usados como TEXTO claro
+     em contexto escuro). Então: tokens de palco que no light valem o mesmo
+     cinza (no-op) e no dark viram superfície escura. Migração via
+     scripts/fix-stage-bg.mjs (só backgrounds). */
+  --via-stage-soft: #1B273F;      /* era gray-200 (#E4E7EC) */
+  --via-stage-1:    #131C30;      /* era gray-300 (#D0D5DD) */
+  --via-stage-2:    #0B1220;      /* era gray-400 (#98A2B3) */
+
+  /* =================================================
+     TEXT · cores SÓLIDAS (não rgba com opacity)
+     Razão: rgba(white, 0.X) sobre dark = alfa-composted
+     em cinza escurecido, perde contraste WCAG
+     ================================================= */
+  --via-text-primary: #F4F6FA;   /* near-white · headlines, links primários */
+  --via-text-body:    #D0D5DD;   /* gray-300 sólido · body text · WCAG AAA */
+  --via-text-muted:   #AEB8C6;   /* secondary · passa AA mesmo sobre vidro elevado · ainda claramente "quieto" vs body */
+  --via-text-faint:   #9CA5B5;   /* helper · o mais discreto, mas legível sobre vidro */
+  --via-text-inverse: var(--via-navy);
+
+  /* Data-viz dark · rampa clara (visível sobre navy escuro) */
+  --via-chart-1:     #6E8CB4;
+  --via-chart-2:     #8BA3C4;
+  --via-chart-3:     #A8BAD4;
+  --via-chart-4:     #C5D1E2;
+  --via-chart-5:     #E0E7F1;
+  --via-chart-ink:   #9FBDE4;   /* dado em azul claro · legível sobre card escuro */
+  --via-chart-ink-2: #6E8CB4;
+
+  --via-text:      #D0D5DD;
+  --via-text-soft: #AEB8C6;
+  --via-ink-2:     #B4BBC9;
+  --via-ink-3:     #AEB8C6;
+
+  /* =================================================
+     BORDERS · mais visíveis que antes (0.06 → 0.12)
+     ================================================= */
+  --via-border-hairline: rgba(255, 255, 255, 0.10);
+  --via-border:          rgba(255, 255, 255, 0.18);
+  --via-border-soft:     rgba(255, 255, 255, 0.08);
+  --via-border-strong:   rgba(255, 255, 255, 0.30);
+
+  /* =================================================
+     NAVY ALPHAS · TODOS invertidos pra rgba(white, X)
+     Razão: em dark, navy alpha real fica invisível sobre
+     bg dark. Atmospheres radiais, hairlines, backgrounds
+     sutis precisam usar white com mesma intensidade.
+     ================================================= */
+  --via-navy-02: rgba(255, 255, 255, 0.025);
+  --via-navy-03: rgba(255, 255, 255, 0.035);
+  --via-navy-04: rgba(255, 255, 255, 0.045);
+  --via-navy-05: rgba(255, 255, 255, 0.055);
+  --via-navy-06: rgba(255, 255, 255, 0.07);
+  --via-navy-08: rgba(255, 255, 255, 0.09);
+  --via-navy-10: rgba(255, 255, 255, 0.11);
+  --via-navy-12: rgba(255, 255, 255, 0.13);
+  --via-navy-14: rgba(255, 255, 255, 0.15);
+  --via-navy-16: rgba(255, 255, 255, 0.17);
+  --via-navy-18: rgba(255, 255, 255, 0.19);
+  --via-navy-20: rgba(255, 255, 255, 0.22);
+  --via-navy-22: rgba(255, 255, 255, 0.24);
+  --via-navy-25: rgba(255, 255, 255, 0.28);
+  --via-navy-30: rgba(255, 255, 255, 0.32);
+  --via-navy-40: rgba(255, 255, 255, 0.42);
+  --via-navy-60: rgba(255, 255, 255, 0.55);
+  --via-navy-80: rgba(255, 255, 255, 0.72);
+
+  /* SHADOWS · as sombras navy somem no escuro · usar preto com mais opacidade */
+  --via-shadow-xs: 0 1px 2px rgba(0,0,0,0.30);
+  --via-shadow-sm: 0 2px 6px rgba(0,0,0,0.34), 0 1px 2px rgba(0,0,0,0.24);
+  --via-shadow-md: 0 6px 18px rgba(0,0,0,0.42), 0 1px 3px rgba(0,0,0,0.30);
+  --via-shadow-lg: 0 16px 40px rgba(0,0,0,0.52), 0 2px 8px rgba(0,0,0,0.34);
+  --via-shadow-xl: 0 32px 80px rgba(0,0,0,0.62), 0 4px 16px rgba(0,0,0,0.40);
+  --via-shadow-focus: 0 0 0 3px rgba(255,255,255,0.22);
+  /* Tinta de sombra no ESCURO: preta e mais densa — navy sobre navy
+     não produz sombra nenhuma, e token que inverte vira halo branco. */
+  --via-shadow-ink-03: rgba(0, 0, 0, 0.18);
+  --via-shadow-ink-06: rgba(0, 0, 0, 0.26);
+  --via-shadow-ink-08: rgba(0, 0, 0, 0.30);
+  --via-shadow-ink-10: rgba(0, 0, 0, 0.34);
+  --via-shadow-ink-14: rgba(0, 0, 0, 0.40);
+  --via-shadow-ink-20: rgba(0, 0, 0, 0.46);
+  --via-shadow-ink-30: rgba(0, 0, 0, 0.54);
+  --via-shadow-ink-40: rgba(0, 0, 0, 0.62);
+  --via-shadow-ink-60: rgba(0, 0, 0, 0.72);
+
+
+  color-scheme: dark;
+}
+
+/* Light-first também no CSS cru: sem [data-theme], a marca abre CLARA mesmo com o
+   sistema operacional em escuro. Escuro só com data-theme="dark" (botão do usuário ou
+   <ThemeProvider defaultMode="system">). O bloco antigo de prefers-color-scheme virava
+   um escuro PARCIAL (só fundo/texto principal) em quem usava o CSS sem React. */
+
+/* =================================================
+   VIDRO LÍQUIDO · 4 MATERIAIS POR ELEVAÇÃO (rodada 2 · 30/out)
+   =================================================
+   Um material = fill + blur(+saturate) + ring + rim + sombra (+ lift).
+   Use o material da ELEVAÇÃO da peça — nunca blur/opacidade à mão:
+
+     chrome   barra/sidebar/tab bar · translúcido de verdade (o conteúdo
+              passa desfocado por baixo)
+     regular  card/painel no conteúdo · piso de legibilidade pra texto
+     thick    tudo que flutua por cima: Modal, Sheet, Drawer, Popover,
+              menus, listbox, Command, Toast, Tooltip, HoverCard ·
+              piso ≥ .88 branco + tinta navy-02 + grão (nada de cinza-lama)
+     control  pill, botão secundário, input/segmented sobre vidro
+
+   Partes de cada material (--via-material-<nome>-<parte>):
+     -fill    background (gradiente · pode ter várias camadas)
+     -blur    valor de backdrop-filter (-webkit- SEMPRE primeiro)
+     -ring    borda hairline (shorthand de border)
+     -rim     gradiente do ARO especular · pinta num pseudo-elemento
+              mascarado (ver --via-rim-mask): luz forte no canto de cima
+              à esquerda, some no meio da lateral, volta fraca embaixo
+     -shadow  brilho interno no topo + linha de tinta na base + drop
+     -lift    sombra de hover (regular e control)
+
+   ESCURO não inverte o claro: vidro escuro é camada que ESCURECE o fundo
+   (fill navy-tinta .78-.92 + brightness < 1 no blur). É o que dá piso de
+   leitura sobre conteúdo movimentado (antes: branco 2-10% → 1,7:1).
+
+   Os nomes antigos (--via-glass-card, -blur, -bar, -ring, -shadow…) seguem
+   valendo como apelido do material certo — quem copiou este CSS não quebra.
+   ================================================= */
+:root {
+  /* ---- CHROME · header, sidebar, tab bar ---- */
+  --via-material-chrome-fill:   linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.72));
+  --via-material-chrome-blur:   blur(24px) saturate(180%);
+  --via-material-chrome-ring:   0.5px solid rgba(10, 31, 59, 0.10);
+  --via-material-chrome-rim:    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 60%);
+  --via-material-chrome-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 24px -18px var(--via-shadow-ink-20);
+
+  /* ---- REGULAR · card/painel de conteúdo ---- */
+  --via-material-regular-fill:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(240, 244, 250, 0.80) 100%),
+    linear-gradient(rgba(10, 31, 59, 0.02), rgba(10, 31, 59, 0.02));
+  --via-material-regular-blur: blur(24px) saturate(170%);
+  --via-material-regular-ring: 1px solid rgba(10, 31, 59, 0.09);
+  --via-material-regular-rim:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.4) 16%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 66%, rgba(255, 255, 255, 0.3) 100%);
+  --via-material-regular-shadow:
+    inset 0 20px 28px -26px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 var(--via-shadow-ink-06),
+    0 1px 2px var(--via-shadow-ink-06),
+    0 14px 32px -16px var(--via-shadow-ink-20);
+  --via-material-regular-lift:
+    inset 0 20px 28px -26px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 var(--via-shadow-ink-06),
+    0 2px 4px var(--via-shadow-ink-06),
+    0 24px 48px -20px var(--via-shadow-ink-30);
+
+  /* ---- THICK · overlays (piso ≥ .88 + navy-02 + grão) ---- */
+  --via-material-thick-fill:
+    var(--via-grain),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.90) 100%),
+    linear-gradient(rgba(10, 31, 59, 0.02), rgba(10, 31, 59, 0.02));
+  --via-material-thick-blur: blur(32px) saturate(160%);
+  --via-material-thick-ring: 1px solid rgba(10, 31, 59, 0.10);
+  --via-material-thick-rim:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.45) 16%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 66%, rgba(255, 255, 255, 0.35) 100%);
+  --via-material-thick-shadow:
+    inset 0 24px 32px -28px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 var(--via-shadow-ink-06),
+    0 32px 64px -24px var(--via-shadow-ink-30),
+    0 12px 28px -14px var(--via-shadow-ink-14);
+  /* cor sólida equivalente ao thick · peças pequenas demais pra blur
+     (setinha de tooltip/popover) */
+  --via-material-thick-solid: rgba(255, 255, 255, 0.94);
+
+  /* ---- CONTROL · pill, botão secundário, input sobre vidro ---- */
+  --via-material-control-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.72));
+  --via-material-control-blur: blur(12px) saturate(170%);
+  --via-material-control-ring: 1px solid rgba(10, 31, 59, 0.12);
+  --via-material-control-rim:  linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, 0.25));
+  --via-material-control-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 var(--via-shadow-ink-06),
+    0 1px 2px var(--via-shadow-ink-06),
+    0 4px 10px -4px var(--via-shadow-ink-10);
+  --via-material-control-lift:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 var(--via-shadow-ink-06),
+    0 2px 4px var(--via-shadow-ink-06),
+    0 10px 22px -8px var(--via-shadow-ink-20);
+
+  /* ---- PEÇAS COMPARTILHADAS ---- */
+  /* Scrim de overlay · mais leve e mais desfocado (antes .42-.58 navy chapado) */
+  --via-scrim:      radial-gradient(circle at 50% 35%, rgba(10, 31, 59, 0.26), rgba(10, 31, 59, 0.36));
+  --via-scrim-blur: blur(16px) saturate(120%);
+  /* Máscara do aro: pinta só o anel de 1px (padding) do pseudo-elemento.
+     Uso: -webkit-mask: var(--via-rim-mask); -webkit-mask-composite: xor; mask-composite: exclude; */
+  --via-rim-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  /* Reflexo que segue o ponteiro (Button/Card) · só opacity + transform */
+  --via-specular: radial-gradient(closest-side, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  /* Reflexo sobre PREENCHIMENTO ESCURO com rótulo branco (primary navy,
+     accent, destructive coral). O 0.55 acima virava cinza-ardósia embaixo
+     do texto (rótulo branco a 2,6:1). 0.12 é o teto do coral: o rótulo fica
+     em 4,6:1 no ponto mais claro do reflexo. Vale nos dois temas — navy e
+     coral não mudam com o tema. */
+  --via-specular-on-fill: radial-gradient(closest-side, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
+  /* Blur da peça com LENTE (.via-glass--lens) · mais fino que o do material
+     pra refração da borda aparecer; a leitura continua garantida pelo fill */
+  --via-lens-blur: blur(10px) saturate(170%);
+  /* Grão 2-3% · SÓ no material thick (já embutido em -thick-fill) */
+  --via-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .04 0 0 0 0 .12 0 0 0 0 .23 .13 0 0 0 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  /* ---- APELIDOS (nomes antigos → material certo) ---- */
+  --via-glass-card:   var(--via-material-regular-fill);
+  --via-glass-card-2: var(--via-material-chrome-fill);
+  --via-glass-bar:    var(--via-material-chrome-fill);
+
+  /* Superfície branca FIXA · pra peças SOBRE hero navy (navy nos 2 temas)
+     · NÃO adapta · sempre clara porque texto sobre ela é navy.
+     Botão secundário/pill NÃO usam mais isto (viravam laje branca no
+     escuro) — usam --via-material-control-*. */
+  --via-surface-onnavy: linear-gradient(180deg, #FFFFFF 0%, #F5F7FA 100%);
+  /* Edge highlight (a "linha de luz" no topo dos cards glass) · forte em
+     light, sutil em dark · senão vira moldura branca berrante no escuro */
+  --via-edge-hi: rgba(255, 255, 255, 0.95);
+  /* Edge highlight inferior/sutil · 1px de luz na base · quase nulo em dark */
+  --via-edge-lo: rgba(255, 255, 255, 0.4);
+  /* Sheen · o "brilho" branco que desce do topo dos cards glass (::before).
+     Forte em light (vidro pega luz), quase nulo em dark (vidro escuro reflete
+     pouco) · senão o topo do card vira um lavado branco berrante no escuro */
+  --via-glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.6), transparent);
+}
+
+:root[data-theme="dark"] {
+  /* Vidro escuro = camada que ESCURECE · navy-tinta densa + brightness < 1 */
+  --via-material-chrome-fill:   linear-gradient(180deg, rgba(17, 26, 42, 0.84), rgba(11, 18, 32, 0.76));
+  --via-material-chrome-blur:   blur(24px) saturate(140%) brightness(0.8);
+  --via-material-chrome-ring:   0.5px solid rgba(255, 255, 255, 0.08);
+  --via-material-chrome-rim:    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 60%);
+  --via-material-chrome-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px -18px var(--via-shadow-ink-40);
+
+  --via-material-regular-fill: linear-gradient(180deg, rgba(24, 36, 56, 0.80) 0%, rgba(11, 18, 32, 0.86) 100%);
+  --via-material-regular-blur: blur(28px) saturate(130%) brightness(0.75);
+  --via-material-regular-ring: 1px solid rgba(255, 255, 255, 0.08);
+  --via-material-regular-rim:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.12) 16%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 66%, rgba(255, 255, 255, 0.10) 100%);
+  --via-material-regular-shadow:
+    inset 0 20px 28px -26px rgba(255, 255, 255, 0.10),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.30),
+    0 1px 2px var(--via-shadow-ink-10),
+    0 16px 36px -16px var(--via-shadow-ink-40);
+  --via-material-regular-lift:
+    inset 0 20px 28px -26px rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.30),
+    0 2px 4px var(--via-shadow-ink-14),
+    0 28px 56px -20px var(--via-shadow-ink-60);
+
+  --via-material-thick-fill:
+    var(--via-grain),
+    linear-gradient(180deg, rgba(28, 40, 62, 0.88) 0%, rgba(14, 21, 37, 0.92) 100%);
+  --via-material-thick-blur: blur(32px) saturate(130%) brightness(0.7);
+  --via-material-thick-ring: 1px solid rgba(255, 255, 255, 0.10);
+  --via-material-thick-rim:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.14) 16%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 66%, rgba(255, 255, 255, 0.12) 100%);
+  --via-material-thick-shadow:
+    inset 0 24px 32px -28px rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.30),
+    0 32px 64px -24px var(--via-shadow-ink-60),
+    0 12px 28px -14px var(--via-shadow-ink-30);
+  --via-material-thick-solid: rgba(17, 25, 42, 0.95);
+
+  /* Controle escuro de verdade (antes: laje branca fixa no tema escuro) */
+  --via-material-control-fill: linear-gradient(180deg, rgba(46, 60, 86, 0.82), rgba(31, 43, 66, 0.82));
+  --via-material-control-blur: blur(12px) saturate(130%) brightness(0.85);
+  --via-material-control-ring: 1px solid rgba(255, 255, 255, 0.14);
+  --via-material-control-rim:  linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, 0.06));
+  --via-material-control-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 1px 2px var(--via-shadow-ink-20),
+    0 4px 12px -4px var(--via-shadow-ink-30);
+  --via-material-control-lift:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 2px 4px var(--via-shadow-ink-20),
+    0 10px 22px -8px var(--via-shadow-ink-40);
+
+  /* Scrim no escuro é tinta PRETA (navy sobre navy não separa nada) */
+  --via-scrim: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.56));
+  --via-specular: radial-gradient(closest-side, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
+  --via-lens-blur: blur(12px) saturate(130%) brightness(0.75);
+  --via-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .12 0 0 0 -.045'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  /* onnavy NÃO muda · permanece branco mesmo em dark */
+  --via-edge-hi: rgba(255, 255, 255, 0.08);
+  --via-edge-lo: rgba(255, 255, 255, 0.05);
+  --via-glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent);
+  /* accent-warm = alias legado de navy-deep · só usado como COR DE TEXTO (33x,
+     ênfase: keynote, main stage…) · navy-deep não adapta → invisível no dark.
+     Vira texto claro pra continuar legível sobre superfícies escuras. */
+  --via-accent-warm: var(--via-text-primary);
+  /* coral-dark = texto destrutivo/erro (#8C2C2C) · 42 usos como cor de texto
+     sobre fundo coral-tint · escuro demais no dark → coral CLARO legível,
+     mantendo o sinal "erro/destrutivo" */
+  --via-coral-dark: #E89B9B;
+  /* danger (#B83A3A) usado como texto de erro em campos · clareia no dark */
+  --via-danger: #E58A8A;
+  /* success-text · o verde do claro dá 3,9:1 no card escuro → passo claro próprio */
+  --via-success-text: #4FBF8B;
+}
+
+/* =============================================================
+   SYSTEM TOKENS · fora de :root principal pra resolver dependência
+   circular com os media queries acima. Tudo abaixo é base do DS.
+   ============================================================= */
+:root {
+  /* ========== TYPOGRAPHY ====================================== */
+
+  /* Single-family system: Geist (variable sans, Vercel).
+     Same family for display + UI. Geist Mono para código.
+     Italic é synthesized em Geist (não tem italic axis) — contraste
+     editorial vem por peso + cor (não por inclinação). */
+  --via-font-display: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+  --via-font:         'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+  --via-font-mono:    'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Weights */
+  --via-fw-light:    300;
+  --via-fw-regular:  400;
+  --via-fw-medium:   500;
+  --via-fw-semibold: 600;
+  --via-fw-bold:     700;
+  --via-fw-black:    900;
+
+  /* Type scale */
+  --via-fs-hero:    5rem;       /* 80px */
+  --via-fs-display: 3.5rem;     /* 56px */
+  --via-fs-h1:      2.5rem;     /* 40px */
+  --via-fs-h2:      2rem;       /* 32px */
+  --via-fs-h3:      1.5rem;     /* 24px */
+  --via-fs-h4:      1.125rem;   /* 18px */
+  --via-fs-body:    1rem;       /* 16px */
+  --via-fs-sm:      0.875rem;   /* 14px */
+  --via-fs-caption: 0.8125rem;  /* 13px · meta densa / legendas */
+  --via-fs-xs:      0.75rem;    /* 12px */
+  --via-fs-label:   0.6875rem;  /* 11px · canônico (pill/eyebrow) */
+  --via-fs-micro:   0.625rem;   /* 10px · micro-rótulos / kbd / badges */
+
+  /* Letter-spacing buckets — Geist precisa menos tight no display */
+  --via-ls-brand: 0.32em;
+  --via-ls-mark:  0.22em;
+  --via-ls-label: 0.18em;
+  --via-ls-wide:  0.08em;
+  --via-ls-tight: -0.015em;
+  --via-ls-tighter: -0.025em;
+
+  /* Line heights */
+  --via-lh-tight:  1.02;
+  --via-lh-snug:   1.2;
+  --via-lh-normal: 1.5;
+  --via-lh-loose:  1.65;
+
+  /* ========== SPACING · base 4px + half-steps de 2px (conv. Tailwind) ===== */
+  --via-space-0_5: 2px;
+  --via-space-1:   4px;
+  --via-space-1_5: 6px;
+  --via-space-2:   8px;
+  --via-space-2_5: 10px;
+  --via-space-3:   12px;
+  --via-space-3_5: 14px;
+  --via-space-4:   16px;
+  --via-space-4_5: 18px;
+  --via-space-5:   20px;
+  --via-space-5_5: 22px;
+  --via-space-6:   24px;
+  --via-space-7:   28px;
+  --via-space-8:   32px;
+  --via-space-9:   36px;
+  --via-space-10:  40px;
+  --via-space-12:  48px;
+  --via-space-14:  56px;
+  --via-space-16:  64px;
+  --via-space-20:  80px;
+  --via-space-24:  96px;
+  --via-space-32:  128px;
+
+  /* ========== RADII ===========================================
+     Escala generosa (cantos suaves = leitura premium/Apple). Cada degrau
+     é perceptivelmente diferente do vizinho — nada de 14 vs 16 vs 18, que
+     só tira o ritmo. SEMPRE usar o token, nunca px cru.
+       xs  chip/tag minúscula · sm  badge, input pequeno, thumb
+       md  botão, input, card pequeno · lg  CARD PADRÃO
+       xl  card grande, modal, drawer · 2xl painel hero / seção full  */
+  --via-radius-xs:   6px;
+  --via-radius-sm:   10px;
+  --via-radius-md:   14px;
+  --via-radius-lg:   20px;
+  --via-radius-xl:   28px;
+  --via-radius-2xl:  40px;
+  --via-radius-pill: 999px;
+
+  /* ========== TINTA DE SOMBRA · use ISTO em box-shadow ==========
+     ⚠️ A ARMADILHA Nº1 DO DS (139 ocorrências achadas em auditoria):
+     `--via-navy-40`, `--via-edge-hi` e `--via-white` INVERTEM no tema
+     escuro — viram branco. Quem usa esses tokens numa SOMBRA ganha um
+     HALO BRANCO no escuro (medimos glow de 24px em botão, auréola em
+     card, anel branco em avatar). E sombra navy fixa some sobre fundo
+     navy, deixando o elemento sem elevação nenhuma.
+
+     REGRA: em `box-shadow` de elevação, use SEMPRE --via-shadow-ink-*.
+     Ele já é navy no claro e PRETO no escuro (sombra no escuro precisa
+     ser mais densa pra existir). Nunca --via-navy-* numa sombra.
+
+     Exceção legítima: `inset 0 1px 0 var(--via-edge-hi)` — a linha de
+     luz no topo do vidro. Ali o branco é o efeito desejado. */
+  --via-shadow-ink-03: rgba(10, 31, 59, 0.03);
+  --via-shadow-ink-06: rgba(10, 31, 59, 0.06);
+  --via-shadow-ink-08: rgba(10, 31, 59, 0.08);
+  --via-shadow-ink-10: rgba(10, 31, 59, 0.10);
+  --via-shadow-ink-14: rgba(10, 31, 59, 0.14);
+  --via-shadow-ink-20: rgba(10, 31, 59, 0.20);
+  --via-shadow-ink-30: rgba(10, 31, 59, 0.30);
+  --via-shadow-ink-40: rgba(10, 31, 59, 0.40);
+  --via-shadow-ink-60: rgba(10, 31, 59, 0.60);
+
+  /* ========== DATAVIZ · paleta de série (VALIDADA por script) ===
+     Regra desta marca: a paleta é navy-only, o que torna gráfico
+     multi-série por COR matematicamente impossível — medido, não
+     achismo. Validador (CVD/contraste/ΔE) reprovou toda tentativa
+     de 3+ séries na família fria: azul×petróleo dá ΔE 4.9 pra
+     deuteranopia (indistinguível). O que PASSOU em todos os checks:
+     o par abaixo, no claro.
+
+     COMO USAR — a regra que evita gráfico ilegível:
+       1 série   → --via-data-1 (ou o navy da marca). Sem legenda:
+                   o título já nomeia a série.
+       2 séries  → --via-data-1 + --via-data-2 e SEMPRE um segundo
+                   canal além da cor (tracejado/textura/marcador) +
+                   rótulo direto. Assim funciona no dark e pra CVD.
+       3+ séries → NÃO invente uma 3ª cor. Use small multiples (um
+                   gráfico por série) ou agrupe o resto em "Outros".
+     Status (bom/atenção/crítico) é reservado — NUNCA vira série. */
+  --via-data-1:      #2E6FC4;   /* série primária · passou light */
+  --via-data-2:      #7FB0EE;   /* série secundária · exige 2º canal */
+  --via-data-1-dark: #5C9BEA;   /* passo próprio do dark, não flip */
+  --via-data-2-dark: #2E6FC4;
+  --via-data-grid:   var(--via-navy-08);   /* grade recessiva */
+  --via-data-axis:   var(--via-navy-20);   /* linha de base/eixo */
+  --via-data-ink:    var(--via-text-muted);/* rótulo de eixo — texto usa token de TEXTO, nunca a cor da série */
+
+  /* ========== LIQUID GLASS · apelidos das receitas antigas ======
+     Os nomes de antes continuam funcionando, agora apontando pro material
+     certo (ver "4 MATERIAIS POR ELEVAÇÃO" acima). Peça nova: use direto
+     --via-material-<chrome|regular|thick|control>-*.
+     Vidro só "aparece" com algo atrás pra desfocar — sobre fundo
+     atmosférico/escuro/conteúdo rolando. Sobre branco liso ele some. */
+  --via-glass-blur:        var(--via-material-regular-blur);
+  --via-glass-blur-bar:    var(--via-material-chrome-blur);
+  --via-glass-ring:        var(--via-material-regular-ring);
+  --via-glass-shadow:      var(--via-material-regular-shadow);
+  --via-glass-shadow-lift: var(--via-material-regular-lift);
+
+  /* ========== BORDERS ========================================= */
+  --via-border-fine:   0.5px solid var(--via-border-hairline);
+  --via-border-1:      1px solid var(--via-border);
+
+  /* ========== SHADOWS ========================================= */
+  /* Navy-tinted, gentle. The brand never uses gray-black shadows. */
+  --via-shadow-xs: 0 1px 2px rgba(10,31,59,0.04);
+  --via-shadow-sm: 0 2px 6px rgba(10,31,59,0.05), 0 1px 2px rgba(10,31,59,0.03);
+  --via-shadow-md: 0 6px 18px rgba(10,31,59,0.07), 0 1px 3px rgba(10,31,59,0.04);
+  --via-shadow-lg: 0 16px 40px rgba(10,31,59,0.10), 0 2px 8px rgba(10,31,59,0.05);
+  --via-shadow-xl: 0 32px 80px rgba(10,31,59,0.14), 0 4px 16px rgba(10,31,59,0.06);
+
+  /* Glass-specific shadow: inner highlight + soft outer drop */
+  --via-shadow-glass-light:
+    inset 0 1px 0 rgba(255,255,255,0.95),
+    inset 0 -1px 0 rgba(255,255,255,0.30),
+    0 12px 32px rgba(10,31,59,0.08),
+    0 2px 8px rgba(10,31,59,0.04);
+
+  --via-shadow-glass-dark:
+    inset 0 1px 0 rgba(255,255,255,0.25),
+    inset 0 -1px 0 rgba(255,255,255,0.06),
+    0 16px 40px rgba(0,0,0,0.30),
+    0 4px 12px rgba(0,0,0,0.15);
+
+  --via-shadow-focus: 0 0 0 3px rgba(10,31,59,0.15);
+
+  /* ========== FOCO =============================================
+     Anel de teclado (:focus-visible) · regra única no fim deste arquivo.
+     É OUTLINE: segue o raio da peça, não briga com a sombra dela e
+     sobrevive ao alto contraste. A cor adapta sozinha (navy-60 vira
+     branco 55% no escuro): 4,4:1 sobre o branco, 6:1 sobre o fundo escuro.
+     Sobre superfície navy fixa (.via-mesh-navy, .via-glass-dark,
+     [data-on-dark]) troca pra --via-focus-color-on-dark. Anel que
+     precisa ficar DENTRO da peça
+     (item de menu, linha de tabela) usa offset negativo:
+     calc(-1 * var(--via-focus-width)). */
+  --via-focus-color:         var(--via-navy-60);
+  --via-focus-color-on-dark: var(--via-white);
+  --via-focus-width:         2px;
+  --via-focus-offset:        2px;
+
+  /* ========== BLUR =========================================== */
+  --via-blur-sm: blur(8px)  saturate(140%);
+  --via-blur-md: blur(16px) saturate(160%);
+  --via-blur-lg: blur(28px) saturate(180%);
+  --via-blur-xl: blur(48px) saturate(180%);
+
+  /* ========== MOTION ==========================================
+     Escala por PAPEL. Cinco durações, uma por tipo de gesto; a SAÍDA usa
+     o degrau de baixo (~0,65–0,75× da entrada) — sair é mais rápido que
+     chegar. Três curvas: enter desacelera, exit acelera, snap responde.
+     Overshoot só na marca de um controle (check, radio, switch).
+     Mola de verdade (velocidade, interrupção, gesto) mora em JS
+     (src/lib/_shared/spring.ts · presets SPRING por papel); aqui ela vem
+     aproximada em linear() pra transição de CSS.
+     ============================================================ */
+  --via-dur-press:   100ms;   /* apertar · resposta no pointer-down (WWDC: instantânea) */
+  --via-dur-quick:   160ms;   /* hover, cor, borda · menu/tooltip entrando · saída de base */
+  --via-dur-base:    220ms;   /* modal, popover, aba, acordeão, toast · saída de panel */
+  --via-dur-panel:   320ms;   /* painel grande, deslize de conteúdo · saída de page */
+  --via-dur-page:    400ms;   /* rota, troca de contexto */
+  --via-dur:         var(--via-dur-base);   /* apelido histórico (= base) */
+
+  --via-ease-enter:  cubic-bezier(0.16, 1, 0.3, 1);    /* chega rápido e assenta · tudo que ENTRA */
+  --via-ease-exit:   cubic-bezier(0.4, 0, 1, 1);       /* acelera pra fora · tudo que SAI */
+  --via-ease-snap:   cubic-bezier(0.2, 0.7, 0.2, 1);   /* resposta de interação · hover, press, troca de estado */
+
+  /* Molas em linear() · geradas pela mesma física do spring.ts */
+  /* smooth · damping 1.0 · response .35 — move sem quicar (use com --via-dur-page) */
+  --via-spring-smooth: linear(0, 0.021 2.7%, 0.082 5.8%, 0.453 19%, 0.62 26.1%, 0.744 33.1%, 0.837 40.6%, 0.912 50.4%, 0.959 62.3%, 0.985 77.5%, 1);
+  /* bounce · damping .6 · response .3 — ~9% de overshoot · SÓ check/radio/switch */
+  --via-spring-bounce: linear(0, 0.032 2.5%, 0.124 5.4%, 0.648 16.2%, 0.849 21.1%, 0.984 26%, 1.063 31.1%, 1.088 34.9%, 1.093 39%, 1.019 57.8%, 0.998 66.2%, 0.991 76.6%, 1);
+
+  /* Distância de uma camada que entra/sai (menu, modal, toast). Em
+     reduced-motion viram neutras: sobra só o crossfade de opacidade. */
+  --via-enter-scale: 0.97;
+  --via-enter-shift: 8px;
+
+  /* Apertar (:active) · quanto a peça afunda, em --via-dur-press.
+     O que se sente é o deslocamento em px, não a fração: 0.98 move 2–8px
+     num botão ou card, mas some numa caixa de 18px. Por isso o degrau
+     -sm, só pra controle compacto (até ~40px): marca de checkbox, radio
+     e switch, célula de calendário, página da paginação, nó do stepper,
+     seta redonda de carrossel. */
+  --via-press-scale:    0.98;
+  --via-press-scale-sm: 0.94;
+
+  /* Apelidos históricos · apontam pra escala nova (não use em código novo) */
+  --via-ease:        var(--via-ease-snap);
+  --via-ease-out:    var(--via-ease-enter);
+  --via-ease-spring: var(--via-spring-bounce);
+  --via-t-fast:      var(--via-dur-quick) var(--via-ease-snap);
+  --via-t:           var(--via-dur-quick) var(--via-ease-snap);
+  --via-t-slow:      var(--via-dur-panel) var(--via-ease-enter);
+
+  /* ========== LAYOUT ========================================== */
+  --via-container: 1280px;
+  --via-content:   760px;
+  --via-narrow:    560px;
+
+  /* ========== CAMADAS (z-index) ================================
+     Tudo que flutua (modal, drawer, menus, listas, tooltip) vai num portal
+     no <body>. No mesmo nível, quem abriu por último fica por cima (ordem
+     no DOM) — por isso overlay e modal empatam: um Sheet aberto de dentro
+     de um Modal (e vice-versa) sobe sozinho. Menus/listas/popovers abrem
+     DE DENTRO de diálogos, então ficam acima deles.
+     ============================================================ */
+  --via-z-sticky:   100;    /* barra/cabeçalho fixo da página */
+  --via-z-overlay:  1000;   /* Drawer, Sheet · painel com scrim */
+  --via-z-modal:    1000;   /* Modal, Command, Lightbox */
+  --via-z-dropdown: 1100;   /* Select, MultiSelect, Combobox, DropdownMenu, ContextMenu, DatePicker */
+  --via-z-popover:  1100;   /* Popover, HoverCard */
+  --via-z-toast:    1200;
+  --via-z-tooltip:  1300;
+
+  /* ========== SIGNATURE ATMOSPHERES =========================== */
+  /* Mesh light — base cinza-azulada com 4 stops de cor navy */
+  --via-mesh-light:
+    radial-gradient(ellipse 60% 70% at 12% 0%,  rgba(30,58,95,0.28) 0%,  transparent 55%),
+    radial-gradient(ellipse 50% 60% at 95% 8%,  rgba(46,76,118,0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 80% at 100% 100%, rgba(10,31,59,0.30) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 5% 100%, rgba(30,58,95,0.18) 0%, transparent 55%),
+    linear-gradient(135deg, #CCD4DD 0%, #A7B2C0 100%);
+
+  /* Mesh navy — fundo dark dramático com glow azul */
+  --via-mesh-navy:
+    radial-gradient(ellipse 60% 70% at 12% 0%,  rgba(46,76,118,0.55) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 95% 8%,  rgba(30,58,95,0.50)  0%, transparent 60%),
+    radial-gradient(ellipse 70% 80% at 100% 100%, rgba(2,22,42,0.85) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 5% 100%, rgba(46,76,118,0.40) 0%, transparent 55%),
+    linear-gradient(135deg, #0A1F3B 0%, #02162A 100%);
+
+  /* Noise texture: data-URI SVG turbulence em 4% opacity */
+  --via-noise:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.12 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
+
+  /* Glow navy — aura sutil pra elementos navy sólidos */
+  --via-glow-navy:
+    0 0 0 1px rgba(10,31,59,0.05),
+    0 8px 24px rgba(10,31,59,0.20),
+    0 16px 48px rgba(10,31,59,0.14);
+
+  --via-glow-navy-strong:
+    0 0 0 1px rgba(10,31,59,0.10),
+    0 16px 48px rgba(10,31,59,0.30),
+    0 32px 80px rgba(10,31,59,0.20);
+}
+
+/* =============================================================
+   SIGNATURE UTILITIES
+   ============================================================= */
+
+/* Atmosphere wrappers — drop on any container */
+.via-mesh-light {
+  background: var(--via-mesh-light);
+  position: relative;
+}
+.via-mesh-navy {
+  background: var(--via-mesh-navy);
+  color: var(--via-white);
+  position: relative;
+}
+
+/* Noise overlay — add on top of any mesh */
+.via-noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--via-noise);
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* =============================================================
+   BASE
+   ============================================================= */
+
+html { font-size: var(--via-fs-body); -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--via-font);
+  font-weight: var(--via-fw-regular);
+  font-size: var(--via-fs-body);
+  line-height: var(--via-lh-loose);
+  color: var(--via-text-body);
+  background: var(--via-bg);
+}
+
+/* Headings · color usa :where() pra ter specificity ZERO.
+   Qualquer container com `color: #fff` (cards navy escuros, glass dark, etc)
+   sobrescreve sem precisar de override por classe — o color herda da cadeia. */
+:where(h1, h2, h3, h4) { color: var(--via-text-primary); }
+h1, h2, h3, h4 { margin: 0; }
+/* Quebra de linha · título equilibra as linhas (nada de palavra sozinha na
+   última), texto corrido evita a órfã. Só o ESTILO da quebra (longhand):
+   o shorthand text-wrap também liga a quebra e desfaria um nowrap herdado. */
+h1, h2, h3, h4, .via-hero, .via-display { text-wrap-style: balance; }
+p, li, blockquote, figcaption { text-wrap-style: pretty; }
+h1 { font-family: var(--via-font-display); font-weight: var(--via-fw-medium); font-size: var(--via-fs-h1); line-height: var(--via-lh-tight); letter-spacing: var(--via-ls-tighter); }
+h2 { font-family: var(--via-font-display); font-weight: var(--via-fw-medium); font-size: var(--via-fs-h2); line-height: var(--via-lh-snug);  letter-spacing: var(--via-ls-tighter); }
+h3 { font-family: var(--via-font); font-weight: var(--via-fw-semibold); font-size: var(--via-fs-h3); line-height: var(--via-lh-snug); letter-spacing: var(--via-ls-tight); }
+h4 { font-family: var(--via-font); font-weight: var(--via-fw-semibold); font-size: var(--via-fs-h4); }
+
+/* Cards/heroes em superfície navy escura — herdam color pra ficarem brancos.
+   Resolve bug onde `h1,h2,h3,h4 { color: var(--via-text-primary) }` global
+   sobrescrevia `color: #fff` setado no container ancestral.
+
+   Cobre: .via-mesh-navy · .via-glass-dark · [data-on-dark] (utility opt-in)
+   e cards específicos que usam fundo navy direto (sem class semântica). */
+.via-mesh-navy h1, .via-mesh-navy h2, .via-mesh-navy h3, .via-mesh-navy h4,
+.via-glass-dark h1, .via-glass-dark h2, .via-glass-dark h3, .via-glass-dark h4,
+[data-on-dark] h1, [data-on-dark] h2, [data-on-dark] h3, [data-on-dark] h4,
+.vds-bs-promise h1, .vds-bs-promise h2, .vds-bs-promise h3, .vds-bs-promise h4 {
+  color: inherit;
+}
+
+/* ===============================================================
+   FIX SISTÊMICO · gradient text em containers escuros
+   ===============================================================
+   Quando um <em> dentro de h1-h4 está em container escuro (mesh navy,
+   glass dark, on-dark, ou cards navy customizados), o gradient navy→
+   navy-deep com -webkit-text-fill-color: transparent fica INVISÍVEL
+   (texto escuro sobre fundo escuro).
+
+   Solução: dentro desses containers, qualquer `em` ganha gradient
+   white→gray-200 que contrasta corretamente. Specificity alta (3 níveis)
+   pra sobrescrever a regra do componente.
+   =============================================================== */
+.via-mesh-navy :is(h1, h2, h3, h4) em,
+.via-glass-dark :is(h1, h2, h3, h4) em,
+[data-on-dark] :is(h1, h2, h3, h4) em,
+.vds-bs-promise :is(h1, h2, h3, h4) em,
+.vds-cnx-offer.featured :is(h1, h2, h3, h4) em,
+.vds-wiz-aside :is(h1, h2, h3, h4) em,
+.vds-st-overview :is(h1, h2, h3, h4) em,
+.vds-faq-contact :is(h1, h2, h3, h4) em,
+.vds-auth-card :is(h1, h2, h3, h4) em,
+.vds-auth-card-2fa :is(h1, h2, h3, h4) em,
+.vds-live-hero :is(h1, h2, h3, h4) em,
+.vds-mm :is(h1, h2, h3, h4) em {
+  background: linear-gradient(135deg, var(--via-white) 0%, rgba(255, 255, 255, 0.78) 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: var(--via-white); /* fallback se gradient não suportado */
+}
+
+/* ── Fix sistêmico · clip do glifo itálico em gradient-text ──────────────
+   `background-clip: text` pinta o gradiente só dentro da caixa inline do <em>.
+   O glifo itálico inclina pra direita e seu traço final ("o", "t", "s"…)
+   ultrapassa a borda da caixa em ~3–6px — região que o gradiente não pinta,
+   então o último glifo aparece cortado. (Palavras terminadas em "." não mostram
+   o bug: o ponto ocupa essa folga.) padding-right estende a caixa de pintura
+   pra cobrir o overhang; margin-right negativo cancela 100% do deslocamento de
+   layout (medido: texto seguinte move 0px). No-op visual em <em> sem gradiente. */
+:is(h1, h2, h3, h4, h5) em,
+:is(h1, h2, h3, h4, h5) i {
+  padding-right: 0.16em;
+  margin-right: -0.16em;
+}
+
+
+p { margin: 0; }
+em { font-style: normal; } /* zero itálico · ênfase = peso + cor (Geist não tem itálico de verdade) */
+a { color: var(--via-navy); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* link em texto corrido = sublinhado (WCAG 1.4.1 · cor não pode ser o único sinal).
+   Só <a> SEM classe dentro de <p> · nav, botão, card e pill-link têm classe e
+   ficam como estão. :where() deixa o peso igual ao de `a` → qualquer regra com
+   classe ainda decide. Traço fino + afastado; no hover ganha a cor do texto. */
+:where(p) a:where(:not([class])) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--via-navy-40);
+  text-underline-offset: 0.2em;
+}
+/* mesmo peso de a:hover e vem depois → o shorthand dele não apaga o traço fino */
+:where(p) a:where(:not([class])):hover {
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+}
+/* links crus (sem classe) · navy some no dark → azul claro legível */
+[data-theme="dark"] a:not([class]) { color: #8FB8F6; }
+
+/* ANEL DE FOCO · só teclado · tokens --via-focus-* (bloco FOCO acima).
+   Vale pra tudo que recebe foco (lib, site, HTML cru); peça que precisa de
+   anel próprio (marca de checkbox, item de menu) escreve o seu com os
+   mesmos tokens e ganha na especificidade. */
+:focus-visible {
+  outline: var(--via-focus-width) solid var(--via-focus-color);
+  outline-offset: var(--via-focus-offset);
+}
+/* Sobre superfície navy fixa (nos 2 temas) o anel acende em branco */
+.via-mesh-navy, .via-glass-dark, .via-on-dark, [data-on-dark] {
+  --via-focus-color: var(--via-focus-color-on-dark);
+}
+/* Alto contraste do sistema: o anel usa a cor de texto do sistema */
+@media (forced-colors: active) {
+  :root, .via-mesh-navy, .via-glass-dark, .via-on-dark, [data-on-dark] {
+    --via-focus-color: CanvasText;
+  }
+  :focus-visible { outline-color: CanvasText; }
+}
+
+/* =============================================================
+   GLASS — light-first
+   ============================================================= */
+
+/* Utilitários de vidro pra HTML cru · cada um é UM dos 4 materiais (antes:
+   receita própria 16px/160% + borda branca 80%, paralela aos tokens).
+     .via-glass         regular · card/painel
+     .via-glass-strong  thick   · overlay, hero sobre fotografia
+     .via-glass-dark    vidro escuro FIXO (momento navy full-bleed, 2 temas)
+     .via-liquid        control · pílula de status/announcement */
+.via-glass {
+  --via-rim: var(--via-material-regular-rim);
+  background: var(--via-material-regular-fill);
+  -webkit-backdrop-filter: var(--via-material-regular-blur);
+  backdrop-filter: var(--via-material-regular-blur);
+  border: var(--via-material-regular-ring);
+  border-radius: var(--via-radius-lg);
+  box-shadow: var(--via-material-regular-shadow);
+}
+
+.via-glass-strong {
+  --via-rim: var(--via-material-thick-rim);
+  background: var(--via-material-thick-fill);
+  -webkit-backdrop-filter: var(--via-material-thick-blur);
+  backdrop-filter: var(--via-material-thick-blur);
+  border: var(--via-material-thick-ring);
+  border-radius: var(--via-radius-lg);
+  box-shadow: var(--via-material-thick-shadow);
+}
+
+/* Momento navy (footer, CTA full-bleed) · escuro nos 2 temas, então pina o
+   próprio material escuro (camada que escurece + brightness) em vez de herdar */
+.via-glass-dark {
+  --via-rim: linear-gradient(155deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 16%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 66%, rgba(255, 255, 255, 0.10) 100%);
+  background: linear-gradient(180deg, rgba(24, 36, 56, 0.62) 0%, rgba(11, 18, 32, 0.72) 100%);
+  -webkit-backdrop-filter: blur(28px) saturate(130%) brightness(0.8);
+  backdrop-filter: blur(28px) saturate(130%) brightness(0.8);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: var(--via-radius-lg);
+  box-shadow: var(--via-shadow-glass-dark);
+  color: var(--via-white);
+}
+
+.via-liquid {
+  --via-rim: var(--via-material-control-rim);
+  background: var(--via-material-control-fill);
+  -webkit-backdrop-filter: var(--via-material-control-blur);
+  backdrop-filter: var(--via-material-control-blur);
+  border: var(--via-material-control-ring);
+  border-radius: var(--via-radius-pill);
+  box-shadow: var(--via-material-control-shadow);
+}
+
+/* ARO ESPECULAR · gradiente num pseudo-elemento mascarado no anel de 1px
+   (luz forte no canto de cima à esquerda → some no meio → volta fraca na base).
+   :where() = especificidade zero: position de quem usa (sticky, fixed) vence. */
+:where(.via-glass, .via-glass-strong, .via-glass-dark, .via-liquid) { position: relative; }
+:is(.via-glass, .via-glass-strong, .via-glass-dark, .via-liquid)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--via-rim);
+  -webkit-mask: var(--via-rim-mask);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* LENTE (opt-in · só Chromium) · refração SVG na borda do vidro.
+   enableGlassLens() (lib) testa o suporte, injeta o filtro #via-lens e liga
+   .via-lens-on no <html>. Sem isso — Safari, Firefox, menos transparência —
+   fica o blur normal do material. Com lente o blur afina (--via-lens-blur)
+   pra a refração da borda aparecer; o fill do material segura a leitura.
+   Barra: --via-lens: url(#via-lens-bar) (só dobra em y) e, se quiser o blur
+   cheio, --via-lens-base: var(--via-material-chrome-blur).
+   Só 1-2 peças-assinatura por tela: é caro e chama atenção. */
+.via-lens-on .via-glass--lens {
+  backdrop-filter: var(--via-lens, url(#via-lens)) var(--via-lens-base, var(--via-lens-blur));
+}
+
+/* .vds-onlight · superfície SEMPRE clara (demos de vidro claro, peças que
+   mostram fundo branco de propósito) · re-pina o texto pra escuro nos 2 temas
+   senão o texto claro do dark fica branco-no-branco. */
+.vds-onlight {
+  --via-text-primary: var(--via-navy);
+  --via-text-body: var(--via-gray-700);
+  --via-text-muted: var(--via-gray-500);
+  --via-text-soft: var(--via-gray-500);
+  --via-text-faint: var(--via-gray-400);
+}
+
+/* =============================================================
+   SURFACES
+   ============================================================= */
+
+.via-surface {
+  background: var(--via-surface);
+  border: var(--via-border-fine);
+  border-radius: var(--via-radius-md);
+}
+
+/* :where() = especificidade zero: o utilitário serve HTML cru, mas nunca vence a
+   variante do <Card> da lib (antes, conforme a ordem de carga, pintava o
+   variant="glass" de branco — laje branca no escuro). Superfície semântica
+   pra o escuro se resolver sozinho. */
+:where(.via-card) {
+  background: var(--via-surface);
+  border: var(--via-border-fine);
+  border-radius: var(--via-radius-lg);
+  box-shadow: var(--via-shadow-sm);
+  padding: var(--via-space-6);
+}
+
+:where(.via-card-dark) {
+  background: var(--via-navy);
+  border-radius: var(--via-radius-lg);
+  padding: var(--via-space-6);
+  color: var(--via-white);
+}
+
+/* =============================================================
+   TYPE UTILITIES
+   ============================================================= */
+
+.via-hero {
+  font-family: var(--via-font-display);
+  font-size: clamp(2.5rem, 6vw, var(--via-fs-hero));
+  font-weight: var(--via-fw-medium);
+  line-height: var(--via-lh-tight);
+  letter-spacing: var(--via-ls-tighter);
+  color: var(--via-text-primary);
+}
+
+.via-display {
+  font-family: var(--via-font-display);
+  font-size: clamp(2rem, 4.5vw, var(--via-fs-display));
+  font-weight: var(--via-fw-medium);
+  line-height: var(--via-lh-tight);
+  letter-spacing: var(--via-ls-tighter);
+  color: var(--via-text-primary);
+}
+
+.via-label {
+  font-family: var(--via-font);
+  font-size: var(--via-fs-label);
+  font-weight: var(--via-fw-semibold);
+  letter-spacing: var(--via-ls-label);
+  text-transform: uppercase;
+  color: var(--via-text-muted);
+}
+
+.via-wordmark {
+  font-family: var(--via-font);
+  font-weight: var(--via-fw-light);
+  letter-spacing: var(--via-ls-brand);
+  text-transform: uppercase;
+  color: currentColor;
+}
+
+/* =============================================================
+   ACESSIBILIDADE · prefers-reduced-motion
+   Reduzir movimento ≠ matar tudo (HIG): deslocamento e escala somem,
+   o crossfade curto fica — sem ele a camada "pisca" e o olho perde
+   de onde veio a mudança.
+   - As distâncias de entrada viram neutras (sobra só opacidade).
+   - Rede de segurança: zera animação/transição de QUALQUER elemento…
+   - …menos as camadas do DS com fase de presença ([data-state]): elas
+     já trocam movimento por fade no próprio CSS e precisam da duração.
+   ============================================================= */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --via-enter-scale: 1;
+    --via-enter-shift: 0px;
+    --via-press-scale: 1;
+    --via-press-scale-sm: 1;
+  }
+  /* :where() zera a especificidade: o !important de um componente
+     (ex.: Progress que mantém um deslize curto) continua vencendo */
+  :where(*:not(:is([class^='via-'], [class*=' via-'])[data-state])),
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* view transitions (rota, tema) viram troca seca */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* =============================================================
+   TROCA DE TEMA · sem rasgo
+   Durante a troca (classe posta por withViewTransition), nenhuma
+   transição por elemento roda — senão 180 elementos trocam de cor em
+   tempos diferentes e o texto fica escuro sobre escuro por um instante.
+   Com View Transitions a página inteira faz crossfade; sem, troca seca.
+   ============================================================= */
+:root.via-theme-swap *,
+:root.via-theme-swap *::before,
+:root.via-theme-swap *::after {
+  transition: none !important;
+}
+:root.via-theme-swap::view-transition-old(root),
+:root.via-theme-swap::view-transition-new(root) {
+  animation-duration: var(--via-dur-base);
+  animation-timing-function: var(--via-ease-snap);
+}
+
+/* =============================================================
+   ACESSIBILIDADE DE MATERIAL · prefers-reduced-transparency +
+   prefers-contrast (HIG/WWDC: material translúcido vira sólido
+   quando o usuário pede). O DS inteiro bebe destes tokens, então
+   a curva fecha aqui — nenhum componente precisa saber disso.
+   ============================================================= */
+@media (prefers-reduced-transparency: reduce) {
+  /* os 4 materiais viram superfície sólida, sem blur e sem grão · os
+     apelidos antigos (--via-glass-*) seguem junto porque apontam pra eles */
+  :root,
+  :root[data-theme='dark'] {
+    --via-material-chrome-fill: var(--via-surface);
+    --via-material-regular-fill: var(--via-surface);
+    --via-material-thick-fill: var(--via-surface-elev);
+    --via-material-thick-solid: var(--via-surface-elev);
+    --via-material-control-fill: var(--via-surface);
+    --via-material-chrome-blur: none;
+    --via-material-regular-blur: none;
+    --via-material-thick-blur: none;
+    --via-material-control-blur: none;
+    --via-scrim: rgba(10, 31, 59, 0.5);
+    --via-scrim-blur: none;
+    --via-lens-blur: none;
+  }
+  :root[data-theme='dark'] {
+    --via-scrim: rgba(0, 0, 0, 0.62);
+  }
+  /* único vidro com valor próprio (momento navy fixo) */
+  .via-glass-dark {
+    background: var(--via-navy-deep);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --via-border-soft: rgba(10, 31, 59, 0.4);
+    --via-material-chrome-ring: 1px solid rgba(10, 31, 59, 0.4);
+    --via-material-regular-ring: 1px solid rgba(10, 31, 59, 0.4);
+    --via-material-thick-ring: 1px solid rgba(10, 31, 59, 0.4);
+    --via-material-control-ring: 1px solid rgba(10, 31, 59, 0.4);
+  }
+  :root[data-theme='dark'] {
+    --via-border-soft: rgba(255, 255, 255, 0.45);
+    --via-material-chrome-ring: 1px solid rgba(255, 255, 255, 0.45);
+    --via-material-regular-ring: 1px solid rgba(255, 255, 255, 0.45);
+    --via-material-thick-ring: 1px solid rgba(255, 255, 255, 0.45);
+    --via-material-control-ring: 1px solid rgba(255, 255, 255, 0.45);
+  }
+  /* superfície sólida + borda definida — vidro decorativo não pode custar
+     legibilidade */
+  :root,
+  :root[data-theme='dark'] {
+    --via-material-chrome-fill: var(--via-surface);
+    --via-material-regular-fill: var(--via-surface);
+    --via-material-thick-fill: var(--via-surface-elev);
+    --via-material-control-fill: var(--via-surface);
+  }
+}

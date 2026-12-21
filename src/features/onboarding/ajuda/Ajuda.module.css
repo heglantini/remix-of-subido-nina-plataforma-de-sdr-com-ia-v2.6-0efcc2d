@@ -1,0 +1,422 @@
+/* =============================================================================
+   A Nina de ajuda no onboarding: o que as quatro variações têm em comum.
+   - a camada (fixa, por cima do palco e da barra de etapas, abaixo do símbolo em voo);
+   - o gatilho: o mesmo botão do canto da plataforma (`.gatilho` do Plataforma.module.css), com o
+     símbolo de 52 px no canto de baixo, à esquerda;
+   - o balão: a mesma fala do tour da plataforma (`.balao`), ancorada no símbolo.
+   ============================================================================= */
+
+.camada {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  /* o canto onde ela mora: o mesmo da plataforma (16 px), com a folga da barra do iPhone */
+  --aj-canto: 16px;
+  --aj-pe: max(16px, env(safe-area-inset-bottom));
+  --aj-lado: 52px;
+}
+
+/* a folga no fim da página (só no celular): em fluxo, depois do palco */
+.folga {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .folga {
+    display: block;
+    flex: none;
+    height: var(--sb-esp-6);
+  }
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- o gatilho: só o símbolo, no canto ---------- */
+
+.gatilho {
+  position: fixed;
+  left: var(--aj-canto);
+  bottom: var(--aj-pe);
+  display: grid;
+  place-items: center;
+  width: var(--aj-lado);
+  height: var(--aj-lado);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: gatilho-entra var(--via-dur-page) var(--via-ease-enter) 0.5s both;
+}
+
+.gatilho[data-sem-entrada] {
+  animation: none;
+}
+
+/* fora de cena (ela está no palco ou em voo), mas no lugar: é dele que se mede o canto */
+.gatilho[data-oculto] {
+  /* opacidade, e não visibility: com movimento reduzido toda propriedade ganha uma transição mínima, e
+     o botão que ainda está "invisível" no instante do pouso não receberia o foco */
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Só a queda: o brilho interno da sombra que flutua é de superfície clara e mancharia o disco. */
+.gatilho > [data-estado] {
+  box-shadow:
+    0 2px 6px var(--via-shadow-ink-06),
+    0 18px 36px -16px var(--via-shadow-ink-40);
+  transition:
+    border-radius 0.42s var(--sb-ease-travessia),
+    background-color 0.5s var(--via-ease-out),
+    translate var(--via-dur-base) var(--via-ease-snap),
+    scale var(--via-dur-base) var(--via-ease-snap);
+}
+
+.gatilho:hover > [data-estado] {
+  background: var(--sb-navy-2);
+  translate: 0 -1px;
+}
+
+.gatilho:active > [data-estado] {
+  background: var(--sb-navy-2);
+  translate: none;
+  scale: var(--via-press-scale);
+}
+
+.gatilho:focus-visible {
+  outline: none;
+}
+
+.gatilho:focus-visible > [data-estado] {
+  box-shadow: var(--sb-anel);
+}
+
+/* há um recado dela: o mesmo ponto do "tem novidade" da plataforma */
+.ponto {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--via-danger);
+  box-shadow: 0 0 0 2px var(--sb-canvas);
+  animation: ponto-entra 0.5s var(--via-ease-enter) both;
+}
+
+/* o chamado: dois anéis que saem do símbolo, uma vez (não fica piscando) */
+.chamado,
+.chamado::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--sb-navy);
+  opacity: 0;
+  pointer-events: none;
+  animation: chamado 1.6s var(--via-ease-out) 0.9s 2;
+}
+
+.chamado::after {
+  content: "";
+  animation-delay: 1.2s;
+}
+
+/* ---------- o ninho: o lugar dela, marcado no canto, no fim (ela ainda está no palco) ---------- */
+
+.ninho {
+  position: fixed;
+  left: var(--aj-canto);
+  bottom: var(--aj-pe);
+  display: grid;
+  place-items: center;
+  width: var(--aj-lado);
+  height: var(--aj-lado);
+  border: 1.5px dashed var(--sb-tinta-3);
+  border-radius: 50%;
+  animation: gatilho-entra var(--via-dur-page) var(--via-ease-enter) 0.4s both;
+}
+
+.ninho::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sb-tinta-3);
+  animation: ninho-pulsa 2.4s var(--via-ease) infinite;
+}
+
+/* ---------- o balão: a fala dela, ancorada no símbolo ---------- */
+
+.balao {
+  position: fixed;
+  left: calc(var(--aj-canto) + var(--aj-lado) + 14px);
+  bottom: var(--aj-pe);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-2);
+  width: min(20rem, calc(100vw - var(--aj-canto) * 2 - var(--aj-lado) - 14px));
+  padding: 16px 18px 14px;
+  border-radius: var(--sb-r-card);
+  /* o material que flutua: o recheio sólido dele, porque a seta é um quadrado girado da mesma cor */
+  background: var(--via-surface-elev);
+  box-shadow: var(--sb-sombra-flutuante);
+  color: var(--sb-tinta);
+  pointer-events: auto;
+  transform-origin: left bottom;
+  animation: balao-entra var(--via-dur-panel) var(--via-ease-enter) both;
+  animation-delay: var(--aj-atraso, 0ms);
+}
+
+.balao::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  bottom: 20px;
+  width: 12px;
+  height: 12px;
+  background: var(--via-surface-elev);
+  box-shadow: -1px 1px 0 var(--via-border-soft);
+  transform: rotate(45deg);
+}
+
+.balaoTopo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sb-esp-2);
+}
+
+.balaoTitulo {
+  margin: 0;
+  font-size: var(--sb-fs-cartao);
+  font-weight: var(--sb-peso-forte);
+  line-height: var(--sb-lh-cartao);
+  letter-spacing: var(--sb-ls-secao);
+  text-wrap: balance;
+}
+
+.balaoTexto {
+  margin: 0;
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.5;
+  color: var(--sb-tinta-2);
+  text-wrap: pretty;
+}
+
+/* o X compacto no canto do balão: a margem negativa o encosta no canto sem aumentar a linha */
+.balaoFechar.balaoFechar {
+  flex: none;
+  margin-block: calc(var(--sb-esp-2) * -1) 0;
+  margin-inline-end: calc(var(--sb-esp-2) * -1);
+}
+
+.balaoAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sb-esp-1) var(--sb-esp-2);
+  margin-top: var(--sb-esp-1);
+}
+
+/* o recado curto, sem botão (a chegada no canto, a despedida no Preparo) */
+.balao[data-curto] {
+  width: auto;
+  max-width: min(17rem, calc(100vw - var(--aj-canto) * 2 - var(--aj-lado) - 14px));
+  padding: 12px 16px;
+}
+
+.balao[data-curto] .balaoTexto {
+  color: var(--sb-tinta);
+  font-weight: var(--sb-peso-medio);
+}
+
+.balao[data-curto]::before {
+  bottom: calc(var(--aj-lado) / 2 - 6px);
+}
+
+@keyframes gatilho-entra {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes ninho-pulsa {
+  50% {
+    opacity: 0.35;
+    scale: 0.7;
+  }
+}
+
+@keyframes ponto-entra {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes chamado {
+  0% {
+    opacity: 0.45;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.75;
+  }
+}
+
+@keyframes balao-entra {
+  from {
+    opacity: 0;
+    transform: translateX(-8px) scale(var(--via-enter-scale));
+  }
+}
+
+/* ---------- celular: a fala vira uma faixa ao lado do símbolo, no pé da tela ----------
+   Em cima do símbolo ela cobria o que a pessoa está fazendo (as opções, o erro e os botões dele).
+   Ao lado, ocupa só o pé. A faixa inteira é um botão; o X dispensa. */
+
+@media (max-width: 899px) {
+  .balao,
+  .balao[data-curto] {
+    left: calc(var(--aj-canto) + var(--aj-lado) + 10px);
+    right: var(--aj-canto);
+    width: auto;
+    max-width: 22rem;
+    min-height: var(--aj-lado);
+    justify-content: center;
+    padding: 10px 14px;
+    border-radius: var(--sb-r-item);
+    transform-origin: left center;
+  }
+
+  .balao[data-curto] {
+    right: auto;
+    max-width: calc(100vw - var(--aj-canto) * 2 - var(--aj-lado) - 10px);
+  }
+
+  .balao::before,
+  .balao[data-curto]::before {
+    bottom: calc(var(--aj-lado) / 2 - 6px);
+  }
+
+  .balao[data-toque] {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+  }
+
+  .balaoToque {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--sb-esp-2);
+    min-width: 0;
+    min-height: 56px;
+    padding: 10px 4px 10px 14px;
+    border: 0;
+    border-radius: var(--sb-r-item) 0 0 var(--sb-r-item);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .balaoToque:focus-visible {
+    outline: none;
+    box-shadow: var(--sb-anel);
+  }
+
+  .balaoToque:active {
+    background: var(--via-navy-04);
+  }
+
+  .balaoToqueTexto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    font-size: var(--sb-fs-apoio);
+    line-height: 1.4;
+    color: var(--sb-tinta-2);
+    text-wrap: pretty;
+  }
+
+  .balaoToqueTexto b {
+    font-size: var(--sb-fs-corpo);
+    font-weight: var(--sb-peso-forte);
+    line-height: 1.3;
+    color: var(--sb-tinta);
+  }
+
+  /* o recado de uma frase só: ela é o recado, vai na tinta cheia */
+  .balaoToqueTexto > span:only-child {
+    font-size: var(--sb-fs-corpo);
+    font-weight: var(--sb-peso-medio);
+    color: var(--sb-tinta);
+  }
+
+  .balaoSeta {
+    display: grid;
+    flex: none;
+    place-items: center;
+    color: var(--sb-tinta-3);
+  }
+
+  /* o X com os 44 px do toque, encostado na direita da faixa */
+  .balao[data-toque] .balaoFechar.balaoFechar {
+    align-self: center;
+    margin: 0 4px 0 0;
+  }
+}
+
+/* No celular, com um campo em foco (o teclado aberto), ela sai da frente: o símbolo e a fala voltam
+   quando a pessoa termina de digitar. */
+@media (max-width: 899px) {
+  .gatilho,
+  .balao {
+    transition:
+      opacity var(--via-dur-quick) var(--via-ease-snap),
+      visibility 0s;
+  }
+
+  .camada[data-sai-da-frente] .gatilho,
+  .camada[data-sai-da-frente] .balao {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--via-dur-quick) var(--via-ease-snap),
+      visibility 0s var(--via-dur-quick);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gatilho,
+  .gatilho > [data-estado],
+  .ponto,
+  .balao {
+    animation: none;
+    transition-duration: 1ms;
+  }
+
+  .chamado,
+  .chamado::after {
+    animation: none;
+  }
+}

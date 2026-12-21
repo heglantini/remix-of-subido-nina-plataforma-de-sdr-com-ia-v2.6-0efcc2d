@@ -1,0 +1,546 @@
+/* Variação A do assistente "Configurar ligações": tela cheia, um passo por tela, como o onboarding.
+   A barra de passos é a do onboarding (Onboarding.module.css); aqui ficam a camada e o palco.
+   Só tokens; os dois temas saem deles. */
+
+/* a camada: por cima da área e do dock, por baixo das gavetas (--via-z-modal = 1000) */
+.cheia {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  color: var(--sb-tinta);
+  animation: la-a-abre var(--via-dur-panel) var(--via-ease-enter) both;
+}
+
+/* ---------- o palco de um passo ---------- */
+
+.cena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 35rem;
+  margin: 0 auto;
+  padding: clamp(var(--sb-esp-8), 9vh, var(--sb-esp-16)) var(--sb-esp-6) var(--sb-esp-12);
+  text-align: center;
+  animation: la-a-cena var(--via-dur-page) var(--via-ease-enter) both;
+}
+
+.cena[data-largo] {
+  max-width: 58rem;
+}
+
+.heroi {
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--sb-esp-5);
+  animation: la-a-assenta var(--via-dur-page) var(--sb-ease-mola-leve) both;
+}
+
+.heroi > span {
+  box-shadow: 0 14px 30px -16px var(--via-shadow-ink-30);
+}
+
+/* o disco do "pronto": o mesmo navy do símbolo da Nina, com o check */
+.disco {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--sb-navy);
+  color: var(--sb-tinta-inversa);
+}
+
+.heroi > .disco {
+  box-shadow:
+    0 0 0 10px var(--via-navy-06),
+    0 22px 40px -18px var(--via-shadow-ink-40);
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--sb-fs-pagina);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1.12;
+  letter-spacing: var(--sb-ls-pagina);
+  color: var(--sb-tinta);
+  text-wrap: balance;
+}
+
+.titulo:focus-visible {
+  outline: none;
+}
+
+.apoio {
+  max-width: 44ch;
+  margin: var(--sb-esp-3) 0 0;
+  font-size: var(--sb-fs-leitura);
+  line-height: var(--sb-lh-corpo);
+  color: var(--sb-tinta-2);
+  text-wrap: pretty;
+}
+
+.conteudo {
+  width: 100%;
+  margin-top: var(--sb-esp-8);
+}
+
+.conteudo:empty {
+  display: none;
+}
+
+/* ---------- escolher: os dois ladrilhos ---------- */
+
+.ladrilhos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sb-esp-5);
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.ladrilhos[data-um] {
+  grid-template-columns: minmax(0, 23rem);
+  justify-content: center;
+}
+
+.ladrilho {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sb-esp-2);
+  min-height: 15.5rem;
+  padding: var(--sb-esp-6);
+  border-radius: var(--sb-r-card);
+  background: var(--sb-branco);
+  box-shadow: var(--sb-sombra-card);
+  text-align: left;
+  transition:
+    box-shadow var(--app-t-touch),
+    transform var(--via-dur-base) var(--via-ease-out);
+}
+
+.ladrilho[data-estado="livre"] {
+  cursor: pointer;
+}
+
+.ladrilho[data-estado="livre"]:hover {
+  transform: translateY(-2px);
+}
+
+.ladrilho[data-estado="livre"]:active {
+  transform: scale(0.99);
+}
+
+/* marcado: o anel navy e a caixa cheia com o check (o estado não fica só na cor) */
+.ladrilho[data-marcado] {
+  box-shadow:
+    0 0 0 2px var(--sb-navy),
+    0 18px 36px -20px var(--via-shadow-ink-30);
+}
+
+.ladrilho:has(input:focus-visible) {
+  outline: var(--via-focus-width) solid var(--via-focus-color);
+  outline-offset: var(--via-focus-offset);
+}
+
+.caixa {
+  position: absolute;
+  top: var(--sb-esp-5);
+  right: var(--sb-esp-5);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--sb-r-mini);
+  box-shadow: inset 0 0 0 1.5px var(--sb-borda-campo);
+  color: transparent;
+  transition:
+    background-color var(--app-t-state),
+    box-shadow var(--app-t-state),
+    color var(--app-t-state),
+    scale var(--via-dur-base) var(--sb-ease-mola-leve);
+}
+
+.ladrilho[data-marcado] .caixa {
+  background: var(--sb-navy);
+  box-shadow: none;
+  color: var(--sb-tinta-inversa);
+  scale: 1.06;
+}
+
+.ladIcone {
+  display: grid;
+  flex: none;
+}
+
+.ladCorpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sb-esp-2);
+  min-width: 0;
+  margin-top: var(--sb-esp-4);
+}
+
+.ladNome {
+  font-size: var(--sb-fs-secao);
+  font-weight: var(--sb-peso-forte);
+  line-height: var(--sb-lh-titulo);
+  letter-spacing: var(--sb-ls-secao);
+  color: var(--sb-tinta);
+}
+
+.ladOQue {
+  font-size: var(--sb-fs-corpo);
+  line-height: var(--sb-lh-corpo);
+  color: var(--sb-tinta-2);
+  text-wrap: pretty;
+}
+
+.ladPrecisa {
+  margin-top: auto;
+  padding-top: var(--sb-esp-4);
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.45;
+  color: var(--sb-tinta-3);
+  text-wrap: pretty;
+}
+
+/* não dá agora: o ladrilho recua (sem assento, fundo de névoa) e diz o porquê e a saída */
+.ladrilho[data-estado="bloqueado"] {
+  background: var(--sb-azul-nevoa);
+  box-shadow: inset 0 0 0 1px var(--sb-linha-forte);
+}
+
+.ladrilho[data-estado="bloqueado"] .ladIcone {
+  opacity: 0.55;
+}
+
+.ladrilho[data-estado="bloqueado"] .ladNome {
+  color: var(--sb-tinta-2);
+}
+
+.ladrilho[data-estado="ligado"] {
+  background: var(--sb-azul-nevoa);
+  box-shadow: inset 0 0 0 1px var(--sb-linha-forte);
+}
+
+.pilula {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sb-esp-2);
+  min-height: 28px;
+  padding: 0 var(--sb-esp-3);
+  border-radius: var(--sb-r-pilula);
+  background: var(--sb-branco);
+  box-shadow: inset 0 0 0 1px var(--sb-linha-forte);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1.2;
+  color: var(--sb-tinta);
+}
+
+.pilula[data-tom="ok"] {
+  margin-top: auto;
+  background: var(--sb-navy);
+  box-shadow: none;
+  color: var(--sb-tinta-inversa);
+}
+
+.ladMotivo {
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.5;
+  color: var(--sb-tinta);
+  text-wrap: pretty;
+}
+
+.ladrilho[data-estado="bloqueado"] .ladCorpo > button {
+  margin-top: auto;
+}
+
+.ladrilho[data-estado="bloqueado"] .pilula {
+  margin-bottom: var(--sb-esp-1);
+}
+
+/* ---------- entender: um cartão por tipo ---------- */
+
+.entender {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sb-esp-5);
+  text-align: left;
+}
+
+.entender[data-um] {
+  grid-template-columns: minmax(0, 32rem);
+  justify-content: center;
+}
+
+.entCartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-5);
+  padding: var(--sb-esp-6);
+  border-radius: var(--sb-r-card);
+  background: var(--sb-branco);
+  box-shadow: var(--sb-sombra-card);
+}
+
+.entCab {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-esp-3);
+}
+
+.entCab h2 {
+  margin: 0;
+  font-size: var(--sb-fs-cartao);
+  font-weight: var(--sb-peso-forte);
+  line-height: var(--sb-lh-cartao);
+  color: var(--sb-tinta);
+}
+
+.entLista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-4);
+  margin: 0;
+}
+
+.entLista > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--sb-esp-3);
+  row-gap: 2px;
+}
+
+.entLista svg {
+  grid-row: 1 / span 2;
+  margin-top: 2px;
+  color: var(--sb-tinta-3);
+}
+
+.entLista dt {
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1.4;
+  color: var(--sb-tinta);
+}
+
+.entLista dd {
+  margin: 0;
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.5;
+  color: var(--sb-tinta-2);
+  text-wrap: pretty;
+}
+
+/* ---------- o cartão dos passos de fazer (voz, WhatsApp, telefone, teste) ---------- */
+
+.cartao {
+  padding: var(--sb-esp-6);
+  border-radius: var(--sb-r-card);
+  background: var(--sb-branco);
+  box-shadow: var(--sb-sombra-card);
+  text-align: left;
+}
+
+/* os passos de um botão só: tudo no eixo do título */
+.cartao[data-centro] {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.cartao[data-centro] :global([data-la-acoes]),
+.cartao[data-centro] :global([data-la-sucesso]) {
+  justify-content: center;
+}
+
+.cartao[data-nu] {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* ---------- o rodapé ---------- */
+
+.pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sb-esp-3);
+  width: 100%;
+  margin-top: var(--sb-esp-8);
+}
+
+.aviso {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.4;
+  color: var(--sb-tinta-2);
+}
+
+/* ---------- a barra de cima: o que muda em relação à do onboarding ---------- */
+
+/* o nome do passo ao lado do "Passo X de Y" só aparece onde a trilha perde os nomes (o celular) */
+.estadoNome {
+  display: none;
+}
+
+/* o passo pulado (seguiu sem ligar, deixou o teste para depois): o traço num anel tracejado, e não o
+   check. A classe dobrada vence o `.num` da barra do onboarding. */
+.puladoNum.puladoNum {
+  background: transparent;
+  box-shadow: none;
+  outline: 1px dashed var(--sb-borda-campo);
+  outline-offset: -1px;
+  color: var(--sb-tinta-3);
+}
+
+@keyframes la-a-abre {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes la-a-cena {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes la-a-assenta {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .cena {
+    padding: var(--sb-esp-8) var(--sb-esp-4) var(--sb-esp-10);
+  }
+
+  /* o "Continuar depois" fica escrito no celular: o X sozinho não diz que o passo fica guardado.
+     As classes dobradas vencem o `.sair` e o `.sairTxt` da barra do onboarding. */
+  .sair.sair {
+    width: auto;
+    gap: var(--sb-esp-1);
+    padding: var(--sb-esp-2) var(--sb-esp-3);
+    font-size: var(--sb-fs-apoio);
+  }
+
+  .sairTxt.sairTxt {
+    display: inline;
+  }
+
+  .entender {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 699px) {
+  .ladrilhos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sb-esp-3);
+  }
+
+  /* no celular o ladrilho deita: ícone à esquerda, texto ao lado, caixa no canto */
+  .ladrilho {
+    flex-direction: row;
+    gap: var(--sb-esp-4);
+    min-height: 0;
+    padding: var(--sb-esp-5);
+  }
+
+  .ladCorpo {
+    gap: var(--sb-esp-1);
+    margin-top: 0;
+  }
+
+  .ladNome {
+    padding-right: var(--sb-esp-8);
+    font-size: var(--sb-fs-cartao);
+  }
+
+  .ladPrecisa {
+    padding-top: var(--sb-esp-1);
+  }
+
+  .pilula[data-tom="ok"],
+  .ladrilho[data-estado="bloqueado"] .ladCorpo > button {
+    margin-top: var(--sb-esp-2);
+  }
+}
+
+@media (max-width: 599px) {
+  /* "Passo 3 de 5 · WhatsApp": no celular a trilha fica só com os números */
+  .estado.estado {
+    display: inline;
+    font-size: var(--sb-fs-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .estadoNome {
+    display: inline;
+  }
+
+  /* em coluna, sem quebra: com quebra, o aviso de 100% empurrava o Continuar para uma 2ª coluna,
+     fora da tela; o aviso fica em cima, como na tela larga */
+  .pe {
+    flex-direction: column-reverse;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+
+  .pe > .aviso {
+    order: 1;
+  }
+
+  .pe > button {
+    width: 100%;
+  }
+
+  .cartao {
+    padding: var(--sb-esp-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cheia,
+  .cena,
+  .heroi {
+    animation: none;
+  }
+
+  .ladrilho,
+  .caixa {
+    transition: none;
+  }
+
+  .ladrilho[data-estado="livre"]:hover,
+  .ladrilho[data-estado="livre"]:active {
+    transform: none;
+  }
+}

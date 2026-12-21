@@ -1,0 +1,330 @@
+/* O guia parado do assistente "Configurar ligações": fechado no meio do caminho, um cartão no topo da
+   área com o progresso e a lista dos passos, e o passo da vez aberto com o "Continuar de onde parei".
+   Só tokens; os dois temas saem deles. */
+
+.guia {
+  --la-marca: 32px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--sb-esp-6) var(--sb-esp-7);
+  border-radius: var(--sb-r-card);
+  /* o mesmo brilho leve do convite: a profundidade do cartão, sem cor nova */
+  background:
+    radial-gradient(ellipse 30rem 16rem at 0% 0%, var(--via-navy-05), transparent 70%),
+    var(--sb-branco);
+  box-shadow: var(--sb-sombra-card);
+  scroll-margin-top: calc(var(--sb-topo) + var(--sb-esp-4));
+  animation: la-guia-sobe var(--via-dur-page) var(--via-ease-enter) both;
+}
+
+/* ---------- o cabeçalho ---------- */
+
+.cab {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sb-esp-5);
+}
+
+/* os dois tipos, um por cima da ponta do outro */
+.arte {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.arte > * {
+  box-shadow:
+    0 0 0 3px var(--sb-branco),
+    0 8px 18px -10px var(--via-shadow-ink-30);
+}
+
+.arte > :last-child {
+  margin-left: -12px;
+  translate: 0 8px;
+}
+
+.cabTexto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-1);
+  min-width: 0;
+}
+
+.cabTexto h2 {
+  margin: 0;
+  font-size: var(--sb-fs-secao);
+  font-weight: var(--sb-peso-forte);
+  line-height: var(--sb-lh-titulo);
+  letter-spacing: var(--sb-ls-secao);
+  color: var(--sb-tinta);
+  text-wrap: balance;
+}
+
+.cabTexto h2:focus-visible {
+  outline: none;
+}
+
+.cabTexto p {
+  margin: 0;
+  max-width: 48ch;
+  font-size: var(--sb-fs-corpo);
+  line-height: var(--sb-lh-corpo);
+  color: var(--sb-tinta-2);
+  text-wrap: pretty;
+}
+
+.progresso.progresso {
+  margin-top: var(--sb-esp-5);
+}
+
+/* ---------- a lista dos passos ---------- */
+
+.passos {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  /* a folga dos lados deixa o anel da marca da vez inteiro dentro da dobra (overflow: hidden) */
+  padding: var(--sb-esp-5) 4px 0;
+  list-style: none;
+}
+
+.passo {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--la-marca) minmax(0, 1fr);
+  column-gap: var(--sb-esp-4);
+  padding-bottom: var(--sb-esp-2);
+}
+
+/* o fio que liga um passo ao seguinte (um traço fino, e não uma barra de cor) */
+.passo:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--la-marca) + 10px);
+  bottom: 0;
+  left: calc(var(--la-marca) / 2 - 0.5px);
+  width: 1px;
+  background: var(--sb-linha-forte);
+  transition: background-color var(--app-t-touch);
+}
+
+.passo[data-estado="feito"]:not(:last-child)::before {
+  background: var(--sb-tinta-3);
+}
+
+/* o estado é da marca, sem depender da cor: anel (por vir), cheia com o número (da vez) e o check (feito) */
+.marca {
+  display: grid;
+  place-items: center;
+  width: var(--la-marca);
+  height: var(--la-marca);
+  margin-top: 6px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--sb-linha-forte);
+  font-family: var(--sb-fonte-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  color: var(--sb-tinta-3);
+  transition:
+    background-color var(--app-t-touch),
+    box-shadow var(--app-t-touch),
+    color var(--app-t-touch);
+}
+
+.passo[data-estado="atual"] .marca {
+  background: var(--sb-navy);
+  box-shadow: 0 0 0 4px var(--via-navy-08);
+  color: var(--sb-tinta-inversa);
+}
+
+.passo[data-estado="feito"] .marca {
+  background: var(--via-navy-08);
+  box-shadow: none;
+  color: var(--sb-tinta);
+}
+
+/* ficou para depois: o traço num anel tracejado (não é o check do que foi feito) */
+.passo[data-estado="pulado"] .marca {
+  box-shadow: none;
+  outline: 1.5px dashed var(--sb-tinta-3);
+  outline-offset: -1.5px;
+  color: var(--sb-tinta-2);
+}
+
+.corpo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* o nome do passo (e, feito, o que ele deixou) */
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--sb-esp-4);
+  /* a folga do realce sai para a esquerda (para o lado da marca); para a direita ela faria a dobra rolar */
+  width: calc(100% + var(--sb-esp-3));
+  min-height: 44px;
+  margin: 0 0 0 calc(var(--sb-esp-3) * -1);
+  padding: 11px var(--sb-esp-3);
+  border: 0;
+  border-radius: var(--sb-r-item);
+  background: transparent;
+  font: inherit;
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-medio);
+  line-height: 1.4;
+  color: var(--sb-tinta-3);
+  text-align: left;
+  /* ao vir para a tela, o nome do passo fica abaixo da barra de cima, que é fixa */
+  scroll-margin-top: calc(var(--sb-topo) + var(--sb-esp-4));
+  transition:
+    background-color var(--app-t-state),
+    color var(--app-t-state);
+}
+
+.linha:focus-visible {
+  outline: none;
+}
+
+button.linha {
+  cursor: pointer;
+  color: var(--sb-tinta-2);
+}
+
+button.linha:hover {
+  background: var(--via-navy-04);
+  color: var(--sb-tinta);
+}
+
+button.linha:active {
+  background: var(--via-navy-08);
+}
+
+button.linha:focus-visible {
+  box-shadow: var(--sb-anel);
+}
+
+.passo[data-estado="feito"] .linha,
+.passo[data-estado="pulado"] .linha {
+  color: var(--sb-tinta-2);
+}
+
+.passo[data-estado="atual"] .linha {
+  font-size: var(--sb-fs-cartao);
+  font-weight: var(--sb-peso-forte);
+  line-height: var(--sb-lh-cartao);
+  color: var(--sb-tinta);
+}
+
+.linhaTexto {
+  min-width: 0;
+}
+
+.linhaFim {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--sb-esp-3);
+}
+
+.resumo {
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  font-variant-numeric: tabular-nums;
+  color: var(--sb-tinta-3);
+}
+
+/* o que diz que a linha do passo é um botão: dá para voltar a ele */
+.rever {
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  color: var(--sb-azul-texto);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* o passo aberto */
+.dentro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-5);
+  max-width: 44rem;
+  /* a folga deixa o anel de foco dos campos e a sombra do botão (a do hover desce 20 px e abre 20 px
+     para os lados) respirarem dentro da dobra, que corta o que passa dela (overflow: hidden) */
+  padding: 2px var(--sb-esp-6) var(--sb-esp-6);
+  margin-inline: calc(var(--sb-esp-6) * -1);
+}
+
+.dentro:empty {
+  display: none;
+}
+
+.apoio {
+  margin: 0;
+  max-width: 56ch;
+  font-size: var(--sb-fs-corpo);
+  line-height: var(--sb-lh-corpo);
+  color: var(--sb-tinta-2);
+  text-wrap: pretty;
+}
+
+.pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sb-esp-3) var(--sb-esp-4);
+}
+
+@keyframes la-guia-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .guia {
+    --la-marca: 28px;
+    padding: var(--sb-esp-5);
+  }
+
+  .cab {
+    gap: var(--sb-esp-4);
+  }
+
+  /* o mesmo respiro entre o cabeçalho e a barra que o guia tinha com a linha da ação embaixo do título */
+  .progresso.progresso {
+    margin-top: calc(var(--sb-esp-5) + var(--sb-esp-4));
+  }
+
+  .passo {
+    column-gap: var(--sb-esp-3);
+  }
+
+  /* o botão do passo da vez ocupa a largura da coluna */
+  .pe {
+    display: contents;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guia {
+    animation: none;
+  }
+
+  .marca,
+  .linha,
+  .passo::before {
+    transition: none;
+  }
+}

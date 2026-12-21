@@ -1,0 +1,8 @@
+{
+  "name": "design-system-via",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ]
+}

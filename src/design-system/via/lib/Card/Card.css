@@ -1,0 +1,112 @@
+/* ============================================
+   <Card> · Viver de IA · superfície editorial premium
+   ============================================
+   default      superfície SÓLIDA (papel) — não é vidro
+   glass        material regular · aro especular + profundidade
+   atmospheric  regular + atmosfera navy nos cantos (visível no branco)
+   featured     regular elevado + filete navy no topo · 1 por seção
+   dark         mesh navy · hero / CTA
+   O aro especular (::after) e o reflexo que segue o ponteiro (::before,
+   só hoverable) vêm de _shared/material.css. */
+.via-card {
+  position: relative;
+  border-radius: var(--via-radius-lg);
+  background: var(--via-surface);
+  border: 1px solid var(--via-border-hairline);
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--via-space-5_5) var(--via-space-6);
+  --via-spec-size: 360px;
+  transition:
+    transform var(--via-dur-base) var(--via-ease-snap),
+    box-shadow var(--via-dur-base) var(--via-ease-snap),
+    border-color var(--via-dur-quick) var(--via-ease-snap);
+  /* papel: só o assento de 1-2px · quem flutua é o vidro */
+  box-shadow: 0 1px 2px var(--via-shadow-ink-06);
+}
+
+.via-card--no-padding {
+  padding: 0;
+}
+
+/* ===== Variants de vidro · material regular ===== */
+
+.via-card--glass,
+.via-card--atmospheric,
+.via-card--featured {
+  --via-rim: var(--via-material-regular-rim);
+  background: var(--via-material-regular-fill);
+  -webkit-backdrop-filter: var(--via-material-regular-blur);
+  backdrop-filter: var(--via-material-regular-blur);
+  border: var(--via-material-regular-ring);
+  box-shadow: var(--via-material-regular-shadow);
+}
+
+/* Atmosfera navy nos dois cantos, pintada como camada do próprio fundo
+   (o ::before agora é o reflexo) · no escuro os navy-* viram luz branca */
+.via-card--atmospheric {
+  background:
+    radial-gradient(560px 260px at 0% 0%, var(--via-navy-06), transparent 62%),
+    radial-gradient(440px 240px at 100% 100%, var(--via-navy-05), transparent 62%),
+    var(--via-material-regular-fill);
+}
+
+/* Destaque: filete navy no topo (camada de fundo, não pseudo) + elevação */
+.via-card--featured {
+  background:
+    linear-gradient(90deg, transparent, var(--via-chart-ink-2), var(--via-chart-ink), transparent) top / 100% 2px no-repeat,
+    radial-gradient(560px 260px at 0% 0%, var(--via-navy-04), transparent 62%),
+    var(--via-material-regular-fill);
+  box-shadow: var(--via-material-regular-lift);
+}
+
+.via-card--dark {
+  color: var(--via-white);
+  background:
+    radial-gradient(540px 240px at 0% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
+    radial-gradient(ellipse 60% 70% at 12% 0%, rgba(46,76,118,0.55) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 95% 8%, rgba(30,58,95,0.50) 0%, transparent 60%),
+    linear-gradient(135deg, var(--via-navy) 0%, var(--via-navy-deep) 100%);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.10) inset,
+    0 24px 56px -22px var(--via-shadow-ink-40);
+}
+
+/* ===== Hoverable ===== */
+.via-card--hoverable {
+  cursor: pointer;
+}
+
+.via-card--hoverable:hover {
+  transform: translateY(-3px);
+  border-color: var(--via-navy-16);
+  box-shadow:
+    0 2px 4px var(--via-shadow-ink-06),
+    0 22px 42px -16px var(--via-shadow-ink-20);
+}
+
+.via-card--hoverable:is(.via-card--glass, .via-card--atmospheric, .via-card--featured):hover {
+  box-shadow: var(--via-material-regular-lift);
+}
+
+.via-card--hoverable:active {
+  transform: translateY(-1px) scale(var(--via-press-scale));
+  transition-duration: var(--via-dur-press);
+}
+
+.via-card--hoverable.via-card--dark:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 32px 64px -22px var(--via-shadow-ink-60);
+}
+
+/* Reflexo do card navy · mais forte (o branco do --via-specular claro some no navy) */
+.via-card--hoverable.via-card--dark {
+  --via-specular: radial-gradient(closest-side, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .via-card { transition: none !important; }
+}

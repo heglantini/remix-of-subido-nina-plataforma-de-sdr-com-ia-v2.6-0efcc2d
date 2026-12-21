@@ -1,0 +1,27 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ativar > SIP da Zadarma: ACL da Zadarma na entrada, credenciais só no corpo da importação 1`] = `
+{
+  "inbound_trunk_config": {
+    "allowed_addresses": [
+      "185.45.152.0/23",
+      "185.45.155.0/24",
+      "195.122.19.0/27",
+      "37.139.38.0/24",
+    ],
+    "media_encryption": "disabled",
+  },
+  "label": "Nina (telefone) 11111111-0000-4000-8000-000000000002",
+  "outbound_trunk_config": {
+    "address": "pbx.zadarma.com",
+    "credentials": {
+      "password": "senha-do-ramal-123",
+      "username": "100",
+    },
+    "media_encryption": "disabled",
+    "transport": "tcp",
+  },
+  "phone_number": "+554833334444",
+  "provider": "sip_trunk",
+}
+`;

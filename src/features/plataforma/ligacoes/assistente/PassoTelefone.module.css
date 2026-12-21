@@ -1,0 +1,1182 @@
+/* a borda dos controles (opções, pílulas): 3:1 contra o cartão nos dois temas (o --via-border-strong
+   fica em 2,5:1 no claro e 2,7:1 no escuro). A tinta do tema, transparente: só token. */
+:global(:root) {
+  --la-d-borda: color-mix(in srgb, var(--sb-tinta) 50%, transparent);
+}
+
+:global(:root[data-theme="dark"]) {
+  --la-d-borda: color-mix(in srgb, var(--sb-tinta) 36%, transparent);
+}
+
+/* O passo do telefone da variação D, dentro da tela cheia da A (VarianteA.module.css dá a cena, o
+   título e o rodapé). Só tokens; os dois temas saem deles. */
+
+/* ---------- as duas escolhas ---------- */
+
+.escolhas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sb-esp-5);
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.escolha {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sb-esp-2);
+  min-height: 13.5rem;
+  padding: var(--sb-esp-6);
+  border: 0;
+  border-radius: var(--sb-r-card);
+  background: var(--sb-branco);
+  box-shadow: var(--sb-sombra-card);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    box-shadow var(--app-t-touch),
+    transform var(--via-dur-base) var(--via-ease-out);
+}
+
+.escolha:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px var(--sb-linha-forte),
+    0 22px 40px -22px var(--via-shadow-ink-40);
+}
+
+.escolha:active {
+  transform: scale(0.99);
+}
+
+.escolha:focus-visible {
+  outline: var(--via-focus-width) solid var(--via-focus-color);
+  outline-offset: var(--via-focus-offset);
+}
+
+.escIcone {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--sb-esp-3);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-azul-claro);
+  color: var(--sb-tinta);
+}
+
+.escIcone[data-grande] {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 0;
+  border-radius: var(--sb-r-card);
+}
+
+.escNome {
+  font-size: var(--sb-fs-secao);
+  font-weight: var(--sb-peso-forte);
+  line-height: var(--sb-lh-titulo);
+  letter-spacing: var(--sb-ls-secao);
+  color: var(--sb-tinta);
+}
+
+.escTexto {
+  font-size: var(--sb-fs-corpo);
+  line-height: var(--sb-lh-corpo);
+  color: var(--sb-tinta-2);
+  text-wrap: pretty;
+}
+
+.escPe {
+  margin-top: auto;
+  padding-top: var(--sb-esp-4);
+  padding-right: var(--sb-esp-8);
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.45;
+  color: var(--sb-tinta-3);
+  text-wrap: pretty;
+}
+
+/* a seta no canto: aparece mais forte no hover, e anda um pouco */
+.escSeta {
+  position: absolute;
+  right: var(--sb-esp-6);
+  bottom: var(--sb-esp-6);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sb-azul-nevoa);
+  color: var(--sb-tinta-2);
+  transition:
+    background-color var(--app-t-state),
+    color var(--app-t-state),
+    transform var(--app-t-touch);
+}
+
+.escolha:hover .escSeta {
+  background: var(--sb-navy);
+  color: var(--sb-tinta-inversa);
+  transform: translateX(2px);
+}
+
+/* ---------- links discretos e o porquê do número da Nina ---------- */
+
+.porque {
+  max-width: 40rem;
+  margin: var(--sb-esp-6) auto 0;
+}
+
+.porque > .link {
+  margin-top: 0;
+}
+
+.porqueTexto {
+  max-width: 36rem;
+  margin: var(--sb-esp-3) auto 0;
+  padding: var(--sb-esp-4) var(--sb-esp-5);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-branco);
+  box-shadow: inset 0 0 0 1px var(--sb-linha);
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.55;
+  color: var(--sb-tinta-2);
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sb-esp-2);
+  margin-top: var(--sb-esp-3);
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  color: var(--sb-tinta-2);
+  text-decoration: underline;
+  text-decoration-color: var(--sb-linha-forte);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition:
+    color var(--app-t-state),
+    text-decoration-color var(--app-t-state);
+}
+
+.link:hover {
+  color: var(--sb-tinta);
+  text-decoration-color: currentColor;
+}
+
+.link:focus-visible {
+  border-radius: 2px;
+  outline: var(--via-focus-width) solid var(--via-focus-color);
+  outline-offset: 2px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- comprar: os três passos na Zadarma ---------- */
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--sb-esp-2) var(--sb-esp-6);
+  border-radius: var(--sb-r-card);
+  background: var(--sb-branco);
+  box-shadow: var(--sb-sombra-card);
+  list-style: none;
+  text-align: left;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sb-esp-4);
+  padding: var(--sb-esp-5) 0;
+}
+
+.item + .item {
+  border-top: 1px solid var(--sb-linha);
+}
+
+.itemNum {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 28px;
+  height: 28px;
+  margin-top: 2px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--sb-borda-campo);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-forte);
+  font-variant-numeric: tabular-nums;
+  color: var(--sb-tinta);
+}
+
+.itemCorpo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.itemNome {
+  font-size: var(--sb-fs-cartao);
+  font-weight: var(--sb-peso-forte);
+  line-height: var(--sb-lh-cartao);
+  color: var(--sb-tinta);
+}
+
+.itemTexto {
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.5;
+  color: var(--sb-tinta-2);
+  text-wrap: pretty;
+}
+
+.itemLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sb-esp-1);
+  margin-top: var(--sb-esp-1);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta);
+  text-decoration: underline;
+  text-decoration-color: var(--sb-linha-forte);
+  text-underline-offset: 3px;
+}
+
+.itemLink:hover {
+  text-decoration-color: currentColor;
+}
+
+/* a capa do vídeo: 16 por 10, como os clipes */
+.video,
+.videoFalta {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 8.5rem;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--sb-r-item);
+  background: var(--sb-azul-nevoa);
+  box-shadow: inset 0 0 0 1px var(--sb-linha);
+}
+
+.video {
+  padding: 0;
+  cursor: pointer;
+}
+
+.videoCapa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--via-dur-base) var(--via-ease-out);
+}
+
+.video:hover .videoCapa {
+  transform: scale(1.04);
+}
+
+.videoPlay {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sb-navy);
+  color: var(--sb-tinta-inversa);
+  box-shadow: 0 8px 18px -8px var(--via-shadow-ink-60);
+  transition: transform var(--app-t-touch);
+}
+
+.videoPlay svg {
+  margin-left: 2px;
+  fill: currentColor;
+}
+
+.video:hover .videoPlay {
+  transform: scale(1.08);
+}
+
+.video:focus-visible {
+  outline: var(--via-focus-width) solid var(--via-focus-color);
+  outline-offset: var(--via-focus-offset);
+}
+
+.videoFalta {
+  gap: var(--sb-esp-1);
+  align-content: center;
+  font-size: var(--sb-fs-meta);
+  color: var(--sb-tinta-3);
+}
+
+.espera {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sb-esp-2);
+  margin: var(--sb-esp-5) 0 0;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.5;
+  color: var(--sb-tinta-2);
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.espera svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--sb-tinta-3);
+}
+
+/* o número de sempre: fechado, uma linha; aberto, os passos do iPhone e do Android */
+.meu {
+  margin-top: var(--sb-esp-8);
+  border-radius: var(--sb-r-card);
+  background: var(--sb-branco);
+  box-shadow: var(--sb-sombra-card);
+  text-align: left;
+}
+
+.meuCab {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-esp-3);
+  width: 100%;
+  padding: var(--sb-esp-5) var(--sb-esp-6);
+  border: 0;
+  border-radius: var(--sb-r-card);
+  background: none;
+  font: inherit;
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta);
+  text-align: left;
+  cursor: pointer;
+}
+
+.meuCab > svg:first-child {
+  flex: none;
+  color: var(--sb-tinta-2);
+}
+
+.meuCab > span {
+  flex: 1;
+}
+
+.meuCab:focus-visible {
+  outline: var(--via-focus-width) solid var(--via-focus-color);
+  outline-offset: var(--via-focus-offset);
+}
+
+.meuSeta {
+  flex: none;
+  color: var(--sb-tinta-3);
+  transition: transform var(--via-dur-base) var(--via-ease-out);
+}
+
+.meu[data-aberto] .meuSeta {
+  transform: rotate(180deg);
+}
+
+.meuCorpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-4);
+  padding: 0 var(--sb-esp-6) var(--sb-esp-6);
+}
+
+.meuCorpo > p:first-child {
+  margin: 0;
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.5;
+  color: var(--sb-tinta-2);
+  text-wrap: pretty;
+}
+
+/* ---------- o desvio do número de sempre ---------- */
+
+.pronta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sb-esp-2);
+  margin: 0 auto var(--sb-esp-5);
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-medio);
+  color: var(--sb-tinta);
+}
+
+.pronta > span,
+.conferirEstado p[data-ok] > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sb-navy);
+  color: var(--sb-tinta-inversa);
+}
+
+.desvio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-5);
+  padding: var(--sb-esp-6);
+  border-radius: var(--sb-r-card);
+  background: var(--sb-branco);
+  box-shadow: var(--sb-sombra-card);
+  text-align: left;
+}
+
+.ninaNumero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sb-esp-2) var(--sb-esp-4);
+  padding: var(--sb-esp-3) var(--sb-esp-4);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-azul-nevoa);
+}
+
+.ninaNumeroRotulo {
+  flex-basis: 100%;
+  font-size: var(--sb-fs-meta);
+  font-weight: var(--sb-peso-forte);
+  letter-spacing: 0.02em;
+  color: var(--sb-tinta-3);
+}
+
+.ninaNumeroValor {
+  flex: 1;
+  font-size: var(--sb-fs-cartao);
+  font-weight: var(--sb-peso-forte);
+  font-variant-numeric: tabular-nums;
+  color: var(--sb-tinta);
+}
+
+/* quando passar para a Nina: duas opções lado a lado */
+.quando {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sb-esp-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quando > legend {
+  margin-bottom: var(--sb-esp-3);
+  padding: 0;
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta);
+}
+
+.quandoOpcao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sb-esp-3) var(--sb-esp-4) var(--sb-esp-3) 2.75rem;
+  border-radius: var(--sb-r-item);
+  box-shadow: inset 0 0 0 1px var(--la-d-borda);
+  cursor: pointer;
+  transition: box-shadow var(--app-t-state);
+}
+
+.quandoOpcao input {
+  position: absolute;
+  top: calc(var(--sb-esp-3) + 2px);
+  left: var(--sb-esp-4);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--sb-navy);
+}
+
+.quandoOpcao:has(input:checked) {
+  box-shadow: inset 0 0 0 2px var(--sb-navy);
+}
+
+.quandoOpcao:has(input:focus-visible) {
+  outline: var(--via-focus-width) solid var(--via-focus-color);
+  outline-offset: var(--via-focus-offset);
+}
+
+.quandoNome {
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta);
+}
+
+.quandoTexto {
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.45;
+  color: var(--sb-tinta-3);
+  text-wrap: pretty;
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sb-esp-5);
+}
+
+.colunas h3 {
+  margin: 0 0 var(--sb-esp-2);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta);
+}
+
+.colunas ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-2);
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: decimal outside;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.5;
+  color: var(--sb-tinta-2);
+}
+
+.colunas li::marker {
+  font-weight: var(--sb-peso-forte);
+  font-variant-numeric: tabular-nums;
+  color: var(--sb-tinta);
+}
+
+.codigo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sb-esp-2) var(--sb-esp-3);
+  padding: var(--sb-esp-4);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-azul-nevoa);
+}
+
+.codigo > .quandoTexto {
+  flex-basis: 100%;
+}
+
+.codigoValor {
+  flex: 1;
+  font-family: var(--sb-fonte-mono, ui-monospace, monospace);
+  font-size: var(--sb-fs-cartao);
+  letter-spacing: 0.02em;
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta);
+  overflow-wrap: anywhere;
+}
+
+.notas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-1);
+  margin: 0;
+  padding: var(--sb-esp-4) 0 0 1.1rem;
+  border-top: 1px solid var(--sb-linha);
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.5;
+  color: var(--sb-tinta-3);
+}
+
+/* a conferência: alguém liga no número de sempre e a tela avisa */
+.conferir {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-4);
+  margin-top: var(--sb-esp-5);
+  padding: var(--sb-esp-5) var(--sb-esp-6);
+  border-radius: var(--sb-r-card);
+  background: var(--sb-branco);
+  box-shadow: var(--sb-sombra-card);
+  text-align: left;
+}
+
+.conferirCab {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sb-esp-3);
+}
+
+.conferirCab > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--sb-tinta-2);
+}
+
+.conferirCab h2 {
+  margin: 0;
+  font-size: var(--sb-fs-cartao);
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta);
+}
+
+.conferirCab p {
+  margin: 2px 0 0;
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.5;
+  color: var(--sb-tinta-2);
+}
+
+.conferirEstado p {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-esp-3);
+  margin: 0;
+  font-size: var(--sb-fs-corpo);
+  color: var(--sb-tinta);
+  animation: la-d-achou var(--via-dur-page) var(--via-ease-enter) both;
+}
+
+.conferirEstado p[data-ok] {
+  font-weight: var(--sb-peso-forte);
+}
+
+.pulso {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: 0 6px;
+  border-radius: 50%;
+  background: var(--sb-navy);
+  animation: la-d-pulso 1.4s var(--via-ease-out) infinite;
+}
+
+@keyframes la-d-pulso {
+  0% {
+    box-shadow: 0 0 0 0 var(--via-navy-06);
+    opacity: 1;
+  }
+  70% {
+    box-shadow: 0 0 0 10px transparent;
+    opacity: 0.55;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    opacity: 1;
+  }
+}
+
+/* ---------- o teste da D: falar com a Nina aqui, e o número ---------- */
+
+.testeD {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-5);
+  text-align: left;
+}
+
+.falar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sb-esp-3);
+  padding: var(--sb-esp-8) var(--sb-esp-6) var(--sb-esp-6);
+  border-radius: var(--sb-r-card);
+  background: var(--sb-branco);
+  box-shadow: var(--sb-sombra-card);
+  text-align: center;
+}
+
+.orbe {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: var(--sb-esp-2);
+  border-radius: 50%;
+  background: var(--sb-navy);
+  color: var(--sb-tinta-inversa);
+  box-shadow: 0 18px 36px -18px var(--via-shadow-ink-40);
+  transition: transform var(--via-dur-base) var(--via-ease-out);
+}
+
+.orbe > svg {
+  position: relative;
+}
+
+.orbeAnel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 var(--via-navy-06);
+  opacity: 0;
+}
+
+.falar[data-estado="conectando"] .orbe {
+  animation: la-d-respira 1.2s var(--via-ease) infinite;
+}
+
+.falar[data-estado="falando"] .orbeAnel {
+  opacity: 1;
+  animation: la-d-onda 2s var(--via-ease-out) infinite;
+}
+
+.falar[data-estado="falando"] .orbeAnel + .orbeAnel {
+  animation-delay: 1s;
+}
+
+@keyframes la-d-respira {
+  50% {
+    transform: scale(0.94);
+  }
+}
+
+@keyframes la-d-onda {
+  from {
+    box-shadow: 0 0 0 0 var(--sb-azul-claro);
+    opacity: 1;
+  }
+  to {
+    box-shadow: 0 0 0 26px var(--sb-azul-claro);
+    opacity: 0;
+  }
+}
+
+.falarTitulo {
+  margin: 0;
+  font-size: var(--sb-fs-secao);
+  font-weight: var(--sb-peso-forte);
+  line-height: var(--sb-lh-titulo);
+  letter-spacing: var(--sb-ls-secao);
+  color: var(--sb-tinta);
+}
+
+.falarTexto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sb-esp-2);
+  max-width: 30rem;
+  min-height: 1.5em;
+}
+
+.falarTexto p {
+  margin: 0;
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.55;
+  color: var(--sb-tinta-2);
+  text-wrap: pretty;
+}
+
+.falarTexto .legenda {
+  min-height: 4.65em;
+  color: var(--sb-tinta);
+}
+
+.legenda b {
+  font-weight: var(--sb-peso-forte);
+}
+
+.relogio {
+  font-size: var(--sb-fs-meta);
+  font-variant-numeric: tabular-nums;
+  color: var(--sb-tinta-3);
+}
+
+.falarNota {
+  max-width: 30rem;
+  margin: var(--sb-esp-1) 0 0;
+  font-size: var(--sb-fs-meta);
+  line-height: 1.5;
+  color: var(--sb-tinta-3);
+  text-wrap: pretty;
+}
+
+.testeNumero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-4);
+  padding: var(--sb-esp-5) var(--sb-esp-6);
+  border-radius: var(--sb-r-card);
+  background: var(--sb-branco);
+  box-shadow: var(--sb-sombra-card);
+}
+
+.testeNumeroCab h2 {
+  margin: 0;
+  font-size: var(--sb-fs-cartao);
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta);
+}
+
+.testeNumeroCab p {
+  margin: 2px 0 0;
+  font-size: var(--sb-fs-apoio);
+  color: var(--sb-tinta-3);
+}
+
+.formLinha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--sb-esp-3);
+}
+
+.formLinha:has([data-invalido]) {
+  align-items: start;
+}
+
+.formLinha:has([data-invalido]) > button {
+  margin-top: 1.75rem;
+}
+
+.tocando {
+  margin: var(--sb-esp-3) 0 0;
+  padding: var(--sb-esp-3) var(--sb-esp-4);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-azul-nevoa);
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.45;
+  color: var(--sb-tinta);
+}
+
+.miudo {
+  margin: var(--sb-esp-2) 0 0;
+  font-size: var(--sb-fs-meta);
+  color: var(--sb-tinta-3);
+}
+
+.linhaTeste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sb-esp-2) var(--sb-esp-3);
+  padding-top: var(--sb-esp-4);
+  border-top: 1px solid var(--sb-linha);
+}
+
+.linhaTesteTexto {
+  flex: 1;
+  min-width: 12rem;
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.45;
+  color: var(--sb-tinta);
+}
+
+@keyframes la-d-achou {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 699px) {
+  .escolhas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sb-esp-3);
+  }
+
+  .escolha {
+    min-height: 0;
+    padding: var(--sb-esp-5);
+  }
+
+  .escNome {
+    font-size: var(--sb-fs-cartao);
+  }
+
+  .escSeta {
+    right: var(--sb-esp-5);
+    bottom: var(--sb-esp-5);
+  }
+
+  .colunas,
+  .quando {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .desvio {
+    padding: var(--sb-esp-5);
+  }
+}
+
+@media (max-width: 599px) {
+  .lista {
+    padding: var(--sb-esp-1) var(--sb-esp-5);
+  }
+
+  /* no celular a capa do vídeo desce para baixo do texto, na largura dele */
+  .item {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: var(--sb-esp-3);
+  }
+
+  .item > .video,
+  .item > .videoFalta {
+    grid-column: 2;
+    width: 100%;
+    max-width: 12rem;
+  }
+
+  .meuCab {
+    padding: var(--sb-esp-4) var(--sb-esp-5);
+  }
+
+  .meuCorpo {
+    padding: 0 var(--sb-esp-5) var(--sb-esp-5);
+  }
+
+  .conferir,
+  .testeNumero {
+    padding: var(--sb-esp-5);
+  }
+
+  .falar {
+    padding: var(--sb-esp-6) var(--sb-esp-5) var(--sb-esp-5);
+  }
+
+  .formLinha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escolha,
+  .escSeta,
+  .videoCapa,
+  .videoPlay,
+  .meuSeta {
+    transition: none;
+  }
+
+  .escolha:hover,
+  .escolha:active,
+  .escolha:hover .escSeta,
+  .video:hover .videoCapa,
+  .video:hover .videoPlay {
+    transform: none;
+  }
+
+  .conferirEstado p,
+  .pulso,
+  .falar[data-estado] .orbe,
+  .falar[data-estado] .orbeAnel {
+    animation: none;
+  }
+}
+
+/* a operadora do celular: o número do desvio muda com ela */
+.operadoras {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.operadoras > legend {
+  margin-bottom: var(--sb-esp-3);
+  padding: 0;
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta);
+}
+
+.operadorasLinha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sb-esp-2);
+}
+
+.operadora {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--sb-esp-4);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--la-d-borda);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta-2);
+  cursor: pointer;
+  transition:
+    box-shadow var(--app-t-state),
+    background-color var(--app-t-state),
+    color var(--app-t-state);
+}
+
+.operadora input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.operadora:has(input:checked) {
+  background: var(--sb-navy);
+  box-shadow: none;
+  color: var(--sb-tinta-inversa);
+}
+
+.operadora:has(input:focus-visible) {
+  outline: var(--via-focus-width) solid var(--via-focus-color);
+  outline-offset: var(--via-focus-offset);
+}
+
+.ninaNumeroDica {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.45;
+  color: var(--sb-tinta-3);
+  text-wrap: pretty;
+}
+
+/* o desvio: o caminho pelos ajustes, recolhido */
+.ajustes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-4);
+  padding-top: var(--sb-esp-3);
+}
+
+.conferirAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sb-esp-2);
+}
+
+.conferirEstado:empty {
+  display: none;
+}
+
+.conferirEstado:focus {
+  outline: none;
+}
+
+.dicas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-1);
+  margin: 0;
+  padding: var(--sb-esp-2) 0 0 1.1rem;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.5;
+  color: var(--sb-tinta-2);
+}
+
+.pronta[data-falta] > span {
+  background: var(--sb-azul-nevoa);
+  color: var(--sb-tinta);
+}
+
+/* a central: o pedido aparece inteiro antes de copiar */
+.pedido {
+  animation: la-d-achou var(--via-dur-page) var(--via-ease-enter) both;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sb-esp-3);
+  margin-top: var(--sb-esp-4);
+  padding: var(--sb-esp-5);
+  border-radius: var(--sb-r-card);
+  background: var(--sb-branco);
+  box-shadow: var(--sb-sombra-card);
+}
+
+.pedido:focus {
+  outline: none;
+}
+
+.pedido:focus-visible {
+  outline: var(--via-focus-width) solid var(--via-focus-color);
+  outline-offset: var(--via-focus-offset);
+}
+
+.pedido h2 {
+  margin: 0;
+  text-align: left;
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta);
+}
+
+.pedidoTexto {
+  align-self: stretch;
+  margin: 0;
+  text-align: left;
+  padding: var(--sb-esp-4);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-azul-nevoa);
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.55;
+  color: var(--sb-tinta-2);
+  white-space: pre-wrap;
+}
+
+/* o aviso do modo exemplo junto do código: destacado, para ninguém digitar no celular de verdade */
+.ninaNumeroDica[data-exemplo] {
+  margin-top: var(--sb-esp-1);
+  padding: var(--sb-esp-2) var(--sb-esp-3);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-branco);
+  box-shadow: inset 0 0 0 1px var(--la-d-borda);
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta);
+}
+
+/* o aviso que abre um bloco (antes do passo a passo, antes do endereço da Zadarma) */
+.ninaNumeroDica[data-exemplo]:first-child {
+  margin: 0 0 var(--sb-esp-3);
+}
+
+/* no desvio: a ligação que chegou, esperando a pessoa dizer se foi a de teste */
+.conferirEstado p[data-pergunta] {
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+/* o agente que o número ainda não confirmou: o aviso, o texto e o "Tentar de novo", empilhados */
+.atendeErro {
+  display: grid;
+  gap: var(--sb-esp-3);
+}
+
+.atendeErro p {
+  margin: 0;
+}
+
+/* O CallerID do ramal, embaixo do endereço do desvio, no cartão da Zadarma (v2.1, item 2). */
+.zadarma > [data-tf-callerid] {
+  margin-top: var(--sb-esp-5);
+}

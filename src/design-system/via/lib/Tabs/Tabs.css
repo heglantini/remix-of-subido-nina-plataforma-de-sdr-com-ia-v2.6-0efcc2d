@@ -1,0 +1,187 @@
+/* ============================================
+   <Tabs> · underline · pills
+   ============================================ */
+.via-tabs {
+  display: flex;
+  flex-direction: column;
+}
+
+.via-tabs__list {
+  display: flex;
+  gap: var(--via-space-1);
+  position: relative;
+}
+
+.via-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-space-2);
+  background: transparent;
+  border: none;
+  font-family: var(--via-font, 'Geist', system-ui, sans-serif);
+  font-size: var(--via-fs-caption);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: -0.008em;
+  cursor: pointer;
+  position: relative;
+  /* o anel de foco segue o raio · sem ele era o único anel quadrado da lib */
+  border-radius: var(--via-radius-xs);
+  transition:
+    color var(--via-dur-quick) var(--via-ease-snap),
+    background var(--via-dur-quick) var(--via-ease-snap),
+    transform var(--via-dur-base) var(--via-ease-snap);
+}
+
+.via-tabs__tab:active:not(:disabled) {
+  transform: scale(var(--via-press-scale));
+  transition-duration: var(--via-dur-press);
+}
+
+.via-tabs__badge {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ===== Indicador compartilhado =====
+   Um elemento só, movido por transform na mola (Tabs.tsx). Fica oculto até
+   a 1ª medida pôr `data-indicator` na lista — antes disso vale o desenho
+   da própria aba ativa (SSR, container oculto). */
+.via-tabs__indicator {
+  position: absolute;
+  left: 0;
+  width: 0;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.via-tabs__list[data-indicator] > .via-tabs__indicator {
+  visibility: visible;
+}
+
+/* ===== Underline variant ===== */
+.via-tabs--underline .via-tabs__list {
+  border-bottom: 1px solid var(--via-border-soft, rgba(10, 31, 59, 0.08));
+}
+
+.via-tabs--underline .via-tabs__tab {
+  padding: var(--via-space-3) var(--via-space-4) var(--via-space-3_5);
+  color: var(--via-ink-2, #5E6B82);
+}
+
+/* Fantasma de hover: abre do centro por scaleX (nada de animar width/left) */
+.via-tabs--underline .via-tabs__tab::after {
+  content: '';
+  position: absolute;
+  left: var(--via-space-4);
+  right: var(--via-space-4);
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--via-text-primary), var(--via-chart-ink), var(--via-text-primary));
+  border-radius: 2px 2px 0 0;
+  transform: scaleX(0);
+  transition:
+    transform var(--via-dur-panel) var(--via-ease-enter),
+    opacity var(--via-dur-base) var(--via-ease-snap);
+  opacity: 0;
+}
+
+/* anel por dentro: por fora ele cortava o filete da lista e o sublinhado */
+.via-tabs--underline .via-tabs__tab:focus-visible {
+  outline-offset: calc(-1 * var(--via-focus-width));
+}
+
+.via-tabs--underline .via-tabs__tab:hover {
+  color: var(--via-text-primary);
+}
+
+.via-tabs--underline .via-tabs__tab:hover::after {
+  transform: scaleX(0.55);
+  opacity: 0.4;
+}
+
+.via-tabs--underline .via-tabs__tab.is-active {
+  color: var(--via-text-primary);
+}
+
+/* Sem JS (SSR / antes da 1ª medida) a aba ativa desenha o próprio sublinhado */
+.via-tabs--underline .via-tabs__tab.is-active::after {
+  transform: none;
+  opacity: 1;
+}
+
+/* Com o indicador compartilhado no lugar, o da aba some (inclusive no hover) */
+.via-tabs--underline .via-tabs__list[data-indicator] .via-tabs__tab.is-active::after {
+  opacity: 0;
+  transition: none;
+}
+
+.via-tabs--underline .via-tabs__indicator {
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--via-text-primary), var(--via-chart-ink), var(--via-text-primary));
+  border-radius: 2px 2px 0 0;
+}
+
+/* ===== Pills variant · glass ===== */
+.via-tabs--pills .via-tabs__list {
+  padding: var(--via-space-1);
+  background: linear-gradient(180deg, var(--via-navy-04), var(--via-navy-02));
+  -webkit-backdrop-filter: var(--via-material-control-blur);
+  backdrop-filter: var(--via-material-control-blur);
+  border: 0.5px solid var(--via-navy-08);
+  border-radius: var(--via-radius-sm);
+  align-self: flex-start;
+  gap: var(--via-space-0_5);
+}
+
+.via-tabs--pills .via-tabs__tab {
+  padding: var(--via-space-2) var(--via-space-3_5);
+  /* um degrau abaixo do .via-tabs__list (sm) — canto interno não vaza */
+  border-radius: var(--via-radius-xs);
+  color: var(--via-ink-2, #5E6B82);
+  position: relative;
+  z-index: 1;
+}
+
+.via-tabs--pills .via-tabs__tab:hover {
+  color: var(--via-text-primary);
+  background: var(--via-navy-03);
+}
+
+/* Sem JS a aba ativa é a própria pílula; com o indicador, a pílula é ele */
+.via-tabs--pills .via-tabs__tab.is-active,
+.via-tabs--pills .via-tabs__indicator {
+  background: var(--via-material-control-fill);
+  -webkit-backdrop-filter: var(--via-material-control-blur);
+  backdrop-filter: var(--via-material-control-blur);
+  box-shadow: 0 0 0 0.5px var(--via-navy-12), var(--via-material-control-shadow);
+}
+
+.via-tabs--pills .via-tabs__tab.is-active {
+  color: var(--via-text-primary);
+}
+
+.via-tabs--pills .via-tabs__list[data-indicator] .via-tabs__tab.is-active {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.via-tabs--pills .via-tabs__indicator {
+  top: 0;
+  border-radius: var(--via-radius-xs);
+  z-index: 0;
+}
+
+/* ===== Panel ===== */
+.via-tabs__panel {
+  padding-top: var(--via-space-4_5);
+  animation: via-tabs-fade var(--via-dur-base) var(--via-ease-snap);
+}
+
+@keyframes via-tabs-fade {
+  from { opacity: 0; transform: translateY(2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

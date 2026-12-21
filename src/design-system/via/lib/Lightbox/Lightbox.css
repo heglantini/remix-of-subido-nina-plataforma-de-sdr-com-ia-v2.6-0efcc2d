@@ -1,0 +1,161 @@
+/* ============================================
+   <Lightbox> · foto em tela cheia editorial
+   ============================================ */
+.via-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--via-z-modal, 1000);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--via-font, 'Geist', system-ui, sans-serif);
+}
+
+/* Fundo em elemento próprio: a opacidade acompanha o arrasto (scrimRef)
+   sem apagar a foto nem o chrome */
+.via-lightbox__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(10, 31, 59, 0.86), rgba(2, 22, 42, 0.96));
+  -webkit-backdrop-filter: var(--via-scrim-blur);
+  backdrop-filter: var(--via-scrim-blur);
+  /* Entrada em keyframe (não transição): a mola de saída pinta a opacidade
+     inline a cada quadro e uma transição de CSS atrasaria cada passo.
+     Saída (X/ESC/fundo/fechar de fora) = a mesma mola do gesto. */
+  animation: via-lightbox-in var(--via-dur-base) var(--via-ease-enter);
+}
+
+@keyframes via-lightbox-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.via-lightbox__content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--via-space-6);
+  cursor: zoom-out;
+  overflow: hidden;
+  touch-action: none; /* pan vertical é o gesto de dispensar, não scroll nativo */
+}
+
+.via-lightbox__img {
+  max-width: min(92vw, 1400px);
+  max-height: 86vh;
+  border-radius: var(--via-radius-md);
+  cursor: default;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 32px 80px -16px rgba(0, 0, 0, 0.62);
+  animation: via-lightbox-img-in var(--via-dur-base) var(--via-ease-enter);
+}
+
+/* Sem overshoot · em reduced-motion o token de escala vira 1 (só fade) */
+@keyframes via-lightbox-img-in {
+  from { opacity: 0; scale: var(--via-enter-scale); }
+  to   { opacity: 1; scale: 1; }
+}
+
+.via-lightbox__close,
+.via-lightbox__arrow {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+  -webkit-backdrop-filter: var(--via-material-control-blur);
+  backdrop-filter: var(--via-material-control-blur);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--via-white, #FFFFFF);
+  cursor: pointer;
+  border-radius: var(--via-radius-pill);
+  z-index: 1;
+  transition: background var(--via-dur-quick) var(--via-ease-snap), transform var(--via-dur-base) var(--via-ease-snap);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.20) inset,
+    0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.via-lightbox__close {
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+}
+
+.via-lightbox__arrow {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+}
+
+.via-lightbox__arrow--prev { left: 24px; }
+.via-lightbox__arrow--next { right: 24px; }
+
+.via-lightbox__close:hover,
+.via-lightbox__arrow:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.10));
+  border-color: rgba(255, 255, 255, 0.30);
+}
+
+.via-lightbox__close:hover { transform: rotate(90deg) scale(1.06); }
+.via-lightbox__arrow--prev:hover { transform: translateY(-50%) scale(1.08) translateX(-2px); }
+.via-lightbox__arrow--next:hover { transform: translateY(-50%) scale(1.08) translateX(2px); }
+
+.via-lightbox__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-space-6);
+  padding: var(--via-space-3_5) var(--via-space-7) var(--via-space-4_5);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.via-lightbox__caption {
+  display: flex;
+  align-items: baseline;
+  gap: var(--via-space-3);
+  color: rgba(255, 255, 255, 0.84);
+  font-size: var(--via-fs-caption);
+}
+
+.via-lightbox__counter {
+  font-family: var(--via-font-mono, monospace);
+  font-size: var(--via-fs-label);
+  color: rgba(255, 255, 255, 0.56);
+  font-variant-numeric: tabular-nums;
+}
+
+.via-lightbox__download {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-space-1_5);
+  padding: var(--via-space-1_5) var(--via-space-3_5);
+  font-family: inherit;
+  font-size: var(--via-fs-xs);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: -0.006em;
+  color: var(--via-white, #FFFFFF);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--via-radius-pill);
+  text-decoration: none;
+  transition: background var(--via-dur-quick) var(--via-ease-snap), transform var(--via-dur-quick) var(--via-ease-snap);
+}
+.via-lightbox__download:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.10));
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* fundo e foto (data-state) ficam fora: a entrada deles vira crossfade
+     sozinha (token de escala neutro); a saída vira fade no motor da mola */
+  .via-lightbox__close, .via-lightbox__arrow, .via-lightbox__download {
+    animation: none !important;
+    transition: none !important;
+  }
+}

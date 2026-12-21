@@ -1,0 +1,17 @@
+/* Geist e Geist Mono, as fontes da VIA (SIL OFL 1.1, licença em
+   src/design-system/via/assets/fonts/LICENSE.txt). Servidas pelo próprio app. */
+@font-face {
+  font-family: "Geist";
+  src: url("../design-system/via/assets/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../design-system/via/assets/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

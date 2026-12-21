@@ -1,0 +1,155 @@
+/* ============================================
+   <Sheet> · bottom sheet mobile-first
+   ============================================ */
+.via-sheet-root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--via-z-overlay, 1000);
+  pointer-events: none;
+  font-family: var(--via-font, 'Geist', system-ui, sans-serif);
+}
+
+.via-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--via-scrim);
+  -webkit-backdrop-filter: var(--via-scrim-blur);
+  backdrop-filter: var(--via-scrim-blur);
+  /* opacidade pintada pela mola (acompanha o painel) · só opacity — animar
+     backdrop-filter repintaria o blur da tela inteira a cada quadro */
+  pointer-events: auto;
+}
+
+.via-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  --via-rim: var(--via-material-thick-rim);
+  background: var(--via-material-thick-fill);
+  -webkit-backdrop-filter: var(--via-material-thick-blur);
+  backdrop-filter: var(--via-material-thick-blur);
+  border-top: var(--via-material-thick-ring);
+  border-radius: var(--via-radius-lg) var(--via-radius-lg) 0 0;
+  /* thick com a sombra virada pra cima (a folha sobe da base) */
+  box-shadow:
+    inset 0 24px 32px -28px var(--via-edge-hi),
+    0 -24px 64px -16px var(--via-shadow-ink-30),
+    0 -10px 24px -10px var(--via-shadow-ink-20);
+  pointer-events: auto;
+  isolation: isolate;
+  /* Entrada/saída/gesto: transform pintado pela mola (useDragDismiss ·
+     SPRING.panel pra entrar, SPRING.sheet pra sair) — sem keyframe */
+  max-width: 720px;
+  margin: 0 auto;
+  /* Handle/header/rodapé: o pan é do gesto de fechar, não do navegador.
+     Não alcança o scroll interno do corpo (o scroller é .via-sheet__body). */
+  touch-action: none;
+}
+
+.via-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(540px 280px at 0% 0%, var(--via-navy-04), transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.via-sheet__handle {
+  position: relative;
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--via-navy-16);
+  margin: var(--via-space-2_5) auto var(--via-space-1_5);
+  flex-shrink: 0;
+  cursor: grab;
+}
+.via-sheet__handle:active { cursor: grabbing; }
+/* Alvo de arrasto generoso além dos 36×4 visíveis */
+.via-sheet__handle::before {
+  content: '';
+  position: absolute;
+  inset: -10px -28px -8px;
+}
+
+.via-sheet__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--via-space-4);
+  padding: var(--via-space-3_5) var(--via-space-5_5) var(--via-space-3_5);
+  border-bottom: 1px solid var(--via-border-soft, rgba(10, 31, 59, 0.08));
+}
+
+.via-sheet__head-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--via-space-1);
+}
+
+.via-sheet__head h2 {
+  margin: 0;
+  font-family: var(--via-font-display, inherit);
+  font-size: var(--via-fs-h4);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: -0.018em;
+  color: var(--via-text-primary);
+}
+
+.via-sheet__head p {
+  margin: 0;
+  font-size: var(--via-fs-xs);
+  line-height: 1.5;
+  color: var(--via-ink-2, #5E6B82);
+}
+
+.via-sheet__close {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--via-radius-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--via-ink-3, #6B7891);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--via-dur-quick) var(--via-ease-snap), color var(--via-dur-quick) var(--via-ease-snap), border-color var(--via-dur-quick) var(--via-ease-snap), transform var(--via-dur-panel) var(--via-ease-snap);
+}
+.via-sheet__close:hover {
+  background: linear-gradient(180deg, var(--via-navy-06), var(--via-navy-03));
+  color: var(--via-text-primary);
+  border-color: var(--via-border-soft, rgba(10, 31, 59, 0.10));
+  transform: rotate(90deg);
+}
+
+.via-sheet__body {
+  flex: 1;
+  padding: var(--via-space-4) var(--via-space-5_5) var(--via-space-5_5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--via-text, var(--via-gray-700));
+  font-size: var(--via-fs-caption);
+  line-height: 1.6;
+  -webkit-overflow-scrolling: touch;
+}
+
+.via-sheet__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--via-space-2_5);
+  padding: 14px 20px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--via-border-soft, rgba(10, 31, 59, 0.08));
+  background: linear-gradient(180deg, var(--via-navy-02), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* painel e scrim trocam o deslize por crossfade curto (em JS) */
+  .via-sheet__close { transition: none !important; }
+}

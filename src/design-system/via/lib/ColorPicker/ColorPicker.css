@@ -1,0 +1,157 @@
+/* ============================================
+   <ColorPicker> · seletor de cor canônica + hex livre
+   ============================================ */
+.via-cp {
+  --via-rim: var(--via-material-regular-rim);
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--via-space-3_5);
+  padding: var(--via-space-4_5) var(--via-space-5);
+  border-radius: var(--via-radius-md);
+  background: var(--via-material-regular-fill);
+  -webkit-backdrop-filter: var(--via-material-regular-blur);
+  backdrop-filter: var(--via-material-regular-blur);
+  border: var(--via-material-regular-ring);
+  box-shadow: var(--via-material-regular-shadow);
+  font-family: var(--via-font, 'Geist', system-ui, sans-serif);
+  min-width: 280px;
+}
+
+.via-cp__label {
+  font-size: var(--via-fs-xs);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: -0.006em;
+  color: var(--via-text-primary);
+}
+
+.via-cp__preview {
+  display: flex;
+  align-items: center;
+  gap: var(--via-space-3);
+  padding: var(--via-space-3);
+  border-radius: var(--via-radius-sm);
+  background: var(--via-bg-2, var(--via-gray-50));
+  border: 1px solid var(--via-border-soft);
+}
+
+.via-cp__swatch {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--via-radius-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--via-white, #FFFFFF);
+  flex-shrink: 0;
+  border: 1px solid var(--via-navy-12);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.32) inset,
+    0 4px 10px -2px var(--via-shadow-ink-20);
+}
+
+.via-cp__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--via-space-0_5);
+  min-width: 0;
+}
+
+.via-cp__name {
+  margin: 0;
+  font-family: var(--via-font-display, inherit);
+  font-size: var(--via-fs-body);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: -0.014em;
+  color: var(--via-text-primary);
+}
+
+.via-cp__hex {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-space-1_5);
+  font-family: var(--via-font-mono, monospace);
+  font-size: var(--via-fs-label);
+  color: var(--via-ink-2, #5E6B82);
+  letter-spacing: 0.04em;
+}
+.via-cp__hex .prefix {
+  font-family: var(--via-font);
+  font-size: var(--via-fs-micro);
+  font-weight: var(--via-fw-bold);
+  letter-spacing: var(--via-ls-label);
+  color: var(--via-ink-3, #6B7891);
+}
+
+.via-cp__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--via-space-2);
+}
+
+.via-cp__cell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--via-radius-sm);
+  border: 1px solid var(--via-navy-08);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform var(--via-dur-base) var(--via-ease-snap), box-shadow var(--via-dur-base) var(--via-ease-snap);
+}
+
+.via-cp__cell:hover:not(:disabled) {
+  transform: scale(1.10);
+  box-shadow:
+    0 0 0 2px var(--via-navy-08),
+    0 4px 10px -2px var(--via-shadow-ink-20);
+}
+
+.via-cp__cell.is-selected {
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 2px var(--via-navy),
+    0 4px 10px -2px var(--via-shadow-ink-30);
+}
+
+.via-cp__custom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--via-space-1);
+  font-size: var(--via-fs-label);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--via-ink-3, #6B7891);
+}
+
+.via-cp__custom input {
+  padding: var(--via-space-2) var(--via-space-3);
+  font-family: var(--via-font-mono, monospace);
+  font-size: var(--via-fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--via-text-primary);
+  background: var(--via-glass-card);
+  border: 1px solid var(--via-border, #D0D5DD);
+  border-radius: var(--via-radius-sm);
+  outline: none;
+  transition: border-color var(--via-dur-quick) var(--via-ease-snap), box-shadow var(--via-dur-base) var(--via-ease-snap);
+}
+
+.via-cp__custom input:focus {
+  border-color: var(--via-navy);
+  box-shadow:
+    0 0 0 3px var(--via-navy-10),
+    0 4px 10px -4px var(--via-shadow-ink-14);
+}
+
+.via-cp.is-disabled { opacity: 0.6; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .via-cp__cell, .via-cp__custom input { transition: none !important; }
+}

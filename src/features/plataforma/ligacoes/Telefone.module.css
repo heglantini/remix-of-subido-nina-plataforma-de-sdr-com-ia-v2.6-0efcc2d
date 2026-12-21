@@ -1,0 +1,372 @@
+/* A linha de telefone na área Ligações (spec, seção 11): os dois cartões do topo,
+   o cartão da linha, a gaveta de ativar e o bloco dos Ajustes. Só tokens da VIA e do Subido; o
+   resto vem das classes da Configuração (cf*) e das Ligações (lg*). */
+
+/* Os dois cartões do topo: lado a lado quando cabem, empilhados no celular. Cada um com a altura
+   dele: esticar o do WhatsApp mudaria o desenho dele (o conteúdo é centrado na altura). */
+.tfTopo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--sb-esp-4);
+  align-items: start;
+}
+.tfTopo > * {
+  min-width: 0;
+}
+
+/* O número da linha ativa: grande o bastante para ler de relance, em algarismos de largura igual
+   (o "Hoje: 3 de 50" não pula quando muda). */
+.tfNumero {
+  font-variant-numeric: tabular-nums;
+}
+.tfLinhaTitulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.tfDados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sb-fs-apoio);
+  color: var(--sb-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+.tfDados li:first-child {
+  font-weight: var(--sb-peso-medio);
+  color: var(--sb-tinta);
+}
+
+/* O endereço para desviar no PBX da Zadarma, com o Copiar ao lado. */
+.tfDesvio {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--sb-r-item);
+  background: var(--sb-canvas);
+}
+.tfDesvio p {
+  margin: 0;
+  font-size: var(--sb-fs-apoio);
+  color: var(--sb-tinta-2);
+}
+.tfDesvioLinha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.tfDesvioLinha code {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--sb-fonte-mono);
+  font-size: var(--sb-fs-meta);
+  color: var(--sb-tinta);
+  overflow-wrap: anywhere;
+}
+/* O "Copiar" não encolhe: quem quebra a linha é o endereço, e o botão fica inteiro a 390 px. */
+.tfDesvioLinha > button {
+  flex-shrink: 0;
+}
+/* No celular, o endereço ganha a largura toda do bloco e quebra em menos linhas, e o "Copiar" desce
+   para baixo dele, à direita, como as outras ações a 599 px ou menos (P3-10). Com o botão ao lado, o
+   endereço ia para três linhas, e a última ficava sob o botão da consultora na tela de 390 x 844
+   (AL1-4). */
+@media (max-width: 599px) {
+  .tfDesvioLinha {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tfDesvioLinha > button {
+    align-self: flex-end;
+  }
+}
+
+/* Os clipes do desvio ("Ver como desviar" e "Ver como o número chama o ramal"), embaixo do endereço:
+   lado a lado e, no celular estreito, um embaixo do outro. O vão entre as linhas é o que falta da linha
+   até os 32 px do alvo de toque do link (o mesmo cálculo da pergunta dos clipes do onboarding). */
+.tfDesvioClipes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--sb-esp-4);
+  row-gap: max(var(--sb-esp-1), calc(var(--sb-esp-8) - 1lh));
+}
+/* Até 899 px, o botão da Nina flutua no canto inferior esquerdo (.gatilho: 52 px a 16 px da borda) e
+   cobria o começo dos clipes (v2.1, item 7). Os clipes vão um embaixo do outro, à direita, como o
+   "Copiar" logo acima, e o começo da caixa fica livre para o botão: o recuo leva o link para depois
+   dos 68 px do botão, com folga, nos cartões e na gaveta (revisão do PR #76, conferido de 320 a
+   493 px). O texto que não cabe quebra, alinhado à direita, em vez de vazar para a esquerda. */
+@media (max-width: 899px) {
+  .tfDesvioClipes {
+    flex-direction: column;
+    align-items: flex-end;
+    padding-inline-start: 40px;
+  }
+  .tfDesvioClipes > button {
+    /* o link do clipe se centra na linha (VerOndeAchar.module.css): aqui, à direita; quebrado em
+       duas linhas, o ícone fica na altura da primeira, junto do texto */
+    align-self: flex-end;
+    align-items: flex-start;
+    white-space: normal;
+    text-wrap: balance;
+    text-align: start;
+  }
+  .tfDesvioClipes > button > svg {
+    margin-block-start: calc((1lh - var(--sb-esp-4)) / 2);
+  }
+}
+
+/* A prévia da abertura que a Nina fala (seção 10.2). */
+.tfPrevia {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+.tfPrevia p {
+  margin: 0;
+  font-size: var(--sb-fs-meta);
+  font-weight: var(--sb-peso-medio);
+  color: var(--sb-tinta-2);
+}
+.tfPrevia blockquote {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--sb-r-item);
+  background: var(--sb-canvas);
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.5;
+  color: var(--sb-tinta);
+}
+
+/* Um bloco de texto curto dentro da gaveta (quem pode chamar a Nina, na Zadarma). */
+.tfNota {
+  margin: 0;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.5;
+  color: var(--sb-tinta-2);
+}
+
+/* As opções pequenas lado a lado (transporte, criptografia). */
+.tfLinhaCampos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--sb-esp-4);
+}
+
+/* O seletor nativo com a caixa do Input da VIA. */
+.tfSelect.tfSelect {
+  width: 100%;
+  min-height: 44px;
+  cursor: pointer;
+}
+.tfSelectCurto.tfSelectCurto {
+  width: auto;
+  min-width: 6.5rem;
+}
+.tfRotulo {
+  display: block;
+  margin-bottom: 6px;
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  color: var(--sb-tinta);
+}
+
+/* O horário de ligar: "Segunda a sexta  das [9h] até [20h]". */
+.tfHorario {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tfFaixa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 44px;
+}
+.tfFaixaNome {
+  min-width: 8.5rem;
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  color: var(--sb-tinta);
+}
+.tfFaixa span {
+  font-size: var(--sb-fs-apoio);
+  color: var(--sb-tinta-2);
+}
+
+/* Com duas opções, os interruptores se alinham e o rótulo pode quebrar no celular. */
+.tfChaves {
+  display: contents;
+}
+.tfChaves[data-transferencia] {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) min-content;
+  align-items: center;
+  justify-items: start;
+  gap: var(--sb-esp-4) var(--sb-esp-3);
+}
+.tfChaves[data-transferencia] .tfFaixa {
+  display: contents;
+}
+.tfChaves[data-transferencia] .tfFaixaNome {
+  min-width: 0;
+}
+.tfChaves > p {
+  grid-column: 1 / -1;
+}
+
+/* Os números que pediram para não receber ligações. */
+.tfOposicoes {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 2px 16px;
+  list-style: none;
+  border-radius: var(--sb-r-item);
+  background: var(--sb-canvas);
+}
+.tfOposicao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  min-height: 56px;
+  padding: 8px 0;
+  border-top: 1px solid var(--sb-linha);
+}
+.tfOposicao:first-child {
+  border-top: 0;
+}
+.tfOposicaoTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.tfOposicaoTexto b {
+  font-weight: var(--sb-peso-medio);
+  font-variant-numeric: tabular-nums;
+  color: var(--sb-tinta);
+}
+.tfOposicaoTexto span {
+  font-size: var(--sb-fs-meta);
+  color: var(--sb-tinta-2);
+}
+.tfSubH {
+  margin: 0;
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-medio);
+  color: var(--sb-tinta);
+}
+
+/* Cada agente nos dois canais (aba Agentes): "WhatsApp: em dia · Telefone: atrás". */
+.tfCanais {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sb-fs-meta);
+  color: var(--sb-tinta-2);
+}
+.tfCanal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tfCanal b {
+  font-weight: var(--sb-peso-medio);
+  color: var(--sb-tinta);
+}
+.tfCanal[data-estado="erro"] b {
+  color: var(--sb-erro);
+}
+.tfCanalErro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  font-size: var(--sb-fs-meta);
+  color: var(--sb-tinta-2);
+}
+
+/* Os canais em que o Atender não chegou, um por linha (P3-18), antes do único Tentar de novo. */
+.tfCanalErroLista {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* A nota do editor do agente sobre a abertura fixa do telefone. */
+.tfNotaEditor {
+  margin: 0;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.5;
+  color: var(--sb-tinta-2);
+}
+
+/* O selo do canal no Histórico. */
+.tfCanalHist {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* O interruptor (o cfChave da Configuração) com o anel de foco da VIA só pelo teclado. */
+.tfInterruptor:focus-visible {
+  outline: var(--via-focus-width) solid var(--via-focus-color);
+  outline-offset: var(--via-focus-offset);
+  border-radius: var(--sb-r-item);
+}
+
+/* O pé do cartão da linha. No celular, a Configuração alinha as ações à esquerda, e ali, no canto de
+   baixo, fica o botão da consultora (16 px da borda, 52 px de largura): as ações da linha ("Ativar
+   linha", "Conferir linha", "Desistir da ativação", "Tentar de novo") vão para a direita, e o grupo
+   guarda à esquerda a faixa do botão, para que nenhuma fique sob ele em qualquer rolagem (P3-10).
+   Duas ações que não cabem ao lado uma da outra quebram a linha, sempre à direita. O fim da página
+   já tem o respiro para rolar tudo acima dele (.platConteudo). */
+@media (max-width: 599px) {
+  .tfPe .tfAcoes {
+    margin-left: auto;
+    padding-left: 40px;
+    justify-content: flex-end;
+  }
+}
+
+/* P3-23: no celular, o dock (fixo a 12 px do fundo, com 72 px) e o botão da consultora (a 100 px do
+   fundo, com 52 px) cobrem a faixa de baixo da tela. Na área Ligações, toda rolagem até um elemento
+   (o foco do teclado, o foco que a tela move, a conferência que abre) desconta essa faixa e mais
+   16 px de respiro: a ação e o diagnóstico param acima deles. O visual não muda. */
+@media (max-width: 899px) {
+  :global(html):has([data-area="ligacoes"]) {
+    scroll-padding-bottom: 168px;
+  }
+}
+
+details.tfNota {
+  overflow-wrap: anywhere;
+}
+details.tfNota summary {
+  cursor: pointer;
+  color: var(--sb-tinta);
+  font-weight: var(--sb-peso-medio);
+}
+details.tfNota p {
+  margin-block: var(--sb-esp-2);
+}
+details.tfNota a {
+  text-decoration: underline;
+}

@@ -1,0 +1,690 @@
+/* =============================================================================
+   As mudanças da final na dobra 1 (spec, itens 1 a 3):
+     - "Precisa de você" com metade da altura, o cartão de destaque (a atmosfera navy da VIA);
+     - o cartão do Contexto na outra metade da coluna (claro, como os outros);
+     - a Saúde em medidor de meio círculo, com um ícone e uma palavra por item.
+   Os seletores levam o elemento (div.x) para ganhar do cartão base da D (.dvd-cartao), seja qual
+   for a ordem em que as folhas entram na página. Só tokens.
+   ============================================================================= */
+
+/* a coluna da esquerda da fileira 2: as duas metades, uma em cima da outra */
+.pilha {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--dvd-gap, 20px);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ---------- Precisa de você ---------- */
+
+/* O cartão de destaque da fileira: a superfície um passo mais densa que a dos vizinhos (de 5% a 2% de
+   --sb-azul sobre ela, em diagonal), com a atmosfera azul-aço no canto, um fio de 1 px mais forte e o
+   texto em --sb-tinta (13:1 ou mais). O botão é a ação principal da VIA. */
+div.precisa {
+  justify-content: space-between;
+  gap: 6px;
+  padding: 14px 18px 14px 20px;
+  background:
+    radial-gradient(420px 220px at 0% 0%, color-mix(in srgb, var(--via-chart-3) 18%, transparent), transparent 75%),
+    linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--sb-azul) 5%, var(--sb-branco)),
+      color-mix(in srgb, var(--sb-azul) 2%, var(--sb-branco))
+    );
+  box-shadow:
+    0 0 0 1px var(--via-navy-16),
+    var(--via-material-regular-shadow);
+  color: var(--sb-tinta);
+}
+
+.precisaTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.precisaRotulo {
+  overflow: hidden;
+  min-width: 0;
+  margin: 0;
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1.3;
+  letter-spacing: var(--sb-ls-rotulo);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* O botão é a ação principal: o par da tinta da ação com a tinta inversa (os dois invertem no escuro). */
+.precisaBotao {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: var(--sb-r-pilula);
+  background: var(--sb-navy);
+  box-shadow: 0 4px 10px -4px var(--via-shadow-ink-40);
+  color: var(--sb-tinta-inversa);
+  font-size: var(--sb-fs-meta);
+  font-weight: var(--sb-peso-medio);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--app-t-state),
+    box-shadow var(--via-dur-base) var(--via-ease-snap),
+    translate var(--via-dur-base) var(--via-ease-snap),
+    scale var(--via-dur-base) var(--via-ease-snap);
+}
+
+.precisaBotao:hover {
+  background: var(--sb-navy-2);
+  box-shadow: 0 8px 16px -6px var(--via-shadow-ink-40);
+  translate: 0 -1px;
+}
+
+.precisaBotao:active {
+  scale: var(--via-press-scale);
+  transition-duration: var(--via-dur-press);
+}
+
+.precisaBotao:focus-visible {
+  outline: none;
+  box-shadow: var(--sb-anel);
+}
+
+.precisaCorpo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.precisaFrase {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+}
+
+/* o número grande (o Num da D, com a classe dele por baixo) */
+.precisaFrase .precisaNum {
+  flex: none;
+  font-size: 2.25rem;
+  font-weight: var(--sb-peso-forte);
+  line-height: 1;
+}
+
+/* "conversas / esperando você" em 2 linhas curtas ao lado do número */
+.precisaTexto {
+  display: grid;
+  min-width: 0;
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1.25;
+}
+
+/* nunca cortado: "esperando você" pode quebrar quando falta espaço */
+.precisaTexto > span {
+  overflow-wrap: break-word;
+}
+
+.precisaFrase.precisaCalmo {
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1.3;
+}
+
+/* os 3 rostos que esperam há mais tempo, pequenos, lado a lado, com um recorte na cor da superfície
+   (separa um rosto do outro) */
+.rostos {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rosto {
+  position: relative;
+  display: flex;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--sb-branco);
+}
+
+.rosto + .rosto {
+  margin-left: -6px;
+}
+
+/* Com a Nina parada: a frase da fundação em até 2 linhas, inteira (é a causa: "sem crédito"). Para
+   caber na meia altura, os rostos saem, o número fica menor e "conversas esperando você" vira uma
+   linha só ao lado dele. */
+.precisaIA {
+  margin: 0;
+  font-size: var(--sb-fs-meta);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+div.precisa[data-parada] {
+  gap: 6px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+div.precisa[data-parada] .rostos {
+  display: none;
+}
+
+div.precisa[data-parada] .precisaFrase .precisaNum {
+  font-size: 1.75rem;
+}
+
+div.precisa[data-parada] .precisaTexto {
+  display: block;
+}
+
+/* ---------- Contexto ---------- */
+
+/* a mesma composição do "Precisa de você": o título e o atalho em cima; embaixo, "6 de 8" no tamanho
+   do "4", "campos" ao lado e a barrinha no resto da linha, na base do número (sem vão no meio) */
+div.contexto {
+  justify-content: space-between;
+  gap: 6px;
+  padding: 14px 18px 16px 20px;
+}
+
+.contextoTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.contextoTitulo {
+  min-width: 0;
+  margin: 0;
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1.3;
+  letter-spacing: var(--sb-ls-rotulo);
+}
+
+.contextoTitulo span {
+  color: var(--sb-tinta-2);
+  font-weight: var(--sb-peso-medio);
+}
+
+.contextoCorpo {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+
+.contextoNum {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  white-space: nowrap;
+}
+
+.contextoNum b {
+  color: var(--sb-tinta);
+  font-size: 2.25rem;
+  font-weight: var(--sb-peso-forte);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* a trilha com um contorno de 1 px: o fim dela se lê sobre o branco (3:1 do desenho, 1.4.11) */
+.contextoBarra {
+  display: block;
+  flex: 1 1 auto;
+  align-self: center;
+  min-width: 40px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--sb-r-pilula);
+  background: linear-gradient(180deg, var(--via-navy-10), var(--via-navy-06));
+  box-shadow: inset 0 0 0 1px var(--sb-linha-forte);
+}
+
+.contextoBarra > span {
+  display: block;
+  width: calc(var(--f, 0) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--via-chart-ink), var(--via-chart-ink-2));
+}
+
+/* completo é uma barra cheia (e o título diz): sem verde, que na VIA é só de status */
+div.contexto[data-completo] .contextoBarra > span {
+  background: var(--via-chart-ink);
+}
+
+/* ---------- Saúde ---------- */
+
+div.saude {
+  gap: 6px;
+}
+
+/* A engrenagem do admin, no lugar do (i) dos outros cartões: 32 px, com a dica no hover e no foco. */
+.saudeConfig {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.saudeConfig > a {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -4px -8px -4px 0;
+  border-radius: 50%;
+  color: var(--sb-tinta-3);
+  transition:
+    background-color var(--app-t-state),
+    color var(--app-t-state);
+}
+
+.saudeConfig > a:hover {
+  background: var(--via-navy-06);
+  color: var(--sb-tinta);
+}
+
+.saudeConfig > a:focus-visible {
+  outline: none;
+  box-shadow: var(--sb-anel);
+}
+
+.saudeConfigDica {
+  position: absolute;
+  right: -8px;
+  bottom: calc(100% + 8px);
+  z-index: 6;
+  width: max-content;
+  padding: 6px 10px;
+  border-radius: var(--sb-r-mini);
+  background: var(--dvb-fundo-dica);
+  box-shadow: var(--dvb-sombra-dica);
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-meta);
+  line-height: var(--sb-lh-ui);
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--app-t-state),
+    visibility var(--app-t-state);
+}
+
+.saudeConfig > a:hover + .saudeConfigDica,
+.saudeConfig > a:focus-visible + .saudeConfigDica {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* o meio círculo: largura até 208 px (232 a partir de 1440), centrado entre o título e a fileira de
+   ícones, com o peso visual do anel do Kanban ao lado; a frase geral no meio dele, embaixo */
+.medidor {
+  position: relative;
+  width: min(100%, 208px);
+  margin: auto;
+}
+
+.medidorSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.medidorSvg path {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: butt;
+}
+
+.medidorTrilho {
+  stroke: var(--sb-linha);
+}
+
+/* as partes: ok é status de verdade (verde); a atenção é a tinta em riscas (a textura é o 2º canal, sem
+   âmbar); parado é o coral do erro */
+.medidorSvg path[data-estado='ok'] {
+  stroke: var(--sb-sucesso);
+}
+
+.medidorSvg path[data-estado='atencao'] {
+  stroke: var(--sb-atencao);
+  stroke-dasharray: 3.5 2;
+}
+
+.medidorSvg path[data-estado='parado'] {
+  stroke: var(--sb-erro);
+}
+
+.medidorFrase {
+  position: absolute;
+  right: 18%;
+  bottom: 2px;
+  left: 18%;
+  margin: 0;
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.medidorFrase[data-estado='atencao'] {
+  color: var(--sb-atencao);
+}
+
+.medidorFrase[data-estado='parado'] {
+  color: var(--sb-erro);
+}
+
+/* os itens: um ícone e uma palavra cada, espalhados na largura do cartão. A fileira é a âncora das
+   dicas (elas nunca passam da borda do cartão, nem no celular de 390 px). */
+.saudeItens {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saudeItem {
+  display: flex;
+  min-width: 0;
+}
+
+.saudeBotao {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px 2px 0;
+  border: 0;
+  border-radius: var(--sb-r-mini);
+  background: transparent;
+  color: var(--sb-tinta-2);
+  font: inherit;
+  cursor: help;
+  transition: background-color var(--app-t-state);
+}
+
+.saudeBotao[aria-controls] {
+  cursor: pointer;
+}
+
+.saudeBotao:hover {
+  background: var(--via-navy-04);
+}
+
+.saudeBotao:focus-visible {
+  outline: none;
+  box-shadow: var(--sb-anel);
+}
+
+.saudeIcone {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--via-navy-06);
+  color: var(--sb-sucesso);
+}
+
+/* a atenção se destaca pelo disco cheio na tinta (o par navy e inversa) e pela palavra mais forte */
+.saudeIcone[data-estado='atencao'] {
+  background: var(--sb-navy);
+  color: var(--sb-tinta-inversa);
+}
+
+.saudeIcone[data-estado='parado'] {
+  background: var(--sb-erro-claro);
+  color: var(--sb-erro);
+}
+
+.saudePalavra {
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-micro);
+  font-weight: var(--sb-peso-medio);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.saudeBotao[data-estado='atencao'] .saudePalavra {
+  color: var(--sb-atencao);
+  font-weight: var(--sb-peso-forte);
+}
+
+.saudeBotao[data-estado='parado'] .saudePalavra {
+  color: var(--sb-erro);
+}
+
+/* a dica: em cima da fileira, na largura dela (encostada no lado do item das pontas; centrada nos do
+   meio, sem passar da fileira) */
+.saudeDica {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  z-index: 6;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: var(--sb-r-mini);
+  background: var(--dvb-fundo-dica);
+  box-shadow: var(--dvb-sombra-dica);
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-meta);
+  line-height: 1.4;
+  text-align: left;
+  text-wrap: pretty;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 2px);
+  transition:
+    opacity var(--app-t-state),
+    transform var(--app-t-state),
+    visibility var(--app-t-state);
+}
+
+.saudeDica b {
+  font-weight: var(--sb-peso-forte);
+}
+
+.saudeItem[data-pos='inicio'] .saudeDica {
+  left: 0;
+  transform: translate(0, 2px);
+}
+
+.saudeItem[data-pos='fim'] .saudeDica {
+  right: 0;
+  left: auto;
+  transform: translate(0, 2px);
+}
+
+/* aberta, a dica recebe o ponteiro (dá para levar o mouse até ela; a saída espera 140 ms, 1.4.13) */
+.saudeDica[data-aberta] {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.saudeItem[data-pos='inicio'] .saudeDica[data-aberta],
+.saudeItem[data-pos='fim'] .saudeDica[data-aberta] {
+  transform: none;
+}
+
+/* ---------- larguras ---------- */
+
+@media (min-width: 1440px) {
+  .medidor {
+    width: min(100%, 232px);
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1439px) {
+  .precisaFrase .precisaNum,
+  .contextoNum b {
+    font-size: 2rem;
+  }
+
+  .medidor {
+    width: min(100%, 184px);
+  }
+
+  /* 2 rostos: "esperando você" cabe ao lado do número */
+  .rosto[data-terceiro] {
+    display: none;
+  }
+}
+
+/* 1024: as duas metades viram cartões do tamanho do conteúdo, e a Saúde (na largura toda) fica na
+   horizontal: o medidor à esquerda e os itens numa grade de 3 + 2 à direita, com ícone e palavra. */
+@media (min-width: 900px) and (max-width: 1079px) {
+  .pilha {
+    grid-template-rows: none;
+  }
+
+  div.saude {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 28px;
+  }
+
+  div.saude > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  div.saude .medidor {
+    grid-column: 1;
+    width: 200px;
+    margin: 0;
+  }
+
+  div.saude .saudeItens {
+    display: grid;
+    grid-column: 2;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 12px;
+    margin: 0;
+  }
+
+  div.saude .saudeBotao {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: 8px;
+    width: 100%;
+    padding: 4px 8px 4px 4px;
+  }
+
+  div.saude .saudeDica,
+  div.saude .saudeItem[data-pos] .saudeDica {
+    left: 0;
+    right: auto;
+    transform: translate(0, 2px);
+  }
+
+  div.saude .saudeDica[data-aberta],
+  div.saude .saudeItem[data-pos] .saudeDica[data-aberta] {
+    transform: none;
+  }
+}
+
+/* 900 a 1019: o anel com as duas legendas não cabe na meia largura (os nomes saíam do cartão): as duas
+   metades ficam lado a lado e o anel ganha a fileira inteira */
+@media (min-width: 900px) and (max-width: 1019px) {
+  .pilha {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pilha + div {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 899px) {
+  .pilha {
+    display: contents;
+  }
+
+  div.precisa {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .precisaBotao {
+    min-height: 44px;
+  }
+
+  .saudeConfig > a {
+    width: 44px;
+    height: 44px;
+    margin: -10px -14px -10px 0;
+  }
+
+  div.contexto {
+    padding: 16px;
+  }
+
+  .contextoTopo a {
+    min-height: 44px;
+  }
+
+  .contextoNum b {
+    font-size: 2rem;
+  }
+
+  .medidor {
+    width: min(100%, 220px);
+  }
+
+  .saudeItens {
+    margin-top: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .precisaBotao,
+  .saudeBotao,
+  .saudeDica,
+  .saudeConfig > a,
+  .saudeConfigDica {
+    transition: none;
+  }
+}

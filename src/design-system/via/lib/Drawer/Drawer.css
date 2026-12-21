@@ -1,0 +1,153 @@
+/* ============================================
+   <Drawer> · sheet lateral · right | left | bottom
+   ============================================ */
+.via-drawer-root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--via-z-overlay, 1000);
+  pointer-events: none;
+}
+
+.via-drawer-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--via-scrim);
+  -webkit-backdrop-filter: var(--via-scrim-blur);
+  backdrop-filter: var(--via-scrim-blur);
+  /* opacidade pintada pela mola (acompanha o painel) · só opacity — animar
+     backdrop-filter repintaria o blur da tela inteira a cada quadro */
+  pointer-events: auto;
+}
+
+.via-drawer {
+  --via-rim: var(--via-material-thick-rim);
+  position: absolute;
+  background: var(--via-material-thick-fill);
+  -webkit-backdrop-filter: var(--via-material-thick-blur);
+  backdrop-filter: var(--via-material-thick-blur);
+  border: var(--via-material-thick-ring);
+  box-shadow: var(--via-material-thick-shadow);
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  isolation: isolate;
+  /* Entrada/saída/gesto: transform pintado pela mola (useDragDismiss) —
+     entra de 100% da borda com SPRING.panel, sem keyframe */
+}
+
+/* Atmosphere radial sutil */
+.via-drawer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(420px 280px at 0% 0%, var(--via-navy-04), transparent 60%),
+    radial-gradient(420px 280px at 100% 100%, var(--via-navy-03), transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Right (default) */
+.via-drawer--right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--via-radius-lg) 0 0 var(--via-radius-lg);
+}
+
+/* Left */
+.via-drawer--left {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  border-radius: 0 var(--via-radius-lg) var(--via-radius-lg) 0;
+}
+
+/* Bottom · útil pra mobile */
+.via-drawer--bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--via-radius-lg) var(--via-radius-lg) 0 0;
+  max-height: 85vh;
+}
+
+
+/* Sizes */
+.via-drawer--right.via-drawer--sm,
+.via-drawer--left.via-drawer--sm { width: 320px; max-width: 90vw; }
+.via-drawer--right.via-drawer--md,
+.via-drawer--left.via-drawer--md { width: 420px; max-width: 90vw; }
+.via-drawer--right.via-drawer--lg,
+.via-drawer--left.via-drawer--lg { width: 560px; max-width: 95vw; }
+
+.via-drawer--bottom.via-drawer--sm { max-height: 40vh; }
+.via-drawer--bottom.via-drawer--md { max-height: 60vh; }
+.via-drawer--bottom.via-drawer--lg { max-height: 80vh; }
+
+/* Head */
+.via-drawer__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--via-space-4);
+  padding: var(--via-space-5_5) var(--via-space-6) var(--via-space-4);
+  border-bottom: 1px solid var(--via-border-soft, rgba(10, 31, 59, 0.08));
+}
+
+.via-drawer__head h2 {
+  margin: 0 0 var(--via-space-1);
+  font-family: var(--via-display, 'Geist', system-ui, sans-serif);
+  font-size: var(--via-fs-h4);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: -0.018em;
+  color: var(--via-text-primary);
+}
+
+.via-drawer__head p {
+  margin: 0;
+  font-size: var(--via-fs-xs);
+  line-height: 1.5;
+  color: var(--via-ink-2, #5E6B82);
+}
+
+.via-drawer__close {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--via-radius-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--via-ink-3, #6B7891);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--via-dur-quick) var(--via-ease-snap), color var(--via-dur-quick) var(--via-ease-snap), border-color var(--via-dur-quick) var(--via-ease-snap);
+}
+
+.via-drawer__close:hover {
+  background: var(--via-navy-05);
+  color: var(--via-text-primary);
+  border-color: var(--via-border-soft, rgba(10, 31, 59, 0.08));
+}
+
+/* Body */
+.via-drawer__body {
+  flex: 1;
+  padding: var(--via-space-4) var(--via-space-6) var(--via-space-6);
+  overflow-y: auto;
+  color: var(--via-text, var(--via-gray-700));
+  font-size: var(--via-fs-caption);
+  line-height: 1.6;
+}
+
+/* Foot */
+.via-drawer__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--via-space-2_5);
+  padding: var(--via-space-3_5) var(--via-space-5);
+  border-top: 1px solid var(--via-border-soft, rgba(10, 31, 59, 0.08));
+  background: var(--via-navy-02);
+}

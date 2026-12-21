@@ -1,0 +1,136 @@
+/* ============================================
+   DataTable · sortable editorial table
+   ============================================ */
+
+.via-dt {
+  width: 100%;
+  /* SÓLIDA de propósito: tabela densa pede leitura, não vidro (regra da
+     marca · o vidro fica nos cards de métrica ao redor) */
+  background: var(--via-surface);
+  border: 1px solid var(--via-navy-10);
+  border-radius: var(--via-radius-md);
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px var(--via-shadow-ink-06),
+    0 12px 28px -16px var(--via-shadow-ink-10);
+}
+
+.via-dt__caption {
+  /* <caption> de verdade: alinhamento de bloco à esquerda, como o header antigo */
+  caption-side: top;
+  text-align: left;
+  padding: var(--via-space-3_5) var(--via-space-4);
+  font-family: var(--via-font, inherit);
+  font-size: var(--via-fs-caption);
+  font-weight: var(--via-fw-medium);
+  color: var(--via-text-primary);
+  letter-spacing: -0.004em;
+  border-bottom: 0.5px solid var(--via-navy-08, rgba(10,31,59,0.08));
+  background: linear-gradient(180deg, var(--via-navy-03), transparent);
+}
+
+.via-dt__scroll {
+  overflow-x: auto;
+}
+
+.via-dt table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--via-font, inherit);
+}
+
+.via-dt thead {
+  background: linear-gradient(180deg, var(--via-navy-04), var(--via-navy-02));
+}
+.via-dt th {
+  padding: var(--via-space-2_5) var(--via-space-3_5);
+  font-family: var(--via-font, inherit);
+  font-size: var(--via-fs-micro);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--via-ink-3, #6B7891);
+  border-bottom: 0.5px solid var(--via-navy-08, rgba(10,31,59,0.08));
+  position: relative;
+  user-select: none;
+}
+.via-dt__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+.via-dt__sort:hover { color: var(--via-text-primary); }
+.via-dt__sort.on { color: var(--via-text-primary); }
+.via-dt__chev { display: inline-flex; align-items: center; }
+.via-dt__chev .muted { opacity: 0.35; }
+.via-dt__th-static {
+  display: inline-block;
+}
+.via-dt__th-meta {
+  display: block;
+  margin-top: var(--via-space-1);
+  font-style: normal;
+  font-size: var(--via-fs-micro);
+  color: var(--via-ink-3, #6B7891);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.via-dt td {
+  padding: var(--via-space-3) var(--via-space-3_5);
+  font-size: var(--via-fs-caption);
+  color: var(--via-text, #344054);
+  border-bottom: 0.5px solid var(--via-navy-08, rgba(10,31,59,0.08));
+  vertical-align: middle;
+}
+.via-dt tbody tr:last-child td { border-bottom: none; }
+
+/* --- Density --- */
+.via-dt--compact th { padding: var(--via-space-2) var(--via-space-3); }
+.via-dt--compact td { padding: 9px var(--via-space-3); }
+.via-dt--comfortable th { padding: var(--via-space-3) var(--via-space-4); }
+.via-dt--comfortable td { padding: 13px var(--via-space-4); }
+
+/* --- Zebra --- */
+.via-dt--zebra tbody tr:nth-child(even) {
+  background: var(--via-gray-50, #F7F8FA);
+}
+
+/* --- Hover · subtle, no shift --- */
+.via-dt tbody tr {
+  transition: background var(--via-dur-quick) var(--via-ease-snap);
+}
+.via-dt tbody tr:hover {
+  background: var(--via-navy-04, rgba(10,31,59,0.04));
+}
+.via-dt tbody tr.is-clickable {
+  cursor: pointer;
+}
+.via-dt tbody tr.is-clickable:focus-visible {
+  outline: var(--via-focus-width) solid var(--via-focus-color);
+  outline-offset: calc(-1 * var(--via-focus-width));
+}
+
+.via-dt__empty {
+  text-align: center;
+  padding: var(--via-space-10) var(--via-space-4) !important;
+  color: var(--via-ink-3, #6B7891);
+  font-size: var(--via-fs-caption);
+}
+
+/* --- Mobile · horizontal scroll preserved --- */
+@media (max-width: 720px) {
+  .via-dt table { min-width: 560px; }
+  .via-dt__scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

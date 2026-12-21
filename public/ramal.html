@@ -1,0 +1,259 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="referrer" content="strict-origin" />
+<meta
+  http-equiv="Content-Security-Policy"
+  content="default-src 'none'; script-src 'unsafe-inline' https://my.zadarma.com/webphoneWebRTCWidget/v8/js/ https://api.zadarma.com/sys/webrtc/; connect-src wss:; media-src https://my.zadarma.com/assets/ blob:; base-uri 'none'; form-action 'none'"
+/>
+<title>Ramal</title>
+<body hidden>
+  <audio id="zdrm-webRTCRemoteView" autoplay></audio>
+  <audio
+    id="zdrm-incomingRing"
+    preload="none"
+    src="https://my.zadarma.com/assets/incoming-call.mp3"
+  ></audio>
+  <audio id="zdrm-outgoingRing"></audio>
+  <audio id="zdrm-hangup"></audio>
+  <script>
+    "use strict";
+    // Só roda dentro do frame com sandbox. A página principal nunca carrega
+    // os globais do SDK, nem recebe os objetos SIP ou o identificador completo.
+    if (self !== parent && self.origin === "null") {
+      addEventListener("message", function receber(e) {
+        if (e.source !== parent || !e.ports[0]) return;
+        removeEventListener("message", receber);
+        const canal = e.ports[0];
+        const remoto = document.getElementById("zdrm-webRTCRemoteView");
+        let api,
+          conectado = false,
+          chamada = null,
+          encerrando = false,
+          audio,
+          destino,
+          proximo = 0;
+        function falhar(e) {
+          e?.preventDefault?.();
+          canal.postMessage("erro");
+        }
+        for (const nome of ["log", "warn", "error", "info", "debug"]) console[nome] = () => {};
+        addEventListener(
+          "error",
+          (e) => {
+            if (e.target === window || e.target instanceof HTMLScriptElement || e.target === remoto)
+              falhar(e);
+          },
+          true,
+        );
+        addEventListener("unhandledrejection", falhar);
+        addEventListener("offline", falhar);
+        function liberar() {
+          destino?.stream.getTracks().forEach((t) => t.stop());
+          destino = undefined;
+          audio?.close();
+          audio = undefined;
+          proximo = 0;
+          remoto.onplaying = null;
+          remoto.pause();
+          remoto.srcObject = null;
+        }
+        addEventListener("pagehide", () => {
+          liberar();
+          api?.unreg();
+        });
+        function terminar() {
+          if (!chamada) return;
+          chamada.pararEspera?.();
+          chamada = null;
+          encerrando = false;
+          liberar();
+          canal.postMessage("livre");
+        }
+        // O número só existe no telefone isolado. Compare com a origem da reserva
+        // usando um identificador diferente a cada toque, inclusive na mesma aba.
+        async function identificar(toque, numero) {
+          if (!toque) return;
+          const digitos = numero.replace(/^00/, "");
+          let n = /^\d{10,11}$/.test(digitos) ? "55" + digitos : digitos;
+          if (/^55[1-9]{2}[6-9]\d{7}$/.test(n)) n = n.slice(0, 4) + "9" + n.slice(4);
+          if (!/^55[1-9]{2}([2-5]\d{7}|9\d{8})$/.test(n)) return;
+          const dados = new TextEncoder().encode(toque + ":" + n);
+          const hash = await crypto.subtle.digest("SHA-256", dados);
+          return Array.from(new Uint8Array(hash), (x) => x.toString(16).padStart(2, "0")).join("");
+        }
+        function status(evento, info) {
+          if (evento === "incoming" && conectado && !chamada) {
+            const numero = String(info?.caller ?? "").replace(/\D/g, "");
+            const toque = self.crypto?.randomUUID?.();
+            const origem = identificar(toque, numero).catch(() => undefined);
+            chamada = { aceitou: false, confirmada: false, toque, origem };
+            canal.postMessage({
+              evento: "tocando",
+              toque,
+              final: numero.length > 4 ? numero.slice(-4) : undefined,
+            });
+          } else if (evento === "confirmed" && chamada && destino && !encerrando) {
+            if (chamada.confirmada) return;
+            const atual = chamada;
+            atual.confirmada = true;
+            // O callback global do SDK não informa qual ligação acabou.
+            // A sessão JsSIP v8 tem o evento de fim da ligação específica.
+            const sessao = window.zdrmWebPhone?.webCallSession;
+            if (sessao?.on) {
+              atual.sessao = sessao;
+              sessao.on("ended", () => {
+                if (chamada === atual) terminar();
+              });
+            }
+            // Uma trilha "live" pode continuar sem mídia recebida. Uma
+            // confirmação de outra chamada nunca pode concluir esta.
+            atual.origem.then((origem) => {
+              atual.identificada = true;
+              atual.prova = origem;
+              confirmarAudio();
+            });
+            function confirmarAudio() {
+              if (
+                chamada !== atual ||
+                encerrando ||
+                atual.anunciada ||
+                !destino ||
+                remoto.paused ||
+                remoto.readyState < 2
+              )
+                return;
+              atual.pararEspera?.();
+              const trilha = remoto.srcObject
+                ?.getAudioTracks()
+                .find((t) => t.readyState === "live" && t.enabled);
+              if (!trilha) return;
+              if (trilha.muted) {
+                trilha.addEventListener("unmute", confirmarAudio, { once: true });
+                atual.pararEspera = () => trilha.removeEventListener("unmute", confirmarAudio);
+                return;
+              }
+              if (!atual.identificada) return;
+              atual.anunciada = true;
+              remoto.onplaying = null;
+              canal.postMessage({ evento: "conversa", toque: atual.toque, origem: atual.prova });
+            }
+            // O áudio pode começar antes da confirmação ou logo após.
+            remoto.onplaying = confirmarAudio;
+            if (remoto.readyState >= 2) confirmarAudio();
+          } else if (["busy", "canceled", "rejected"].includes(evento)) terminar();
+          else if (["Connecting", "BROWSER_NOT_SUPPORTED"].includes(evento)) falhar();
+        }
+        async function iniciar({ login, chave }) {
+          window.ZDRMscriptDiv = document.createElement("div");
+          document.body.append(window.ZDRMscriptDiv);
+          // Versões do carregador oficial v8. O CDN não fornece CORS para SRI.
+          await Promise.all(
+            [
+              "socket.io.js",
+              "detectWebRTC.min.js",
+              "jssip.min.js?v=7",
+              "md5.min.js",
+              "widget-api.min.js?sub_v=68",
+            ].map(
+              (nome) =>
+                new Promise((resolve, reject) => {
+                  const script = document.createElement("script");
+                  script.onload = resolve;
+                  script.onerror = reject;
+                  script.src = "https://my.zadarma.com/webphoneWebRTCWidget/v8/js/" + nome;
+                  document.head.append(script);
+                }),
+            ),
+          );
+          // reg() anuncia registered e connected antes de abrir o socket.
+          const conectar = window.io;
+          window.io = (...args) => {
+            const socket = conectar(...args);
+            socket.on("init", () => {
+              if (conectado) return;
+              conectado = true;
+              canal.postMessage("livre");
+            });
+            for (const erro of [
+              "disconnect",
+              "error",
+              "connect_failed",
+              "connect_error",
+              "reconnect_failed",
+            ])
+              socket.on(erro, falhar);
+            return socket;
+          };
+          Object.defineProperty(navigator, "mediaDevices", {
+            value: {
+              async getUserMedia() {
+                if (!destino) throw new Error();
+                return destino.stream;
+              },
+            },
+          });
+          api = new ZadarmaWebphoneAPI();
+          // O SDK não emite status quando o JSONP volta sem domínio.
+          const resposta = api.zadarmaCallbackAnswer.bind(api);
+          api.zadarmaCallbackAnswer = (dados) => {
+            if (!destino || encerrando) return;
+            if (!dados?.domain) return falhar();
+            resposta(dados);
+          };
+          const resultado = api.init({
+            type: "site",
+            language: "en",
+            sip: login,
+            key: chave,
+            getSipsCallback(sips, erro) {
+              if (erro || sips?.disabled || !sips?.pbx?.some((s) => s.name === login))
+                return falhar();
+              api.reg(login);
+            },
+            getStatusMessage: status,
+            // O SDK v8 chama esta função sem verificar se existe quando
+            // reutiliza o preço na próxima ligação. A Nina só recebe chamadas aqui.
+            callbackGetPrice: () => undefined,
+            callbackEndCall() {
+              // Uma chamada que ainda toca não teve sessão para encerrar.
+              if (chamada?.aceitou && !chamada.sessao) terminar();
+            },
+          });
+          if (resultado !== "BROWSER_SUPPORTED") falhar();
+        }
+        async function atender() {
+          chamada.aceitou = true;
+          audio = new AudioContext({ sampleRate: 48000 });
+          destino = audio.createMediaStreamDestination();
+          const atual = audio;
+          await atual.resume();
+          if (atual === audio) api.answer();
+        }
+        canal.onmessage = ({ data }) => {
+          canal.onmessage = ({ data }) => {
+            if (!chamada || encerrando) return;
+            if (data === "atender") atender().catch(falhar);
+            else if (data === "encerrar") {
+              encerrando = true;
+              liberar();
+              // O cancelamento ainda pode estar em trânsito. O SDK confirma
+              // o fim por canceled/rejected ou pelo evento da sessão.
+              api.finishCall();
+            } else if (audio && data instanceof Float32Array) {
+              const buffer = audio.createBuffer(1, data.length, 48000);
+              buffer.copyToChannel(data, 0);
+              const fonte = audio.createBufferSource();
+              fonte.buffer = buffer;
+              fonte.connect(destino);
+              if (proximo < audio.currentTime || proximo > audio.currentTime + 0.2)
+                proximo = audio.currentTime + 0.04;
+              fonte.start(proximo);
+              proximo += buffer.duration;
+            }
+          };
+          iniciar(data).catch(falhar);
+        };
+      });
+    }
+  </script>
+</body>

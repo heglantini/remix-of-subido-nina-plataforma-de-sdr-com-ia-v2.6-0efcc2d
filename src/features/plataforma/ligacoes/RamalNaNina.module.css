@@ -1,0 +1,65 @@
+.avisos {
+  display: contents;
+}
+
+@media (max-width: 380px) {
+  .topoMovel.topoMovel:has(.controle) {
+    gap: var(--sb-esp-1);
+    padding-inline: var(--sb-esp-2);
+  }
+
+  .topoMovel:has(.controle) .nomeMovel {
+    display: none;
+  }
+}
+
+/* Só reposiciona o aviso do Chat enquanto houver um cartão do ramal. */
+.avisos:has(> .cartao) {
+  position: fixed;
+  inset-block-start: calc(env(safe-area-inset-top, 0px) + var(--sb-esp-4));
+  inset-inline-end: var(--sb-esp-4);
+  z-index: 110;
+  width: min(24rem, calc(100% - 2 * var(--sb-esp-4)));
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 2 * var(--sb-esp-4));
+  display: grid;
+  gap: var(--sb-esp-3);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--sb-r-card);
+  box-shadow: var(--sb-sombra-card);
+}
+
+.avisos:has(> .cartao) > aside {
+  position: static;
+  width: 100%;
+}
+
+.cartao {
+  padding: var(--sb-esp-4);
+  background: var(--sb-branco);
+  color: var(--sb-tinta);
+  border-radius: var(--sb-r-card);
+  font-size: var(--sb-fs-corpo);
+  overflow-wrap: anywhere;
+}
+
+.titulo,
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-esp-2);
+}
+
+.titulo {
+  font-weight: var(--sb-peso-forte);
+}
+
+.acoes {
+  flex-wrap: wrap;
+  margin-top: var(--sb-esp-3);
+}
+
+.mensagem {
+  margin: var(--sb-esp-2) 0 0;
+  color: var(--sb-tinta-2);
+}

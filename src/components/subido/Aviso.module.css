@@ -1,0 +1,76 @@
+/* O aviso é o Alert da VIA (via-alert). Aqui fica o que a Nina precisa a mais: a ação que desce para a
+   linha de baixo quando não cabe e o alvo de 36px no fechar. Não usa o via-alert__action da VIA: ele
+   repinta qualquer botão de dentro, e a ação daqui já é um Botao. */
+.aviso.aviso {
+  flex-wrap: wrap;
+  line-height: var(--sb-lh-ui);
+}
+
+.aviso.aviso[data-compacto] {
+  align-items: center;
+}
+
+/* No escuro o verde cheio some no fundo: o ícone usa o passo claro. */
+.aviso[data-tom='sucesso'] .icone.icone {
+  color: var(--via-success-text);
+}
+
+.aviso[data-tom='erro'] .icone.icone {
+  color: var(--via-coral-dark);
+}
+
+.texto {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: 2px;
+  min-width: 0;
+  /* uma palavra longa (o nome de um arquivo, um link) quebra em vez de passar por baixo do fechar */
+  overflow-wrap: anywhere;
+  /* a primeira linha alinhada ao meio do ícone de 28px */
+  padding-block: 4px;
+}
+
+.aviso[data-compacto] .texto {
+  padding-block: 0;
+}
+
+.titulo.titulo {
+  font-weight: var(--sb-peso-forte);
+}
+
+/* A ação fica à direita quando cabe e desce para baixo do texto quando não cabe. */
+.acao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sb-esp-2);
+  align-self: center;
+}
+
+.fechar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--sb-controle-compacto);
+  height: var(--sb-controle-compacto);
+  margin: calc(var(--sb-esp-1) * -1) calc(var(--sb-esp-1) * -1) calc(var(--sb-esp-1) * -1) 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--via-radius-sm);
+  background: transparent;
+  color: var(--sb-tinta-2);
+  cursor: pointer;
+  transition:
+    background-color var(--app-t-state),
+    color var(--app-t-state);
+}
+
+.fechar:hover {
+  background: var(--via-navy-06);
+  color: var(--sb-tinta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fechar {
+    transition: none;
+  }
+}

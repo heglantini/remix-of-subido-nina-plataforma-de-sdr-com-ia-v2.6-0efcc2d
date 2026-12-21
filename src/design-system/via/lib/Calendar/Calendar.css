@@ -1,0 +1,213 @@
+/* ============================================
+   <Calendar> · standalone editorial · pt-BR
+   ============================================ */
+.via-cal {
+  --via-rim: var(--via-material-regular-rim);
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--via-space-3_5);
+  padding: var(--via-space-4_5) var(--via-space-5);
+  width: 320px;
+  background: var(--via-material-regular-fill);
+  -webkit-backdrop-filter: var(--via-material-regular-blur);
+  backdrop-filter: var(--via-material-regular-blur);
+  border: var(--via-material-regular-ring);
+  border-radius: var(--via-radius-md);
+  box-shadow: var(--via-material-regular-shadow);
+  font-family: var(--via-font, 'Geist', system-ui, sans-serif);
+  isolation: isolate;
+}
+
+.via-cal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px 180px at 0% 0%, var(--via-navy-04), transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.via-cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-space-2);
+}
+
+.via-cal__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--via-radius-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--via-ink-2, #5E6B82);
+  cursor: pointer;
+  transition: background var(--via-dur-quick) var(--via-ease-snap), color var(--via-dur-quick) var(--via-ease-snap), border-color var(--via-dur-quick) var(--via-ease-snap);
+}
+.via-cal__nav:hover {
+  background: var(--via-navy-06);
+  color: var(--via-text-primary);
+  border-color: var(--via-navy-12);
+}
+.via-cal__nav:active {
+  background: var(--via-navy-10);
+  transition-duration: var(--via-dur-press);
+}
+
+.via-cal__month {
+  margin: 0;
+  font-family: var(--via-font-display, inherit);
+  font-size: var(--via-fs-sm);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: -0.014em;
+  color: var(--via-text-primary);
+  text-transform: capitalize;
+}
+
+.via-cal__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--via-space-0_5);
+}
+.via-cal__weekdays > span {
+  text-align: center;
+  font-family: var(--via-font-mono, var(--via-font, monospace));
+  font-size: var(--via-fs-micro);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--via-ink-3, #6B7891);
+  padding-bottom: var(--via-space-1);
+}
+
+/* role=grid · embrulha cabeçalho + dias mantendo o gap da coluna do .via-cal */
+.via-cal__table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--via-space-3_5);
+}
+
+.via-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--via-space-0_5);
+}
+
+/* Semana (role=row) · subgrid: células seguem as 7 colunas e o gap do grid */
+.via-cal__row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.via-cal__cell,
+.via-cal__cell-empty {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--via-radius-sm);
+  font-family: inherit;
+  font-size: var(--via-fs-xs);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: -0.004em;
+  color: var(--via-text, var(--via-gray-700));
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  padding: var(--via-space-1);
+  transition:
+    background var(--via-dur-quick) var(--via-ease-snap),
+    color var(--via-dur-quick) var(--via-ease-snap),
+    border-color var(--via-dur-quick) var(--via-ease-snap),
+    transform var(--via-dur-quick) var(--via-ease-snap);
+}
+
+.via-cal__cell-empty {
+  cursor: default;
+  pointer-events: none;
+}
+
+.via-cal__cell:hover:not(.is-disabled):not(.is-selected) {
+  background: var(--via-navy-06);
+  color: var(--via-text-primary);
+}
+
+.via-cal__cell:active:not(.is-disabled) {
+  transform: scale(var(--via-press-scale-sm));
+  transition-duration: var(--via-dur-press);
+}
+
+.via-cal__cell.is-out {
+  color: var(--via-gray-500, #667085);
+}
+
+.via-cal__cell.is-today:not(.is-selected) {
+  font-weight: var(--via-fw-semibold);
+  color: var(--via-text-primary);
+  background: var(--via-navy-04);
+}
+.via-cal__cell.is-today:not(.is-selected) .via-cal__cell-num::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--via-text-primary);
+}
+
+.via-cal__cell.is-selected {
+  background: linear-gradient(180deg, var(--via-navy), var(--via-navy-deep));
+  color: var(--via-white, #FFFFFF);
+  border-color: var(--via-navy, #0A1F3B);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.10) inset,
+    0 4px 10px -4px var(--via-shadow-ink-30);
+}
+
+.via-cal__cell.is-disabled {
+  color: var(--via-gray-400, #98A2B3);
+  cursor: not-allowed;
+  text-decoration: line-through;
+  text-decoration-color: var(--via-gray-300);
+}
+
+.via-cal__cell-num {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+
+.via-cal__cell-markers {
+  display: inline-flex;
+  gap: var(--via-space-0_5);
+}
+
+.via-cal__cell-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+}
+.via-cal__cell-dot--navy    { background: var(--via-navy, #0A1F3B); }
+.via-cal__cell-dot--coral   { background: var(--via-coral, #B85C5C); }
+.via-cal__cell-dot--success { background: var(--via-success, #1F8A5B); }
+
+.via-cal__cell.is-selected .via-cal__cell-dot--navy {
+  background: var(--via-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .via-cal__cell,
+  .via-cal__nav { transition: none !important; }
+}

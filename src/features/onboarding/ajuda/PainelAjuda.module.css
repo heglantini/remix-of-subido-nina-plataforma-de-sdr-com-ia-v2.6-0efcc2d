@@ -1,0 +1,189 @@
+/* O "Fale com a Nina" dentro do onboarding. O painel é o da plataforma (PainelNina.module.css): aqui
+   fica só o que muda de lugar (a área onde ele abre) e o que a ajuda acrescenta (o assunto e a lista
+   de passos). As classes vêm dobradas onde precisam vencer as do painel em qualquer ordem do CSS. */
+
+/* A área onde o painel abre: a tela abaixo da barra de etapas. O painel se ancora no canto dela
+   (16 px da esquerda e de baixo), em cima do símbolo, como na plataforma. */
+.area {
+  position: fixed;
+  inset: var(--onb-nav-h, 4.5rem) 0 0 0;
+  pointer-events: none;
+}
+
+.painel.painel {
+  bottom: var(--aj-pe, 16px);
+  height: min(720px, calc(100% - var(--aj-pe, 16px) - 16px));
+  pointer-events: auto;
+}
+
+/* o que a Nina viu: uma faixa no topo da conversa, no lugar da saudação */
+.assunto {
+  display: flex;
+  gap: var(--sb-esp-3);
+  margin: var(--sb-esp-5) 0 var(--sb-esp-2);
+  padding: var(--sb-esp-3) var(--sb-esp-4);
+  border-radius: var(--sb-r-item);
+  background: var(--via-navy-04);
+  box-shadow: inset 0 0 0 1px var(--via-border-soft);
+  animation: assunto-entra var(--via-dur-panel) var(--via-ease-enter) 0.24s both;
+}
+
+.assuntoIcone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--sb-erro);
+}
+
+.assuntoTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.45;
+  color: var(--sb-tinta-2);
+}
+
+.assuntoTexto b {
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta);
+  text-wrap: pretty;
+}
+
+.assuntoValor {
+  font-family: var(--sb-fonte-mono);
+  font-size: var(--sb-fs-meta);
+  color: var(--sb-tinta-2);
+  overflow-wrap: anywhere;
+}
+
+/* a linha do diagnóstico da Evolution, quando chega */
+.assuntoLinha {
+  margin-top: 2px;
+  color: var(--sb-tinta);
+  text-wrap: pretty;
+}
+
+/* a resposta da IA vem com quebras de linha (passos numerados): elas ficam */
+.falaTexto {
+  white-space: pre-line;
+}
+
+/* os guias em vídeo que a resposta indica */
+.guias {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sb-esp-2);
+  margin-top: var(--sb-esp-3);
+}
+
+.guia {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px 8px 12px;
+  border: var(--via-material-control-ring);
+  border-radius: var(--sb-r-pilula);
+  background: var(--via-material-control-fill);
+  box-shadow: var(--via-material-control-shadow);
+  color: var(--sb-tinta);
+  font: inherit;
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    box-shadow var(--via-dur-base) var(--via-ease-snap),
+    translate var(--via-dur-base) var(--via-ease-snap);
+}
+
+.guia:hover {
+  translate: 0 -1px;
+  box-shadow: var(--via-material-control-lift);
+}
+
+.guia:focus-visible {
+  outline: none;
+  box-shadow: var(--sb-anel);
+}
+
+.guiaPlay {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* de onde sai a resposta, quando é a IA do Lovable (custa mais) */
+.fonte {
+  margin: 0 0 var(--sb-esp-2);
+  font-size: var(--sb-fs-meta);
+  line-height: 1.4;
+  color: var(--sb-tinta-3);
+  text-wrap: pretty;
+}
+
+@keyframes assunto-entra {
+  from {
+    opacity: 0;
+    transform: translateY(var(--via-enter-shift));
+  }
+}
+
+/* O painel abre do símbolo. No celular o símbolo do onboarding fica no pé da tela (não há o menu de
+   baixo da plataforma), então o círculo de onde o painel nasce desce junto. */
+@keyframes ajuda-abre-celular {
+  0% {
+    clip-path: circle(26px at 42px calc(100% - 26px - var(--aj-pe, 16px)));
+    background-color: var(--sb-nina-disco);
+  }
+  35% {
+    background-color: var(--via-surface-elev);
+  }
+  100% {
+    clip-path: circle(150% at 42px calc(100% - 26px - var(--aj-pe, 16px)));
+    background-color: var(--via-surface-elev);
+  }
+}
+
+@keyframes ajuda-fecha-celular {
+  0% {
+    clip-path: circle(150% at 42px calc(100% - 26px - var(--aj-pe, 16px)));
+    background-color: var(--via-surface-elev);
+  }
+  70% {
+    background-color: var(--via-surface-elev);
+  }
+  100% {
+    clip-path: circle(26px at 42px calc(100% - 26px - var(--aj-pe, 16px)));
+    background-color: var(--sb-nina-disco);
+  }
+}
+
+@media (max-width: 899px) {
+  .painel.painel {
+    bottom: 0;
+    height: auto;
+  }
+
+  .painel.painel[data-fase="abrindo"] {
+    animation-name: ajuda-abre-celular;
+  }
+
+  .painel.painel[data-fase="fechando"] {
+    animation-name: ajuda-fecha-celular;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assunto {
+    animation: none;
+  }
+}

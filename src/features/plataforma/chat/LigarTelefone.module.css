@@ -1,0 +1,67 @@
+/* O canal "Por telefone" da janela do Ligar (spec, seção 11.2). O resto vem das
+   classes da própria janela (BotaoLigar.module.css): o estado de relance, os cartões de rádio, o pé. */
+
+/* "Para +55 48 98844-6890", com o "Marcar este número como não ligar" ao lado, discreto. */
+.ltNumero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px var(--sb-esp-3);
+  min-width: 0;
+}
+
+.ltNumero:focus {
+  outline: none;
+}
+
+.ltNumero:focus-visible {
+  outline: 2px solid var(--sb-azul);
+  outline-offset: 2px;
+  border-radius: var(--sb-r-item);
+}
+
+.ltPara {
+  margin: 0;
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+}
+
+.ltPara b {
+  color: var(--sb-tinta);
+  font-weight: var(--sb-peso-forte);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A confirmação dentro da janela (marcar e liberar): uma faixa com a pergunta e os dois botões. Fica
+   na janela, e não num diálogo por cima, para o Esc e o clique fora seguirem a regra da janela. */
+.ltConfirma {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-3);
+  padding: 14px var(--sb-esp-4);
+  border-radius: var(--sb-r-item);
+  background: var(--via-navy-04);
+  box-shadow: inset 0 0 0 1px var(--via-border-soft);
+}
+
+.ltConfirma p {
+  margin: 0;
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.5;
+}
+
+.ltConfirmaAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sb-esp-2);
+}
+
+/* O resultado do marcar e do liberar, de relance. */
+.ltAviso {
+  margin: 0;
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-meta);
+}

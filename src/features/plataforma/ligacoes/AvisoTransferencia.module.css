@@ -1,0 +1,41 @@
+.cartao {
+  position: fixed;
+  inset-block-start: calc(env(safe-area-inset-top, 0px) + var(--sb-esp-4));
+  inset-inline-end: var(--sb-esp-4);
+  z-index: 35;
+  box-sizing: border-box;
+  width: min(24rem, calc(100% - 2 * var(--sb-esp-4)));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--sb-esp-3);
+  align-items: start;
+  padding: var(--sb-esp-4);
+  background: var(--sb-branco);
+  color: var(--sb-tinta);
+  border-radius: var(--sb-r-card);
+  box-shadow: var(--sb-sombra-card);
+}
+.icone {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sb-azul-claro);
+  color: var(--sb-azul-texto);
+}
+.conteudo {
+  min-width: 0;
+  padding-top: 4px;
+}
+.titulo {
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+}
+.texto {
+  margin: var(--sb-esp-1) 0 var(--sb-esp-3);
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  color: var(--sb-tinta-2);
+}

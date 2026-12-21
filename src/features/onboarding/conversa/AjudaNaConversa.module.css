@@ -1,0 +1,572 @@
+/* A conversa com ajuda do onboarding (spec, seção 7, a variação E): a
+   pílula "Não entendi" embaixo do balão da pergunta, a Nina escondida atrás dela (sai no hover e no
+   foco) e a ajuda numa faixa dentro da conversa. Só os tokens do app. O que é da ajuda tem contorno e
+   régua, nunca o balão cheio: ele é só da resposta que vale, e é ela que ganha o check. */
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===========================================================================
+   a pergunta da vez
+   =========================================================================== */
+
+/* a pílula e a Nina escondida atrás dela: o balão da pergunta é um balão comum */
+.vez {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  max-width: 100%;
+  margin-top: 6px;
+}
+
+/* a Nina, parada, fica inteira atrás da pílula e invisível: nenhuma ponta dela à vista */
+.espia {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 0;
+  rotate: -14deg;
+  transition:
+    translate 0.5s var(--sb-ease-mola-leve),
+    rotate 0.5s var(--sb-ease-mola-leve),
+    opacity 0.2s var(--via-ease-out);
+}
+
+/* a área do mouse um pouco maior que o disco: passar da pílula para ela não fecha a dica */
+.espia::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+}
+
+/* o mouse ou o foco na pílula: ela sai de trás da pílula para falar */
+.espia[data-fora] {
+  opacity: 1;
+  pointer-events: auto;
+  translate: 36px 0;
+  rotate: 0deg;
+}
+
+/* a pílula: o botão de verdade, para o mouse, o teclado e o leitor de tela */
+.pilula {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px 0 9px;
+  border: 1px solid var(--sb-linha-forte);
+  border-radius: var(--sb-r-pilula);
+  background: var(--sb-branco);
+  font-family: var(--sb-fonte);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  line-height: 1;
+  color: var(--sb-tinta-2);
+  cursor: pointer;
+  transition:
+    color var(--via-dur-quick) var(--via-ease-snap),
+    border-color var(--via-dur-quick) var(--via-ease-snap),
+    opacity var(--via-dur-quick) var(--via-ease-snap),
+    translate 0.3s var(--sb-ease-mola-leve),
+    box-shadow 0.3s var(--via-ease-out);
+  animation: pilula-entra 0.5s var(--via-ease-out) 0.45s both;
+}
+
+@keyframes pilula-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.pilula svg {
+  transition: rotate 0.5s var(--sb-ease-mola-leve);
+}
+
+.pilula:hover:not([aria-disabled="true"]) {
+  border-color: var(--sb-tinta-3);
+  color: var(--sb-tinta);
+  translate: 0 -1px;
+  box-shadow: 0 8px 16px -10px color-mix(in srgb, var(--sb-sombra) 45%, transparent);
+}
+
+.pilula:hover:not([aria-disabled="true"]) svg {
+  rotate: -16deg;
+}
+
+.pilula[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pilula:focus-visible,
+.acao:focus-visible,
+.desfazer:focus-visible {
+  outline: none;
+  box-shadow: var(--sb-anel);
+}
+
+/* ===========================================================================
+   o balão da dica (um portal, fixo na janela)
+   =========================================================================== */
+
+.balao {
+  position: fixed;
+  z-index: var(--via-z-tooltip, 1300);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 16px));
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: var(--sb-branco);
+  box-shadow: var(--sb-sombra-flutuante);
+  color: var(--sb-tinta);
+  font-family: var(--sb-fonte);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  line-height: 1.4;
+  text-align: left;
+  text-wrap: pretty;
+  pointer-events: none;
+  visibility: hidden;
+  /* o `top` é o meio da pílula: o balão fica centrado nela, com uma ou duas linhas */
+  translate: 0 -50%;
+  transform-origin: -8px 50%;
+}
+
+.balao[data-pronto] {
+  visibility: visible;
+  animation: balao-cresce 0.4s var(--sb-ease-mola-leve) both;
+}
+
+.balao > span {
+  display: inline-block;
+  animation: palavra 0.32s var(--via-ease-out) both;
+  animation-delay: calc(150ms + var(--i) * 46ms);
+}
+
+/* a ponta, virada para a Nina */
+.balao::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 6px);
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: inherit;
+  box-shadow: -1px 1px 0 var(--via-border-soft);
+  rotate: 45deg;
+}
+
+@keyframes balao-cresce {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes palavra {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+/* ===========================================================================
+   a faixa de ajuda, dentro da conversa
+   =========================================================================== */
+
+.zona {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 3px;
+}
+
+/* a régua de 1 px sai da Nina e desce pela conversa de ajuda */
+.aparte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 10px 8px 24px;
+  padding: 0 0 4px 22px;
+  border-left: 1px solid var(--sb-linha-forte);
+  animation: aparte-entra 0.45s var(--via-ease-out) both;
+}
+
+@keyframes aparte-entra {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+.cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 28px;
+  margin: 0;
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1.4;
+  color: var(--sb-tinta);
+}
+
+/* A Nina na ponta da régua: é ela quem fala ali. O próprio símbolo (o desenho e a proporção do avatar
+   do cabeçalho), sem bolinha em volta: o disco fica centrado na régua de 1 px (o centro dela está a
+   0,5 px da borda) e um anel na cor do fundo corta a régua. */
+.nina {
+  position: absolute;
+  top: 0;
+  left: -14.5px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--sb-canvas);
+  animation: nina-chega 0.6s var(--sb-ease-mola-leve) 0.1s both;
+}
+
+/* O ponto do símbolo nos avatares de 28 px desta tela. Em 28 px ele mede 46% = 12,88 px, e o Chromium
+   arredonda a posição dele dentro do disco: o ponto sai meio pixel para a direita e para baixo (no avatar
+   de 40 px do cabeçalho a conta fecha e ele fica no centro). Centrado pelo `translate`, que não é
+   arredondado, ele fica no mesmo centro óptico do cabeçalho, nos dois motores. Fora do "digitando",
+   em que o próprio ponto anima o `translate` (os três pontos pulando). */
+.simbolo:not([data-digitando]) > span:first-child {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+@keyframes nina-chega {
+  from {
+    opacity: 0;
+    translate: 6px -16px;
+    scale: 0.5;
+  }
+}
+
+.selo {
+  padding: 2px 8px;
+  border-radius: var(--sb-r-pilula);
+  background: var(--via-navy-06);
+  font-size: var(--sb-fs-meta);
+  font-weight: var(--sb-peso-medio);
+  line-height: 1.4;
+  color: var(--sb-tinta-2);
+  white-space: nowrap;
+}
+
+.fala {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 34rem;
+  animation: fala-entra 0.4s var(--via-ease-out) both;
+}
+
+@keyframes fala-entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.nota {
+  margin: 0;
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.5;
+  color: var(--sb-tinta);
+  text-wrap: pretty;
+}
+
+/* a fala da pessoa na ajuda: só contorno (o balão cheio é o da resposta de verdade) */
+.minha {
+  align-self: flex-end;
+  max-width: 85%;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--sb-borda-campo);
+  border-radius: var(--sb-r-item);
+  border-top-right-radius: 4px;
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.5;
+  color: var(--sb-tinta);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  animation: fala-entra 0.4s var(--via-ease-out) both;
+}
+
+/* a resposta montada com o que a pessoa disse: uma carta, pronta para virar o balão dela */
+.sugestao {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 9px 14px 10px;
+  border-radius: 14px;
+  background: var(--sb-branco);
+  box-shadow: var(--sb-sombra-card);
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.5;
+  color: var(--sb-tinta);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 13px 0 10px;
+  border: 1px solid var(--sb-linha-forte);
+  border-radius: var(--sb-r-pilula);
+  background: var(--sb-branco);
+  font-family: var(--sb-fonte);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  line-height: 1;
+  color: var(--sb-tinta);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color var(--via-dur-quick) var(--via-ease-snap),
+    background-color var(--via-dur-quick) var(--via-ease-snap),
+    translate 0.3s var(--sb-ease-mola-leve);
+}
+
+.acao:hover {
+  border-color: var(--sb-tinta-3);
+  translate: 0 -1px;
+}
+
+.acao[data-forte] {
+  border-color: var(--sb-navy);
+  background: var(--sb-navy);
+  color: var(--sb-tinta-inversa);
+}
+
+.acao[data-leve] {
+  padding-inline: 10px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--sb-tinta-2);
+}
+
+.acao[data-leve]:hover {
+  border-color: transparent;
+  background: var(--via-navy-06);
+  color: var(--sb-tinta);
+  translate: none;
+}
+
+.pensa {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  margin: 0;
+}
+
+.pontos {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+}
+
+.pontos i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sb-tinta-3);
+  animation: ponto 1.1s var(--via-ease) infinite;
+}
+
+.pontos i:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.pontos i:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+@keyframes ponto {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+/* ===========================================================================
+   a mensagem enviada: esperando, pendente e confirmada
+   =========================================================================== */
+
+/* enquanto a Nina pensa, a mensagem ainda não é resposta nem ajuda */
+.zona [data-espera="pensando"] > p {
+  opacity: 0.7;
+}
+
+.pendente {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+  animation: fala-entra 0.4s var(--via-ease-out) both;
+}
+
+.pendenteTexto {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 2px;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.4;
+  color: var(--sb-tinta-2);
+}
+
+/* o check da resposta que vale, no fim do texto do balão */
+.check {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--sb-tinta-inversa) 24%, transparent);
+  vertical-align: -3px;
+}
+
+.check[data-novo] {
+  animation: check-pula 0.55s var(--sb-ease-mola-leve) 0.05s both;
+}
+
+@keyframes check-pula {
+  from {
+    opacity: 0;
+    scale: 0.2;
+    rotate: -40deg;
+  }
+}
+
+.desfazer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  margin-top: 4px;
+  padding: 0 10px 0 8px;
+  border: 0;
+  border-radius: var(--sb-r-pilula);
+  background: transparent;
+  font-family: var(--sb-fonte);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  line-height: 1;
+  color: var(--sb-tinta-2);
+  cursor: pointer;
+  transition:
+    background-color var(--via-dur-quick) var(--via-ease-snap),
+    color var(--via-dur-quick) var(--via-ease-snap);
+  animation: fala-entra 0.4s var(--via-ease-out) 0.35s both;
+}
+
+.desfazer:hover {
+  background: var(--via-navy-06);
+  color: var(--sb-tinta);
+}
+
+.desfazer svg {
+  transition: rotate 0.4s var(--sb-ease-mola-leve);
+}
+
+.desfazer:hover svg {
+  rotate: -30deg;
+}
+
+@media (pointer: coarse) {
+  .pilula,
+  .acao {
+    min-height: 40px;
+  }
+
+  .desfazer {
+    min-height: 36px;
+  }
+}
+
+@media (max-width: 599px) {
+  .aparte {
+    margin-left: 20px;
+    padding-left: 20px;
+  }
+}
+
+/* movimento reduzido: o estado final no primeiro quadro (o balão mora fora da página, num portal) */
+@media (prefers-reduced-motion: reduce) {
+  .balao,
+  .balao *,
+  .espia,
+  .pilula,
+  .aparte,
+  .nina,
+  .fala,
+  .minha,
+  .pendente,
+  .check,
+  .desfazer,
+  .pontos i {
+    animation: none !important;
+    transition: none !important;
+  }
+}

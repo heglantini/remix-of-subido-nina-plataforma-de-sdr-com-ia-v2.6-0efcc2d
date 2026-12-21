@@ -1,0 +1,166 @@
+/* ============================================
+   <Accordion> · default | separated
+   ============================================ */
+.via-accordion {
+  font-family: var(--via-font, 'Geist', system-ui, sans-serif);
+}
+
+.via-accordion__item {
+  border-bottom: 1px solid var(--via-border-soft, rgba(10, 31, 59, 0.08));
+}
+
+.via-accordion__item:first-child {
+  border-top: 1px solid var(--via-border-soft, rgba(10, 31, 59, 0.08));
+}
+
+/* Separated variant: cards independentes liquid glass */
+.via-accordion--separated .via-accordion__item {
+  background: var(--via-material-regular-fill);
+  -webkit-backdrop-filter: var(--via-material-regular-blur);
+  backdrop-filter: var(--via-material-regular-blur);
+  border: var(--via-material-regular-ring);
+  border-radius: var(--via-radius-md);
+  margin-bottom: var(--via-space-2);
+  box-shadow: var(--via-material-regular-shadow);
+  transition: box-shadow var(--via-dur-base) var(--via-ease-snap), transform var(--via-dur-base) var(--via-ease-snap);
+}
+
+.via-accordion--separated .via-accordion__item.is-open {
+  box-shadow: 0 0 0 0.5px var(--via-navy-12), var(--via-material-regular-shadow);
+}
+
+.via-accordion--separated .via-accordion__item:first-child {
+  border-top-width: 1px;
+}
+
+.via-accordion__heading {
+  margin: 0;
+}
+
+.via-accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-space-4);
+  padding: var(--via-space-4) var(--via-space-1);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--via-fs-sm);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: -0.012em;
+  color: var(--via-text-primary);
+  text-align: left;
+  border-radius: var(--via-radius-xs);
+  transition: color var(--via-dur-quick) var(--via-ease-snap), background var(--via-dur-quick) var(--via-ease-snap);
+}
+
+/* Press · tom mais fundo (scale distorceria a linha inteira) */
+.via-accordion__trigger:active:not(:disabled) {
+  background: var(--via-navy-04);
+  transition-duration: var(--via-dur-press);
+}
+
+.via-accordion--separated .via-accordion__trigger {
+  padding: var(--via-space-3_5) var(--via-space-4);
+  /* um degrau abaixo do card (md) — canto do press não vaza */
+  border-radius: calc(var(--via-radius-md) - 1px);
+}
+
+.via-accordion__trigger:hover:not(:disabled) {
+  color: var(--via-text-primary);
+}
+
+.via-accordion__trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.via-accordion__trigger:focus-visible {
+  outline: var(--via-focus-width) solid var(--via-focus-color);
+  outline-offset: var(--via-focus-offset);
+  border-radius: var(--via-radius-xs);
+}
+
+.via-accordion__title {
+  flex: 1;
+}
+
+.via-accordion__chevron {
+  color: var(--via-ink-2, #5E6B82);
+  flex-shrink: 0;
+  transition:
+    transform var(--via-dur-panel) var(--via-ease-enter),
+    color var(--via-dur-quick) var(--via-ease-snap);
+}
+
+.via-accordion__item.is-open .via-accordion__chevron {
+  transform: rotate(180deg);
+  color: var(--via-text-primary);
+}
+
+/* Altura de verdade, sem medir em JS: a faixa da grade vai de 0fr a 1fr
+   (o conteúdo abaixo desce/sobe junto). A ALTURA usa o mesmo tempo e a
+   mesma curva nos dois sentidos — no modo FAQ um painel fecha enquanto
+   outro abre, e o item entre eles só anda numa direção se as duas
+   alturas mudarem no mesmo ritmo (tempos diferentes = item quicando).
+   A opacidade sai um degrau mais curta, acelerando. É transição: clicar
+   de novo no meio reverte do ponto atual. */
+.via-accordion__panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  overflow: hidden;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--via-dur-base) var(--via-ease-enter),
+    opacity var(--via-dur-base) var(--via-ease-enter);
+}
+
+/* `display: grid` acima venceria o [hidden] do navegador */
+.via-accordion__panel[hidden] {
+  display: none;
+}
+
+/* Abrir parte do zero — só depois da montagem (painel aberto no 1º render
+   aparece pronto, sem animar no carregamento) */
+@starting-style {
+  .via-accordion[data-ready] .via-accordion__panel {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+.via-accordion__panel[data-state='closed'] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--via-dur-base) var(--via-ease-enter),
+    opacity var(--via-dur-quick) var(--via-ease-exit);
+}
+
+.via-accordion__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.via-accordion__content {
+  padding: 0 var(--via-space-1) var(--via-space-4_5);
+  font-size: var(--via-fs-caption);
+  line-height: 1.6;
+  color: var(--via-text, var(--via-gray-700));
+}
+
+.via-accordion--separated .via-accordion__content {
+  padding: 0 var(--via-space-4) var(--via-space-4);
+}
+
+.via-accordion__content > p:first-child { margin-top: 0; }
+.via-accordion__content > p:last-child { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .via-accordion__chevron { transition: none; }
+  /* sem altura animada: o painel abre/fecha seco e só a opacidade cruza */
+  .via-accordion__panel { transition-property: opacity; }
+}

@@ -1,0 +1,145 @@
+/* ============================================
+   <Pill> · canônica do Viver de IA
+   11px · weight 500 · letter-spacing -0.004em · nowrap · sem caps lock
+   ============================================ */
+.via-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--via-font);
+  border-radius: var(--via-radius-pill);
+  border: 1px solid;
+  white-space: nowrap;
+  line-height: 1.4;
+  letter-spacing: -0.004em;
+}
+
+/* ===== Sizes ===== */
+.via-pill--sm {
+  padding: 3px 9px;
+  font-size: var(--via-fs-micro);
+  font-weight: var(--via-fw-medium);
+}
+
+.via-pill--md {
+  padding: var(--via-space-1) 11px;
+  font-size: var(--via-fs-label);
+  font-weight: var(--via-fw-medium);
+}
+
+.via-pill__icon {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 5px;
+}
+
+/* ===== Variants ===== */
+
+/* Default · navy soft glass */
+.via-pill--default {
+  background: var(--via-material-control-fill);
+  -webkit-backdrop-filter: var(--via-material-control-blur);
+  backdrop-filter: var(--via-material-control-blur);
+  border-color: var(--via-navy-14);
+  color: var(--via-text-primary);
+  box-shadow: var(--via-material-control-shadow);
+}
+
+/* Attn · accent soft · SEMÂNTICO (warning real) */
+.via-pill--attn {
+  background: linear-gradient(180deg, var(--via-navy-12), var(--via-navy-08));
+  -webkit-backdrop-filter: var(--via-material-control-blur);
+  backdrop-filter: var(--via-material-control-blur);
+  border-color: var(--via-navy-25);
+  color: var(--via-accent-warm);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.42) inset,
+    0 0 0 0.5px var(--via-navy-08);
+}
+
+/* Churn · coral soft · DESTRUTIVO (cancel/error/risk) */
+.via-pill--churn {
+  background:
+    linear-gradient(180deg, rgba(184, 92, 92, 0.12), rgba(184, 92, 92, 0.06));
+  -webkit-backdrop-filter: var(--via-material-control-blur);
+  backdrop-filter: var(--via-material-control-blur);
+  border-color: rgba(184, 92, 92, 0.30);
+  color: var(--via-coral-dark);
+  font-weight: var(--via-fw-semibold);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.40) inset,
+    0 0 6px -2px rgba(184, 92, 92, 0.18);
+}
+
+/* Success · navy editorial (sem semáforo verde) */
+.via-pill--success {
+  background: linear-gradient(180deg, var(--via-navy-08), var(--via-navy-04));
+  -webkit-backdrop-filter: var(--via-material-control-blur);
+  backdrop-filter: var(--via-material-control-blur);
+  border-color: var(--via-navy-16);
+  color: var(--via-text-primary);
+  font-weight: var(--via-fw-semibold);
+  box-shadow:
+    0 1px 0 var(--via-edge-hi) inset,
+    0 0 0 0.5px var(--via-navy-06);
+}
+
+/* ===== Live broadcast pill · navy editorial com coral dot ===== */
+.via-pill--live {
+  gap: 7px;
+  padding: var(--via-space-1) var(--via-space-3) var(--via-space-1) 9px;
+  background: linear-gradient(180deg, var(--via-navy), var(--via-navy-deep));
+  border-color: var(--via-navy);
+  color: var(--via-white);
+  font-size: var(--via-fs-xs);
+  font-weight: var(--via-fw-regular);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.16) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.12) inset,
+    0 0 0 0.5px var(--via-navy-08),
+    0 4px 10px -4px var(--via-shadow-ink-40);
+}
+
+.via-pill--live em {
+  font-family: var(--via-display);
+  font-style: normal;
+  font-weight: var(--via-fw-medium);
+  font-size: var(--via-fs-caption);
+  letter-spacing: -0.012em;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.via-pill__live-dot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--via-coral, #B85C5C);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset,
+    0 0 8px rgba(255, 95, 87, 0.78);
+  animation: via-pill-pulse 1.6s ease-in-out infinite;
+}
+
+.via-pill__live-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: rgba(184, 92, 92, 0.30);
+  animation: via-pill-pulse-ring 1.6s ease-out infinite;
+}
+
+@keyframes via-pill-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.7; transform: scale(0.92); }
+}
+
+@keyframes via-pill-pulse-ring {
+  0%   { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .via-pill__live-dot,
+  .via-pill__live-dot::after { animation: none !important; }
+}

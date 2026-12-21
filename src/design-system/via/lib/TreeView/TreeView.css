@@ -1,0 +1,141 @@
+/* ============================================
+   <TreeView> · árvore hierárquica
+   ============================================ */
+.via-tv {
+  list-style: none;
+  margin: 0;
+  padding: var(--via-space-1_5) 0;
+  font-family: var(--via-font, 'Geist', system-ui, sans-serif);
+}
+
+.via-tv ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.via-tv__row {
+  display: flex;
+  align-items: center;
+  gap: var(--via-space-2);
+  width: 100%;
+  padding: 5px var(--via-space-2_5);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--via-fs-xs);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: -0.006em;
+  color: var(--via-text-body, var(--via-gray-700));
+  text-align: left;
+  border-radius: var(--via-radius-sm);
+  transition: background var(--via-dur-quick) var(--via-ease-snap), color var(--via-dur-quick) var(--via-ease-snap);
+  position: relative;
+  /* era <button>: mantém as métricas dele (o foco agora mora no li) */
+  box-sizing: border-box;
+  line-height: normal;
+  user-select: none;
+}
+
+/* Foco no treeitem (li) · o anel aparece na linha, não em volta dos filhos */
+.via-tv [role="treeitem"] {
+  outline: none;
+}
+.via-tv [role="treeitem"]:focus-visible > .via-tv__row {
+  outline: var(--via-focus-width) solid var(--via-focus-color);
+  outline-offset: calc(-1 * var(--via-focus-width));
+}
+
+.via-tv__row:hover {
+  background: var(--via-navy-04);
+  color: var(--via-text-primary);
+}
+
+.via-tv__row:active {
+  background: var(--via-navy-10);
+  transition-duration: var(--via-dur-press);
+}
+
+.via-tv__row.is-selected {
+  background: var(--via-navy-08);
+  color: var(--via-text-primary);
+  font-weight: var(--via-fw-semibold);
+}
+
+.via-tv__row.is-selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--via-navy, #0A1F3B);
+  border-radius: 2px;
+}
+
+.via-tv__row.is-highlighted {
+  color: var(--via-coral-dark, #8C2C2C);
+}
+
+.via-tv__chev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  color: var(--via-ink-3, #6B7891);
+  transition: transform var(--via-dur-base) var(--via-ease-enter);
+  flex-shrink: 0;
+}
+
+.via-tv__chev.is-leaf {
+  visibility: hidden;
+}
+
+.via-tv__chev.is-open {
+  transform: rotate(90deg);
+}
+
+.via-tv__icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--via-ink-2, #5E6B82);
+  flex-shrink: 0;
+}
+
+.via-tv__label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.via-tv__count {
+  font-family: var(--via-font-mono, monospace);
+  font-size: var(--via-fs-micro);
+  color: var(--via-ink-3, #6B7891);
+  padding: 1px var(--via-space-1_5);
+  background: var(--via-navy-04);
+  border-radius: var(--via-radius-pill);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.via-tv__children {
+  position: relative;
+}
+
+.via-tv__children::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--via-navy-08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .via-tv__row, .via-tv__chev { transition: none !important; }
+}

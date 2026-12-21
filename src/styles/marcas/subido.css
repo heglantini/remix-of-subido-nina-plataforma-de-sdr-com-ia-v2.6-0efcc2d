@@ -1,0 +1,370 @@
+/* =============================================================================
+   MARCA SUBIDO · os tokens da Nina quando o canal é o Subido (src/canal.ts)
+
+   O código, os componentes e as regras de CSS são os mesmos da VIA: hover, clique, transições e os
+   materiais de vidro. O que muda é a marca, só por token, e só dentro de :root[data-marca="subido"]
+   (o <html> recebe o atributo no servidor, antes da primeira pintura). No canal da VIA, nada daqui
+   vale: o teste src/test/marcas.test.ts confere que todo seletor deste arquivo começa assim.
+
+   De onde vêm os valores:
+   - as cores são as da Nina do Subido (o navy #0e1531, o azul #0b91f8 e os tons dele, os cinzas, as
+     tintas de categoria e os estados), com os nomes --via-* do kit de design do Subido, que são os
+     mesmos da VIA;
+   - a fonte é a Geist, igual ao kit (decisão de 10/12/2026): a escala de tipo, de espaço e de camadas
+     é a da VIA e não se repete aqui (a lista HERDA_DA_VIA do teste diz o porquê de cada uma);
+   - os raios são os do Subido (arredondado: cartão 24, item 16, miniatura 12);
+   - o movimento, o foco, o apertar e os materiais (que o kit não tem) seguem a VIA, com a tinta do
+     navy do Subido e o anel de foco no azul;
+   - sem tema escuro: o canal Subido é sempre claro (src/components/tema/tema.ts).
+
+   Toda variável que as telas usam tem de existir nas duas marcas: o teste confere. Variável nova numa
+   tela: decida o valor do Subido aqui, ou ponha o nome na lista HERDA_DA_VIA do teste, com o motivo.
+   ============================================================================= */
+
+:root[data-marca="subido"] {
+  /* ---------- Navy: a tinta da marca ---------- */
+
+  /* 17,9:1 no branco. Ação principal, títulos e texto forte. */
+  --via-navy: #0e1531;
+  /* O palco (momentos escuros) e o fim do gradiente do botão principal. */
+  --via-navy-deep: #0a1128;
+  --via-navy-darker: #060916;
+  /* O navy de hover e de segundo plano. */
+  --via-blue: #1c2750;
+  --via-blue-soft: #3c4568;
+
+  /* As transparências do navy (fio, hover, superfície suave): o mesmo degrau da VIA, na tinta daqui. */
+  --via-navy-02: color-mix(in srgb, var(--via-navy) 2%, transparent);
+  --via-navy-03: color-mix(in srgb, var(--via-navy) 3%, transparent);
+  --via-navy-04: color-mix(in srgb, var(--via-navy) 4%, transparent);
+  --via-navy-05: color-mix(in srgb, var(--via-navy) 5%, transparent);
+  --via-navy-06: color-mix(in srgb, var(--via-navy) 6%, transparent);
+  --via-navy-08: color-mix(in srgb, var(--via-navy) 8%, transparent);
+  --via-navy-10: color-mix(in srgb, var(--via-navy) 10%, transparent);
+  --via-navy-12: color-mix(in srgb, var(--via-navy) 12%, transparent);
+  --via-navy-14: color-mix(in srgb, var(--via-navy) 14%, transparent);
+  --via-navy-16: color-mix(in srgb, var(--via-navy) 16%, transparent);
+  --via-navy-18: color-mix(in srgb, var(--via-navy) 18%, transparent);
+  --via-navy-20: color-mix(in srgb, var(--via-navy) 20%, transparent);
+  --via-navy-22: color-mix(in srgb, var(--via-navy) 22%, transparent);
+  --via-navy-25: color-mix(in srgb, var(--via-navy) 25%, transparent);
+  --via-navy-30: color-mix(in srgb, var(--via-navy) 30%, transparent);
+  --via-navy-40: color-mix(in srgb, var(--via-navy) 40%, transparent);
+  --via-navy-60: color-mix(in srgb, var(--via-navy) 60%, transparent);
+
+  /* A tinta das sombras: o navy daqui (não há escuro para virar preto). */
+  --via-shadow-ink-03: color-mix(in srgb, var(--via-navy) 3%, transparent);
+  --via-shadow-ink-06: color-mix(in srgb, var(--via-navy) 6%, transparent);
+  --via-shadow-ink-08: color-mix(in srgb, var(--via-navy) 8%, transparent);
+  --via-shadow-ink-10: color-mix(in srgb, var(--via-navy) 10%, transparent);
+  --via-shadow-ink-14: color-mix(in srgb, var(--via-navy) 14%, transparent);
+  --via-shadow-ink-20: color-mix(in srgb, var(--via-navy) 20%, transparent);
+  --via-shadow-ink-30: color-mix(in srgb, var(--via-navy) 30%, transparent);
+  --via-shadow-ink-40: color-mix(in srgb, var(--via-navy) 40%, transparent);
+  --via-shadow-ink-60: color-mix(in srgb, var(--via-navy) 60%, transparent);
+  --via-shadow-sm:
+    0 2px 6px var(--via-shadow-ink-06),
+    0 1px 2px color-mix(in srgb, var(--via-navy) 3%, transparent);
+
+  /* ---------- Azul: o destaque do Subido ---------- */
+
+  /* 3,27:1 no branco. Preenchimento, ícone, indicador, item ativo e texto de 24 px ou mais; nunca texto
+     pequeno. É a tinta de dado (--sb-azul vem dela) e o anel de foco. */
+  --sb-azul: #0b91f8;
+  /* 5,71:1 no branco. Link e todo texto que precisa ser azul. */
+  --sb-azul-texto: #0668b8;
+  /* Fundo do estado ativo e de ícones; e o hover sutil sobre o branco. */
+  --sb-azul-claro: #e2f2fe;
+  --sb-azul-nevoa: #f1f8ff;
+  /* O navy de hover da ação principal. */
+  --sb-navy-2: var(--via-blue);
+
+  /* A rampa de dados (gráficos, etapas do funil, tons das etapas do Kanban): do navy ao azul claro,
+     com os mesmos degraus de contraste da rampa da VIA. */
+  --via-chart-1: var(--via-navy);
+  --via-chart-2: var(--sb-azul-texto);
+  --via-chart-3: var(--sb-azul);
+  --via-chart-4: #7cc4ff;
+  /* entre o #7cc4ff e o azul claro */
+  --via-chart-5: #aad9ff;
+  --via-chart-ink: var(--sb-azul);
+  --via-chart-ink-2: var(--sb-azul-texto);
+
+  /* O azul do "AI" do logo (kit do Subido, kit/css/subido.css). Só no logo, nunca na interface. */
+  --subido-blue: #2b6cf0;
+
+  /* ---------- Desenhos: o símbolo da Nina, o rodapé do menu e a mídia de exemplo ---------- */
+
+  /* O ponto do símbolo da Nina é azul, como na Nina do Subido de antes. O traço do check e o vão em
+     volta das contas que voam para ela ficam na superfície (na VIA, os dois são a cor do ponto). */
+  --sb-nina-ponto: var(--sb-azul);
+  --sb-nina-traco: var(--via-surface);
+  /* Onde o símbolo inverte (disco claro sobre o navy: o áudio da equipe no Chat e a decisão da Nina no
+     Kanban), a VIA põe o ponto no navy do fundo; no Subido ele continua azul, como na produção. */
+  --sb-nina-ponto-invertido: var(--sb-azul);
+  /* O logo do Subido é uma palavra: no rodapé do menu, ele desce para a linha de baixo do status e
+     alinha com o ícone dele (o respiro de 12 px do status). */
+  --sb-lado-pe-quebra: wrap;
+  --sb-lado-pe-recuo: 12px;
+  /* A figurinha de exemplo do Chat no azul do Subido (o navy e o azul-escuro dela vêm dos tokens). */
+  --sb-figurinha-fundo: var(--sb-azul-claro);
+  --sb-figurinha-ponto: var(--sb-azul);
+
+  /* ---------- Neutros: texto, superfície e linha ---------- */
+
+  /* O canvas, a linha e a linha forte do Subido; os outros cinzas são os do kit (iguais aos da VIA). */
+  --via-gray-50: #f5f7fa;
+  --via-gray-200: #e7eaf0;
+  --via-gray-300: #d6dbe5;
+  /* 5,95:1 no branco. Texto de apoio. */
+  --via-text-muted: #5a6478;
+  /* 4,89:1 no branco. Metadado. */
+  --via-text-soft: #687186;
+  --via-ink-2: #5a6478;
+  --via-ink-3: #5a6478;
+  --via-border: var(--via-navy-16);
+  --via-border-soft: var(--via-navy-05);
+  /* 3,09:1 no branco: o contorno que identifica campo (WCAG 1.4.11). */
+  --sb-borda-campo: #8a93a6;
+  /* O osso do esqueleto: 1,15:1 do branco, o bastante para ler a forma sem parecer conteúdo. */
+  --sb-esqueleto: #eceff4;
+  --sb-esqueleto-brilho: #f7f9fc;
+
+  /* ---------- Tintas de categoria e estado ---------- */
+
+  /* Só fundo de selo, chip e ícone. Texto sobre elas é sempre o navy. */
+  --sb-rosa: #fce4ef;
+  --sb-menta: #dff5ea;
+  --sb-areia: #fff2d9;
+  /* Estado se comunica por texto e ícone; a cor reforça, nunca sozinha. */
+  --via-success: #17845a;
+  /* 4,68:1 no branco. */
+  --via-success-text: #17845a;
+  /* 5,93:1 no branco, 5,35:1 na areia. */
+  --sb-atencao: #8a5a00;
+  /* 6,57:1 no branco. Erro e destrutivo. */
+  --via-danger: #b42318;
+  --via-coral: #b42318;
+  --via-coral-deep: #9b1e15;
+  --via-coral-dark: #851a12;
+  --sb-erro-claro: #fef0ee;
+
+  /* ---------- Palco: momentos escuros ---------- */
+
+  /* 10,46:1 sobre o palco. */
+  --sb-palco-tinta-2: #b8c2d9;
+
+  /* ---------- Forma: os raios do Subido ---------- */
+
+  --via-radius-xs: 6px;
+  --via-radius-sm: 12px;
+  --via-radius-md: 16px;
+  --via-radius-lg: 24px;
+  --via-radius-xl: 28px;
+  --via-radius-pill: 999px;
+  /* o chip do Subido é 8 (o xs, 6, fica para o botãozinho de ícone das peças) */
+  --sb-r-chip: 8px;
+
+  /* ---------- Foco ---------- */
+
+  /* O anel no azul: 3,27:1 sobre o branco, acima do mínimo de 3:1 do indicador de foco. */
+  --via-focus-color: var(--sb-azul);
+  --via-focus-color-on-dark: #ffffff;
+  --via-focus-width: 2px;
+  --via-focus-offset: 2px;
+
+  /* ---------- Movimento: o da VIA (o kit não tem a escala por papel) ---------- */
+
+  --via-dur-press: 100ms;
+  --via-dur-quick: 160ms;
+  --via-dur-base: 220ms;
+  --via-dur-panel: 320ms;
+  --via-dur-page: 400ms;
+  --via-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --via-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --via-ease-snap: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --via-spring-smooth: linear(
+    0,
+    0.021 2.7%,
+    0.082 5.8%,
+    0.453 19%,
+    0.62 26.1%,
+    0.744 33.1%,
+    0.837 40.6%,
+    0.912 50.4%,
+    0.959 62.3%,
+    0.985 77.5%,
+    1
+  );
+  --via-spring-bounce: linear(
+    0,
+    0.032 2.5%,
+    0.124 5.4%,
+    0.648 16.2%,
+    0.849 21.1%,
+    0.984 26%,
+    1.063 31.1%,
+    1.088 34.9%,
+    1.093 39%,
+    1.019 57.8%,
+    0.998 66.2%,
+    0.991 76.6%,
+    1
+  );
+  --via-enter-scale: 0.97;
+  --via-enter-shift: 8px;
+  /* Apertar: a peça encolhe no clique, como na VIA. */
+  --via-press-scale: 0.98;
+  --via-press-scale-sm: 0.94;
+
+  /* ---------- Materiais: o vidro da VIA, na tinta do navy daqui ---------- */
+
+  --via-edge-hi: rgb(255 255 255 / 0.95);
+  --via-edge-lo: rgb(255 255 255 / 0.4);
+  --via-specular: radial-gradient(closest-side, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0));
+  --via-specular-on-fill: radial-gradient(
+    closest-side,
+    rgb(255 255 255 / 0.12),
+    rgb(255 255 255 / 0)
+  );
+  /* O grão de 2-3% do material espesso, na cor do navy daqui. */
+  --via-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .055 0 0 0 0 .082 0 0 0 0 .192 .13 0 0 0 -.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  /* Barra e menu lateral. */
+  --via-material-chrome-fill: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.82),
+    rgb(255 255 255 / 0.72)
+  );
+  --via-material-chrome-blur: blur(24px) saturate(180%);
+  --via-material-chrome-ring: 0.5px solid var(--via-navy-10);
+  --via-material-chrome-rim: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.9),
+    rgb(255 255 255 / 0) 60%
+  );
+  --via-material-chrome-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7), 0 8px 24px -18px var(--via-shadow-ink-20);
+
+  /* Cartão e painel. */
+  --via-material-regular-fill:
+    linear-gradient(180deg, rgb(255 255 255 / 0.9) 0%, rgb(241 246 252 / 0.8) 100%),
+    linear-gradient(var(--via-navy-02), var(--via-navy-02));
+  --via-material-regular-blur: blur(24px) saturate(170%);
+  --via-material-regular-ring: 1px solid color-mix(in srgb, var(--via-navy) 9%, transparent);
+  --via-material-regular-rim: linear-gradient(
+    155deg,
+    rgb(255 255 255 / 0.9) 0%,
+    rgb(255 255 255 / 0.4) 16%,
+    rgb(255 255 255 / 0) 40%,
+    rgb(255 255 255 / 0) 66%,
+    rgb(255 255 255 / 0.3) 100%
+  );
+  --via-material-regular-shadow:
+    inset 0 20px 28px -26px rgb(255 255 255 / 0.9), inset 0 -1px 0 var(--via-shadow-ink-06),
+    0 1px 2px var(--via-shadow-ink-06), 0 14px 32px -16px var(--via-shadow-ink-20);
+  --via-material-regular-lift:
+    inset 0 20px 28px -26px rgb(255 255 255 / 0.9), inset 0 -1px 0 var(--via-shadow-ink-06),
+    0 2px 4px var(--via-shadow-ink-06), 0 24px 48px -20px var(--via-shadow-ink-30);
+
+  /* O que flutua: diálogo, folha, menu, dica. */
+  --via-material-thick-fill:
+    var(--via-grain),
+    linear-gradient(180deg, rgb(255 255 255 / 0.97) 0%, rgb(255 255 255 / 0.9) 100%),
+    linear-gradient(var(--via-navy-02), var(--via-navy-02));
+  --via-material-thick-blur: blur(32px) saturate(160%);
+  --via-material-thick-ring: 1px solid var(--via-navy-10);
+  --via-material-thick-rim: linear-gradient(
+    155deg,
+    rgb(255 255 255 / 0.95) 0%,
+    rgb(255 255 255 / 0.45) 16%,
+    rgb(255 255 255 / 0) 40%,
+    rgb(255 255 255 / 0) 66%,
+    rgb(255 255 255 / 0.35) 100%
+  );
+  --via-material-thick-shadow:
+    inset 0 24px 32px -28px rgb(255 255 255 / 0.95), inset 0 -1px 0 var(--via-shadow-ink-06),
+    0 32px 64px -24px var(--via-shadow-ink-30), 0 12px 28px -14px var(--via-shadow-ink-14);
+  --via-material-thick-solid: rgb(255 255 255 / 0.94);
+
+  /* Pílula, botão secundário e campo. */
+  --via-material-control-fill: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.9),
+    rgb(255 255 255 / 0.72)
+  );
+  --via-material-control-blur: blur(12px) saturate(170%);
+  --via-material-control-ring: 1px solid var(--via-navy-12);
+  --via-material-control-rim: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.95),
+    rgb(255 255 255 / 0) 55%,
+    rgb(255 255 255 / 0.25)
+  );
+  --via-material-control-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 var(--via-shadow-ink-06),
+    0 1px 2px var(--via-shadow-ink-06), 0 4px 10px -4px var(--via-shadow-ink-10);
+  --via-material-control-lift:
+    inset 0 1px 0 rgb(255 255 255 / 1), inset 0 -1px 0 var(--via-shadow-ink-06),
+    0 2px 4px var(--via-shadow-ink-06), 0 10px 22px -8px var(--via-shadow-ink-20);
+
+  /* O véu atrás de diálogo e folha. */
+  --via-scrim: radial-gradient(
+    circle at 50% 35%,
+    var(--via-navy-25),
+    color-mix(in srgb, var(--via-navy) 36%, transparent)
+  );
+  --via-scrim-blur: blur(16px) saturate(120%);
+}
+
+/* Os blocos de acessibilidade da VIA (tokens.css) valem para o :root dela; os tokens que este arquivo
+   redefine precisam repetir o ajuste, senão o valor da marca venceria a preferência da pessoa. */
+
+/* Alto contraste do sistema: o anel usa a cor de texto do sistema. */
+@media (forced-colors: active) {
+  :root[data-marca="subido"] {
+    --via-focus-color: CanvasText;
+  }
+}
+
+/* Quem pede menos movimento: sem deslocamento nem escala, como na VIA. */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-marca="subido"] {
+    --via-enter-scale: 1;
+    --via-enter-shift: 0px;
+    --via-press-scale: 1;
+    --via-press-scale-sm: 1;
+  }
+}
+
+/* Quem pede menos transparência: o vidro vira superfície sólida, como na VIA. */
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-marca="subido"] {
+    --via-material-chrome-fill: var(--via-surface);
+    --via-material-regular-fill: var(--via-surface);
+    --via-material-thick-fill: var(--via-surface-elev);
+    --via-material-thick-solid: var(--via-surface-elev);
+    --via-material-control-fill: var(--via-surface);
+    --via-material-chrome-blur: none;
+    --via-material-regular-blur: none;
+    --via-material-thick-blur: none;
+    --via-material-control-blur: none;
+    --via-scrim: color-mix(in srgb, var(--via-navy) 50%, transparent);
+    --via-scrim-blur: none;
+  }
+}
+
+/* Quem pede mais contraste: fio forte e superfície sólida, como na VIA. */
+@media (prefers-contrast: more) {
+  :root[data-marca="subido"] {
+    --via-border-soft: var(--via-navy-40);
+    --via-material-chrome-ring: 1px solid var(--via-navy-40);
+    --via-material-regular-ring: 1px solid var(--via-navy-40);
+    --via-material-thick-ring: 1px solid var(--via-navy-40);
+    --via-material-control-ring: 1px solid var(--via-navy-40);
+    --via-material-chrome-fill: var(--via-surface);
+    --via-material-regular-fill: var(--via-surface);
+    --via-material-thick-fill: var(--via-surface-elev);
+    --via-material-control-fill: var(--via-surface);
+  }
+}

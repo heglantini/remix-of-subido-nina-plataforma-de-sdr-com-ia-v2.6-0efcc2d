@@ -1,0 +1,338 @@
+/* O menu suspenso do Chat final: o botão de filtro (`.filtro-btn`) e o menu (`.pop` + `.pop-item`).
+   O menu é absoluto contra a raiz; para ele ocupar a largura de outro bloco (a busca), quem usa dá
+   `position: static` à raiz e o bloco posicionado vira a âncora. */
+
+.msRaiz {
+  position: relative;
+  display: inline-flex;
+}
+
+/* ---------- o botão ---------- */
+
+.msBotao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sb-esp-2);
+  min-height: var(--sb-controle-compacto);
+  padding: 0 var(--sb-esp-3) 0 14px;
+  border: var(--via-material-control-ring);
+  border-radius: var(--sb-r-pilula);
+  background: var(--via-material-control-fill);
+  box-shadow: var(--via-material-control-shadow);
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  line-height: var(--sb-lh-ui);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--app-t-state),
+    border-color var(--app-t-state),
+    color var(--app-t-state),
+    box-shadow var(--via-dur-base) var(--via-ease-snap),
+    translate var(--via-dur-base) var(--via-ease-snap),
+    scale var(--via-dur-base) var(--via-ease-snap);
+}
+
+.msBotao:hover:not(:disabled) {
+  box-shadow: var(--via-material-control-lift);
+  translate: 0 -1px;
+}
+
+.msBotao:active:not(:disabled) {
+  translate: none;
+  scale: var(--via-press-scale);
+  transition-duration: var(--via-dur-press);
+}
+
+.msBotao[aria-expanded='true'] {
+  background: var(--via-navy-06);
+  box-shadow: none;
+}
+
+.msBotao:disabled {
+  border-color: transparent;
+  background: var(--via-navy-04);
+  box-shadow: none;
+  color: var(--sb-tinta-3);
+  cursor: not-allowed;
+}
+
+.msBotao:focus-visible:not(:disabled) {
+  outline: none;
+  box-shadow: var(--sb-anel);
+}
+
+.msBotaoTexto {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.msSeta {
+  flex: none;
+  color: var(--sb-tinta-3);
+  transition: rotate var(--app-t-state);
+}
+
+/* O ícone antes do texto (`iconeTexto`), como o funil do filtro do Kanban 2. */
+.msIconeTexto {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  margin-left: -2px;
+  color: var(--sb-tinta-2);
+}
+
+.msIconeTexto svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Filtro ligado no botão de texto: a tinta da ação, cheia (o par do Chip selecionado). Fica visível com
+   ou sem foco. */
+.msBotao[data-destaque]:not(.msBotaoIcone) {
+  border-color: transparent;
+  background: var(--sb-navy);
+  color: var(--sb-tinta-inversa);
+  font-weight: var(--sb-peso-forte);
+}
+
+.msBotao[data-destaque]:not(.msBotaoIcone):hover:not(:disabled) {
+  background: var(--sb-navy-2);
+}
+
+.msBotao[data-destaque] .msSeta,
+.msBotao[data-destaque] .msIconeTexto {
+  color: inherit;
+}
+
+.msBotao[aria-expanded='true'] .msSeta {
+  rotate: 180deg;
+}
+
+/* Só o ícone: o `.filtro-btn` (40 px, sem borda). */
+.msBotaoIcone {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: var(--sb-tinta-2);
+}
+
+.msBotaoIcone svg {
+  width: 20px;
+  height: 20px;
+}
+
+.msBotaoIcone:hover:not(:disabled) {
+  background: var(--via-navy-06);
+  box-shadow: none;
+  color: var(--sb-tinta);
+  translate: none;
+}
+
+.msBotaoIcone[aria-expanded='true'] {
+  color: var(--sb-tinta);
+}
+
+.msBotaoIcone:focus-visible:not(:disabled) {
+  box-shadow: var(--sb-anel);
+}
+
+/* Filtro ligado: o fundo do ativo e o ponto no canto. */
+.msBotaoIcone[data-destaque] {
+  background: var(--via-navy-10);
+  color: var(--sb-azul-texto);
+}
+
+.msPonto {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sb-azul);
+  box-shadow: 0 0 0 2px var(--sb-branco);
+  animation: ms-ponto 400ms var(--sb-ease-mola) backwards;
+}
+
+/* ---------- o menu ---------- */
+
+.msPop {
+  position: absolute;
+  top: calc(100% + var(--sb-esp-2));
+  left: 0;
+  /* a camada dos menus da VIA: acima da gaveta e das folhas (1000), abaixo dos avisos */
+  z-index: var(--via-z-dropdown);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 248px;
+  max-width: calc(100vw - var(--sb-esp-8));
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+  padding: var(--sb-esp-2);
+  border: var(--via-material-thick-ring);
+  border-radius: var(--sb-r-item);
+  background: var(--via-material-thick-fill);
+  -webkit-backdrop-filter: var(--via-material-thick-blur);
+  backdrop-filter: var(--via-material-thick-blur);
+  box-shadow: var(--via-material-thick-shadow);
+  transform-origin: top left;
+  animation: ms-entra var(--via-dur-quick) var(--via-ease-enter) backwards;
+}
+
+.msPop[data-alinhar='fim'] {
+  right: 0;
+  left: auto;
+  transform-origin: top right;
+}
+
+.msPop[data-alinhar='largura'] {
+  right: 0;
+  min-width: 0;
+}
+
+.msTitulo {
+  margin: 0;
+  padding: 6px 10px 4px;
+  color: var(--sb-tinta-3);
+  font-size: var(--sb-fs-meta);
+  font-weight: var(--sb-peso-medio);
+}
+
+.msItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 18px;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--sb-controle);
+  padding: 0 var(--sb-esp-3);
+  border: 0;
+  /* concêntrico: o menu (14) menos o recheio (8) */
+  border-radius: calc(var(--sb-r-item) - var(--sb-esp-2));
+  background: transparent;
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-medio);
+  text-align: left;
+  cursor: pointer;
+}
+
+.msItem:hover,
+.msItem:focus {
+  background: var(--via-navy-06);
+}
+
+.msItem:active {
+  background: var(--via-navy-10);
+}
+
+.msItem:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--sb-azul);
+}
+
+.msItem[aria-checked='true'] {
+  font-weight: var(--sb-peso-forte);
+}
+
+.msItemTexto {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.msContador {
+  color: var(--sb-tinta-3);
+  font-family: var(--sb-fonte-mono);
+  font-size: var(--sb-fs-meta);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--sb-peso-medio);
+}
+
+.msItem[data-tom='atencao'] .msContador {
+  color: var(--sb-atencao);
+  font-weight: var(--sb-peso-forte);
+}
+
+/* `contadorEmPilula` (Kanban 2): o contador de quem espera numa pílula neutra. */
+.msPop[data-contador-pilula] .msItem[data-tom='atencao'] .msContador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--sb-r-pilula);
+  background: var(--via-navy-10);
+}
+
+.msItem[data-tom='erro'] .msContador {
+  color: var(--sb-erro);
+  font-weight: var(--sb-peso-forte);
+}
+
+.msMarca {
+  color: var(--sb-azul-texto);
+  opacity: 0;
+}
+
+.msItem[aria-checked='true'] .msMarca {
+  opacity: 1;
+}
+
+/* No toque, o botão de ícone volta aos 44 px. */
+@media (max-width: 899px) {
+  .msBotao {
+    min-height: var(--sb-controle);
+  }
+
+  .msBotaoIcone {
+    width: var(--sb-controle);
+    height: var(--sb-controle);
+  }
+
+  .msPonto {
+    top: 8px;
+    right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msBotao,
+  .msSeta {
+    transition: none;
+  }
+
+  .msBotao:hover:not(:disabled) {
+    translate: none;
+  }
+
+  .msPop,
+  .msPonto {
+    animation: none;
+  }
+}
+
+@keyframes ms-entra {
+  from {
+    opacity: 0;
+    transform: scale(var(--via-enter-scale));
+  }
+}
+
+@keyframes ms-ponto {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}

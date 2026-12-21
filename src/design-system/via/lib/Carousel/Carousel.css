@@ -1,0 +1,157 @@
+/* ============================================
+   <Carousel> · gallery slider editorial
+   ============================================ */
+.via-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--via-space-3_5);
+  font-family: var(--via-font, 'Geist', system-ui, sans-serif);
+  outline: none;
+}
+
+.via-carousel:focus-visible {
+  box-shadow: 0 0 0 3px var(--via-navy-12);
+  border-radius: var(--via-radius-lg);
+}
+
+.via-carousel__viewport {
+  position: relative;
+  border-radius: var(--via-radius-lg, 14px);
+  overflow: hidden;
+  background: var(--via-bg, #FFFFFF);
+  /* arrasto horizontal é do carrossel; vertical continua rolando a página */
+  touch-action: pan-y;
+}
+
+.via-carousel__viewport.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.via-carousel__track {
+  display: flex;
+  width: 100%;
+  /* sem transição de CSS: quem move a trilha é a mola (Carousel.tsx) */
+  will-change: transform;
+}
+
+.via-carousel__slide {
+  flex-shrink: 0;
+  width: 100%;
+  min-height: 1px;
+}
+
+.via-carousel__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--via-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--via-material-control-fill);
+  -webkit-backdrop-filter: var(--via-material-control-blur);
+  backdrop-filter: var(--via-material-control-blur);
+  border: var(--via-material-control-ring);
+  color: var(--via-text-primary);
+  cursor: pointer;
+  box-shadow: var(--via-material-control-shadow);
+  transition: transform var(--via-dur-base) var(--via-ease-snap), background var(--via-dur-quick) var(--via-ease-snap), box-shadow var(--via-dur-base) var(--via-ease-snap);
+}
+
+.via-carousel__arrow--prev { left: 14px; }
+.via-carousel__arrow--next { right: 14px; }
+
+.via-carousel__arrow:hover:not(:disabled) {
+  transform: translateY(-50%) scale(1.06);
+  box-shadow: var(--via-material-control-lift);
+}
+
+.via-carousel__arrow:active:not(:disabled) {
+  transform: translateY(-50%) scale(var(--via-press-scale-sm));
+  transition-duration: var(--via-dur-press);
+}
+
+.via-carousel__arrow:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+/* Pausar / retomar auto-play · mesmo vidro das setas, menor, no canto */
+.via-carousel__toggle {
+  position: absolute;
+  top: var(--via-space-3_5);
+  right: var(--via-space-3_5);
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--via-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--via-material-control-fill);
+  -webkit-backdrop-filter: var(--via-material-control-blur);
+  backdrop-filter: var(--via-material-control-blur);
+  border: var(--via-material-control-ring);
+  color: var(--via-text-primary);
+  cursor: pointer;
+  box-shadow: var(--via-material-control-shadow);
+  transition: transform var(--via-dur-base) var(--via-ease-snap), box-shadow var(--via-dur-base) var(--via-ease-snap);
+}
+
+.via-carousel__toggle:hover {
+  transform: scale(1.06);
+}
+
+.via-carousel__toggle:active {
+  transform: scale(var(--via-press-scale-sm));
+  transition-duration: var(--via-dur-press);
+}
+
+.via-carousel__toggle:focus-visible {
+  outline: var(--via-focus-width) solid var(--via-focus-color);
+  outline-offset: var(--via-focus-offset);
+}
+
+/* Dots */
+.via-carousel__dots {
+  display: inline-flex;
+  align-self: center;
+  gap: var(--via-space-2);
+  padding: var(--via-space-1);
+}
+
+.via-carousel__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--via-radius-pill);
+  background: var(--via-navy-14);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  /* troca de tamanho anima por FLIP (transform, no Carousel.tsx) — nunca width */
+  transform-origin: 0 50%;
+  transition: background var(--via-dur-quick) var(--via-ease-snap);
+}
+
+.via-carousel__dot:hover {
+  background: var(--via-navy-30);
+}
+
+.via-carousel__dot:active:not(.is-active) {
+  background: var(--via-navy-40);
+  transition-duration: var(--via-dur-press);
+}
+
+.via-carousel__dot.is-active {
+  width: 24px;
+  background: linear-gradient(90deg, var(--via-navy), var(--via-navy-deep));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .via-carousel__dot,
+  .via-carousel__arrow,
+  .via-carousel__toggle { transition: none !important; }
+}

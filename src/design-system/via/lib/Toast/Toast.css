@@ -1,0 +1,213 @@
+/* ============================================
+   <Toast> + ToastStack · notificações editoriais
+   ============================================ */
+.via-toast-stack {
+  position: fixed;
+  z-index: var(--via-z-toast, 1200);
+  display: flex;
+  flex-direction: column;
+  gap: var(--via-space-2_5);
+  /* Largura FIXA (não a do toast mais largo): um toast novo mais largo não
+     pode esticar os outros de lado — a pilha só se mexe na vertical (FLIP) */
+  width: min(380px, calc(100vw - 48px));
+  pointer-events: none;
+}
+
+.via-toast-stack > * { pointer-events: auto; }
+
+.via-toast-stack--top-right     { top: 24px;    right: 24px; }
+.via-toast-stack--top-center    { top: 24px;    left: 50%; transform: translateX(-50%); }
+.via-toast-stack--bottom-right  { bottom: 24px; right: 24px; }
+.via-toast-stack--bottom-center { bottom: 24px; left: 50%; transform: translateX(-50%); }
+
+/* O toast novo chega pela borda da tela onde a pilha mora */
+.via-toast-stack--top-right,
+.via-toast-stack--top-center    { --via-toast-from: calc(var(--via-enter-shift) * -1); }
+.via-toast-stack--bottom-right,
+.via-toast-stack--bottom-center { --via-toast-from: var(--via-enter-shift); }
+
+.via-toast {
+  --via-rim: var(--via-material-thick-rim);
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 1fr auto auto;
+  gap: var(--via-space-3);
+  align-items: start;
+  padding: var(--via-space-3_5) var(--via-space-3) var(--via-space-3_5) var(--via-space-4);
+  border-radius: var(--via-radius-md);
+  background: var(--via-material-thick-fill);
+  -webkit-backdrop-filter: var(--via-material-thick-blur);
+  backdrop-filter: var(--via-material-thick-blur);
+  border: var(--via-material-thick-ring);
+  box-shadow: var(--via-material-thick-shadow);
+  /* Entrada sem overshoot (quique é só de controle). Saída e swipe: mola
+     pintada inline (useDragDismiss); vizinhos: FLIP na propriedade
+     `translate` (compõe com o `transform` do swipe) */
+  transition:
+    opacity var(--via-dur-base) var(--via-ease-enter),
+    translate var(--via-dur-base) var(--via-ease-enter),
+    scale var(--via-dur-base) var(--via-ease-enter);
+  isolation: isolate;
+  overflow: hidden;
+  /* swipe horizontal de dispensar: o touch não pode virar scroll da página
+     nem o arrasto de mouse virar seleção de texto no meio do gesto */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Atmosphere radial sutil top-left */
+.via-toast::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px 160px at 0% 0%, var(--via-navy-04), transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@starting-style {
+  .via-toast {
+    opacity: 0;
+    translate: 0 var(--via-toast-from, 0px);
+    scale: var(--via-enter-scale);
+  }
+}
+
+/* Destructive · pulse sutil pra chamar atenção */
+.via-toast--destructive {
+  border-color: rgba(184, 92, 92, 0.32);
+  box-shadow:
+    0 1px 0 var(--via-edge-hi) inset,
+    0 0 0 0.5px rgba(184, 92, 92, 0.24),
+    0 22px 44px -16px rgba(184, 92, 92, 0.32),
+    0 8px 18px -10px rgba(184, 92, 92, 0.18);
+  /* loop ambiente (fora da escala de movimento) */
+  animation: via-toast-destructive-breathe 3.2s ease-in-out 1s infinite;
+}
+
+@keyframes via-toast-destructive-breathe {
+  0%, 100% { box-shadow:
+    0 1px 0 var(--via-edge-hi) inset,
+    0 0 0 0.5px rgba(184, 92, 92, 0.24),
+    0 22px 44px -16px rgba(184, 92, 92, 0.32),
+    0 8px 18px -10px rgba(184, 92, 92, 0.18); }
+  50%      { box-shadow:
+    0 1px 0 var(--via-edge-hi) inset,
+    0 0 0 0.5px rgba(184, 92, 92, 0.36),
+    0 22px 44px -12px rgba(184, 92, 92, 0.42),
+    0 8px 18px -8px rgba(184, 92, 92, 0.26); }
+}
+
+.via-toast__icon {
+  width: 28px;
+  height: 28px;
+  /* um degrau abaixo do .via-toast (md) */
+  border-radius: var(--via-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.via-toast--default .via-toast__icon {
+  /* conta de vidro = material control (no escuro deixa de ser pastilha branca) */
+  background: var(--via-material-control-fill);
+  border: 0.5px solid var(--via-navy-12);
+  color: var(--via-text-primary);
+  box-shadow: inset 0 1px 0 var(--via-edge-hi);
+}
+
+.via-toast--success .via-toast__icon {
+  background: linear-gradient(135deg, var(--via-navy), var(--via-navy-deep));
+  color: var(--via-white);
+  box-shadow: inset 0 1px 0 var(--via-edge-hi);
+}
+
+.via-toast--warning .via-toast__icon {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.64), transparent 60%),
+    var(--via-navy-12);
+  border: 0.5px solid var(--via-navy-22);
+  color: var(--via-accent-warm, #02162A);
+  box-shadow: inset 0 1px 0 var(--via-edge-hi);
+}
+
+.via-toast--destructive .via-toast__icon {
+  background: linear-gradient(135deg, var(--via-coral), var(--via-coral-deep));
+  color: var(--via-white);
+  box-shadow:
+    inset 0 1px 0 var(--via-edge-hi),
+    0 0 6px rgba(184, 92, 92, 0.32);
+}
+
+.via-toast__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--via-space-0_5);
+  min-width: 0;
+}
+
+.via-toast__body strong {
+  font-family: var(--via-display, 'Geist', system-ui, sans-serif);
+  font-size: var(--via-fs-sm);
+  font-weight: var(--via-fw-medium);
+  color: var(--via-text-primary);
+  letter-spacing: -0.014em;
+}
+
+.via-toast__body p {
+  margin: 0;
+  font-size: var(--via-fs-xs);
+  line-height: 1.5;
+  color: var(--via-ink-2, #5E6B82);
+}
+
+.via-toast__action {
+  align-self: center;
+  padding: var(--via-space-1_5) var(--via-space-3);
+  border-radius: var(--via-radius-sm);
+  background: var(--via-navy-05);
+  border: 1px solid var(--via-border-soft, rgba(10, 31, 59, 0.08));
+  color: var(--via-text-primary);
+  font-family: var(--via-font, 'Geist', system-ui, sans-serif);
+  font-size: var(--via-fs-label);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: -0.006em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--via-dur-quick) var(--via-ease-snap), border-color var(--via-dur-quick) var(--via-ease-snap);
+}
+
+.via-toast__action:hover {
+  background: var(--via-navy, #0A1F3B);
+  color: var(--via-white);
+  border-color: var(--via-navy, #0A1F3B);
+}
+
+.via-toast__close {
+  align-self: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--via-radius-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--via-ink-3, #6B7891);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--via-dur-quick) var(--via-ease-snap), color var(--via-dur-quick) var(--via-ease-snap), border-color var(--via-dur-quick) var(--via-ease-snap);
+}
+
+.via-toast__close:hover {
+  background: var(--via-navy-05);
+  color: var(--via-text-primary);
+  border-color: var(--via-border-soft, rgba(10, 31, 59, 0.08));
+}
+
+/* Reduced-motion: o card tem fase de presença (data-state), então fica fora
+   da rede global — a entrada vira crossfade sozinha (distâncias neutras) e o
+   pulso do destrutivo para aqui */
+@media (prefers-reduced-motion: reduce) {
+  .via-toast--destructive { animation: none; }
+}

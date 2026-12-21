@@ -1,0 +1,115 @@
+/* A ordem das camadas: o CSS da VIA vale mais que o Preflight do Tailwind e menos que os utilitários.
+   O CSS das peças da VIA e os módulos das telas ficam sem camada, então valem mais que tudo isto. */
+@layer theme, base, via, components, utilities;
+@import "tailwindcss" source(none);
+@source "../src";
+@source not "./design-system";
+@import "tw-animate-css";
+/* O design system da VIA (cópia presa a um commit; não editar, ver PROVENANCE.md). */
+@import "./design-system/via/styles/tokens.css" layer(via);
+@import "./design-system/via/styles/form-fields.css" layer(via);
+@import "./styles/fontes.css";
+/* A ponte: os nomes --sb-* que as telas usam, com os valores da VIA. */
+@import "./styles/subido.css";
+/* Os tokens da marca Subido: só valem com data-marca="subido" no <html> (src/canal.ts). */
+@import "./styles/marcas/subido.css";
+
+/* O escuro é o da VIA: data-theme="dark" no <html>. */
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+/*
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root block points the shadcn variables to the VIA design system tokens,
+ * which already change in [data-theme="dark"]: there is no second block to keep.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root, pointing to a --via-* token
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: var(--via-radius-md);
+  --background: var(--via-bg);
+  --foreground: var(--via-text-primary);
+  --card: var(--via-surface);
+  --card-foreground: var(--via-text-primary);
+  --popover: var(--via-surface-elev);
+  --popover-foreground: var(--via-text-primary);
+  --primary: var(--via-text-primary);
+  --primary-foreground: var(--via-text-inverse);
+  --secondary: var(--via-bg-3);
+  --secondary-foreground: var(--via-text-primary);
+  --muted: var(--via-bg-3);
+  --muted-foreground: var(--via-text-muted);
+  --accent: var(--via-bg-3);
+  --accent-foreground: var(--via-text-primary);
+  --destructive: var(--via-danger);
+  --destructive-foreground: var(--via-text-inverse);
+  --border: var(--via-border-hairline);
+  --input: var(--via-border);
+  --ring: var(--via-focus-color);
+  --chart-1: var(--via-chart-1);
+  --chart-2: var(--via-chart-2);
+  --chart-3: var(--via-chart-3);
+  --chart-4: var(--via-chart-4);
+  --chart-5: var(--via-chart-5);
+  --sidebar: var(--via-surface);
+  --sidebar-foreground: var(--via-text-primary);
+  --sidebar-primary: var(--via-text-primary);
+  --sidebar-primary-foreground: var(--via-text-inverse);
+  --sidebar-accent: var(--via-bg-3);
+  --sidebar-accent-foreground: var(--via-text-primary);
+  --sidebar-border: var(--via-border-hairline);
+  --sidebar-ring: var(--via-focus-color);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+}

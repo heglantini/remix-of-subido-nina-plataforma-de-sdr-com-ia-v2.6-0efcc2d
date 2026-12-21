@@ -1,0 +1,277 @@
+/* A Nina de ajuda dentro da etapa (o desenho C, escolhido em 07/12/2026): a ajuda mora no fluxo (debaixo do título, ao lado do Conectar, junto do erro).
+   Cada linha leva o símbolo da Nina: é ele que liga a linha à miniatura do canto. */
+
+/* ---------- a chamada, debaixo do título da etapa ---------- */
+
+.chamada {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sb-esp-2);
+  min-height: 44px;
+  margin-top: var(--sb-esp-1);
+  padding: 6px 12px 6px 8px;
+  border: var(--via-material-control-ring);
+  border-radius: var(--sb-r-pilula);
+  background: var(--via-material-control-fill);
+  box-shadow: var(--via-material-control-shadow);
+  color: var(--sb-tinta);
+  font: inherit;
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  animation: linha-entra var(--via-dur-page) var(--via-ease-out) 0.5s both;
+  transition:
+    box-shadow var(--via-dur-base) var(--via-ease-snap),
+    translate var(--via-dur-base) var(--via-ease-snap),
+    scale var(--via-dur-base) var(--via-ease-snap);
+}
+
+.chamada:hover {
+  translate: 0 -1px;
+  box-shadow: var(--via-material-control-lift);
+}
+
+.chamada:active {
+  translate: none;
+  scale: var(--via-press-scale);
+  transition-duration: var(--via-dur-press);
+}
+
+.chamada:focus-visible,
+.travou:focus-visible,
+.socorro:focus-visible {
+  outline: none;
+  box-shadow: var(--sb-anel);
+}
+
+/* a 1ª vez: ela se apresenta, com o nome em destaque */
+.chamada[data-primeira] {
+  gap: var(--sb-esp-3);
+  padding: 10px 14px 10px 10px;
+  border-radius: var(--sb-r-card);
+}
+
+.chamadaTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.chamada[data-primeira] .chamadaTexto span {
+  font-weight: var(--sb-peso-regular);
+  color: var(--sb-tinta-2);
+  text-wrap: pretty;
+}
+
+.chamadaTexto b {
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1.3;
+}
+
+.chamadaSeta {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--sb-tinta-3);
+  transition: translate var(--via-dur-base) var(--via-ease-snap);
+}
+
+.chamada:hover .chamadaSeta {
+  translate: 2px 0;
+}
+
+/* ---------- "Travou? Pergunte à Nina", ao lado do Conectar ---------- */
+
+.travou {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sb-esp-2);
+  min-height: 44px;
+  /* empurra o Conectar para a direita: a pergunta fica do outro lado do rodapé */
+  margin-right: auto;
+  margin-left: -6px;
+  padding: 6px 12px 6px 6px;
+  border: 0;
+  border-radius: var(--sb-r-pilula);
+  background: transparent;
+  color: var(--sb-tinta);
+  font: inherit;
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--via-dur-quick) var(--via-ease-snap),
+    scale var(--via-dur-base) var(--via-ease-snap);
+}
+
+.travou:hover {
+  background: var(--via-navy-06);
+}
+
+.travou:active {
+  scale: var(--via-press-scale);
+}
+
+.travou[data-centro] {
+  margin-inline: auto;
+  margin-top: var(--sb-esp-2);
+}
+
+/* ---------- no palco do erro: a oferta, logo abaixo dos botões ---------- */
+
+.bandeja {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-esp-3);
+  width: min(30rem, 100%);
+  margin-top: var(--sb-esp-5);
+  padding: 12px 14px 12px 12px;
+  border-radius: var(--sb-r-card);
+  background: var(--via-surface-elev);
+  box-shadow: var(--sb-sombra-flutuante);
+  text-align: left;
+  /* a rolagem até a oferta para com folga no pé da tela */
+  scroll-margin-bottom: var(--sb-esp-5);
+  animation: linha-entra var(--via-dur-page) var(--via-ease-out) 0.9s both;
+}
+
+.bandejaTexto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.4;
+  color: var(--sb-tinta-2);
+  text-wrap: pretty;
+}
+
+.bandejaTexto b {
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1.3;
+  color: var(--sb-tinta);
+}
+
+/* ---------- de volta ao formulário: a oferta colada no aviso do erro ---------- */
+
+.socorro {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-esp-3);
+  width: 100%;
+  min-height: 52px;
+  /* cola no aviso de cima (o formulário separa os blocos em 20 px) */
+  margin-top: -12px;
+  padding: 8px 14px 8px 12px;
+  border: var(--via-material-control-ring);
+  border-radius: var(--sb-r-item);
+  background: var(--via-material-control-fill);
+  box-shadow: var(--via-material-control-shadow);
+  color: var(--sb-tinta);
+  font: inherit;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  animation: linha-entra var(--via-dur-page) var(--via-ease-out) 0.4s both;
+  transition:
+    box-shadow var(--via-dur-base) var(--via-ease-snap),
+    translate var(--via-dur-base) var(--via-ease-snap),
+    scale var(--via-dur-base) var(--via-ease-snap);
+}
+
+.socorro:hover {
+  translate: 0 -1px;
+  box-shadow: var(--via-material-control-lift);
+}
+
+.socorro:active {
+  translate: none;
+  scale: var(--via-press-scale);
+  transition-duration: var(--via-dur-press);
+}
+
+.socorroTexto {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--sb-peso-forte);
+  text-wrap: pretty;
+}
+
+.socorroAcao {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  font-weight: var(--sb-peso-medio);
+  color: var(--sb-tinta-2);
+  white-space: nowrap;
+}
+
+@keyframes linha-entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 599px) {
+  .bandeja {
+    flex-wrap: wrap;
+    row-gap: var(--sb-esp-3);
+  }
+
+  .bandejaTexto {
+    flex-basis: calc(100% - 40px - var(--sb-esp-3));
+  }
+
+  /* o botão compacto da VIA tem 36 px: no toque são 44 (classe dobrada, para vencer a peça) */
+  .bandeja.bandeja > button {
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .socorro {
+    flex-wrap: wrap;
+  }
+
+  .socorroTexto {
+    flex-basis: calc(100% - 28px - var(--sb-esp-3));
+  }
+
+  .socorroAcao {
+    margin-left: calc(28px + var(--sb-esp-3));
+  }
+
+  /* no rodapé do formulário a pergunta ocupa a linha: o Conectar fica embaixo, inteiro */
+  .travou:not([data-centro]) {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chamada,
+  .bandeja,
+  .socorro {
+    animation: none;
+  }
+
+  .chamada,
+  .travou,
+  .socorro,
+  .chamadaSeta {
+    transition-duration: 1ms;
+  }
+}

@@ -1,0 +1,255 @@
+/* ============================================
+   <Button> · Viver de IA Design System · premium
+   ============================================ */
+.via-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: var(--via-radius-pill);
+  font-family: var(--via-font);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: -0.008em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background var(--via-dur-quick) var(--via-ease-snap),
+    border-color var(--via-dur-quick) var(--via-ease-snap),
+    color var(--via-dur-quick) var(--via-ease-snap),
+    transform var(--via-dur-base) var(--via-ease-snap),
+    box-shadow var(--via-dur-base) var(--via-ease-snap),
+    filter var(--via-dur-base) var(--via-ease-snap);
+}
+
+/* Reflexo que segue o ponteiro (substitui a varredura de brilho que animava
+   `left` a cada hover) · ::before vem de _shared/material.css, só
+   transform + opacity. Aqui o tamanho da mancha e, nos preenchimentos
+   escuros com rótulo branco, a luz contida (--via-specular-on-fill): a
+   de vidro (0.55) acinzentava o fundo e o rótulo caía pra 2,6:1. */
+.via-btn {
+  --via-spec-size: 140px;
+}
+.via-btn--primary,
+.via-btn--accent,
+.via-btn--destructive {
+  --via-spec-light: var(--via-specular-on-fill);
+}
+
+.via-btn:disabled,
+.via-btn--loading {
+  cursor: not-allowed;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.via-btn--full { width: 100%; }
+
+.via-btn__label {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.via-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Sizes ===== */
+.via-btn--sm {
+  padding: 7px var(--via-space-3_5);
+  font-size: var(--via-fs-xs);
+}
+
+.via-btn--md {
+  padding: var(--via-space-2_5) var(--via-space-4_5);
+  font-size: var(--via-fs-caption);
+}
+
+.via-btn--lg {
+  padding: 13px var(--via-space-6);
+  font-size: var(--via-fs-sm);
+}
+
+/* ===== Variants ===== */
+
+/* Primary · navy fill com glow + shine */
+.via-btn--primary {
+  background: linear-gradient(180deg, var(--via-navy), var(--via-navy-deep));
+  border-color: var(--via-navy);
+  color: var(--via-white);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.10) inset,
+    0 8px 18px -6px var(--via-shadow-ink-40);
+}
+
+.via-btn--primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.10) inset,
+    0 14px 28px -8px var(--via-shadow-ink-60),
+    0 4px 12px -4px var(--via-shadow-ink-30);
+  filter: brightness(1.06);
+}
+
+.via-btn--primary:active:not(:disabled) {
+  box-shadow:
+    0 2px 6px -2px var(--via-shadow-ink-40) inset,
+    0 4px 10px -6px var(--via-shadow-ink-40);
+}
+
+/* Primary no escuro · invertido (branco com texto navy) — navy sobre o palco escuro sumia (1,03:1).
+   Fundo claro e rótulo navy: a luz pode ser branca cheia — acende a metade
+   de baixo do gradiente sem tocar no contraste (o contido sumia no branco). */
+[data-theme="dark"] .via-btn--primary {
+  --via-spec-light: radial-gradient(closest-side, var(--via-white), transparent);
+  background: linear-gradient(180deg, var(--via-white), #E6ECF4);
+  border-color: rgba(255, 255, 255, 0.9);
+  color: var(--via-navy);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 -1px 0 rgba(10, 31, 59, 0.08) inset,
+    0 8px 18px -6px var(--via-shadow-ink-40);
+}
+
+/* Secondary · material CONTROL do vidro líquido · adapta no escuro (antes:
+   laje branca fixa no tema escuro) · aro especular no ::after (material.css) */
+.via-btn--secondary {
+  --via-rim: var(--via-material-control-rim);
+  background: var(--via-material-control-fill);
+  -webkit-backdrop-filter: var(--via-material-control-blur);
+  backdrop-filter: var(--via-material-control-blur);
+  border: var(--via-material-control-ring);
+  color: var(--via-text-primary);
+  box-shadow: var(--via-material-control-shadow);
+}
+
+.via-btn--secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--via-material-control-lift);
+}
+
+.via-btn--secondary:active:not(:disabled) {
+  box-shadow:
+    0 1px 3px var(--via-shadow-ink-14) inset,
+    0 0 0 0.5px var(--via-shadow-ink-14);
+}
+
+/* Ghost · transparente · ganha glass sutil no hover */
+.via-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--via-ink-2);
+}
+
+.via-btn--ghost:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--via-navy-06), var(--via-navy-03));
+  -webkit-backdrop-filter: var(--via-material-control-blur);
+  backdrop-filter: var(--via-material-control-blur);
+  color: var(--via-text-primary);
+}
+
+/* Destructive · coral */
+.via-btn--destructive {
+  background: transparent;
+  border-color: rgba(184, 92, 92, 0.34);
+  color: var(--via-coral-dark);
+}
+
+.via-btn--destructive:hover:not(:disabled) {
+  /* coral-deep chapado (5,9:1 com o branco) · o gradiente partia do coral
+     (4,4:1) e não sobrava folga nenhuma pro reflexo embaixo do rótulo */
+  background: var(--via-coral-deep);
+  border-color: transparent;
+  color: var(--via-white);
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 12px 24px -6px rgba(184, 92, 92, 0.48);
+}
+
+.via-btn--destructive:active:not(:disabled) {
+  box-shadow:
+    0 2px 6px -2px rgba(184, 92, 92, 0.40) inset;
+}
+
+/* Accent · navy intensificado · o CTA mais premium · USAR COM PARCIMÔNIA.
+   Navy profundo (3 stops) + brilho radial superior (vidro abaulado) + glow forte.
+   Distinto do primary pela profundidade e pelo sheen. Texto branco (~15:1). */
+.via-btn--accent {
+  background:
+    radial-gradient(125% 130% at 50% -28%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 56%),
+    linear-gradient(180deg, var(--via-navy) 0%, var(--via-navy-deep) 56%, var(--via-navy-darker) 100%);
+  border-color: var(--via-navy-deep);
+  color: var(--via-white);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.30) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.28) inset,
+    0 10px 26px -6px var(--via-shadow-ink-60),
+    0 2px 8px -2px var(--via-shadow-ink-40);
+}
+
+.via-btn--accent:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.40) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.28) inset,
+    0 18px 38px -8px var(--via-shadow-ink-60),
+    0 6px 16px -4px var(--via-shadow-ink-40);
+}
+
+.via-btn--accent:active:not(:disabled) {
+  box-shadow:
+    0 2px 8px -2px rgba(0, 0, 0, 0.40) inset,
+    0 4px 12px -6px var(--via-shadow-ink-60);
+}
+
+/* Press state · sutil afundar · resposta instantânea (retorno segue a base).
+   Depois dos variants: o transform do press vence o translateY(-1px) do hover */
+.via-btn:active:not(:disabled) {
+  transform: translateY(0) scale(var(--via-press-scale));
+  transition-duration: var(--via-dur-press);
+}
+
+/* ===== Loading spinner ===== */
+.via-btn__spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: via-btn-spin .8s linear infinite;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes via-btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+.via-btn--loading .via-btn__label {
+  opacity: 0.7;
+}
+
+/* Foco · o anel global de tokens.css (outline segue a pílula e não apaga a
+   sombra do botão, como fazia o anel de box-shadow) */
+
+@media (prefers-reduced-motion: reduce) {
+  .via-btn { transition: none !important; }
+}
+
+/* Tap target AA · só em ponteiro grosso (touch), não infla desktop */
+@media (pointer: coarse) {
+  .via-btn { min-height: 44px; }
+}

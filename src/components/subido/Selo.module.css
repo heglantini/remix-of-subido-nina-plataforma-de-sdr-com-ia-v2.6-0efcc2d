@@ -1,0 +1,25 @@
+/* O selo é a Pill da VIA (via-pill). Aqui ficam a altura mínima e a variante de fato. */
+.selo.selo {
+  gap: var(--sb-esp-1);
+  min-height: 26px;
+  padding-block: 3px;
+}
+
+.selo.selo[data-compacto] {
+  min-height: 22px;
+  padding: 2px var(--sb-esp-2);
+}
+
+/* Fato: atributo do item, não categoria. Só o contorno, com a tinta de apoio. */
+.selo.selo[data-variante='fato'] {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  color: var(--sb-tinta-2);
+}
+
+.icone {
+  display: inline-grid;
+  place-items: center;
+}

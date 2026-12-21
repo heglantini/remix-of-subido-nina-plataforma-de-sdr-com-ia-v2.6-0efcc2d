@@ -1,0 +1,242 @@
+/* ============================================
+   <MultiSelect> · seletor múltiplo com chips
+   ============================================ */
+.via-ms {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--via-space-1_5);
+  font-family: var(--via-font, 'Geist', system-ui, sans-serif);
+  min-width: 220px;
+}
+
+.via-ms__label {
+  font-size: var(--via-fs-label);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: -0.004em;
+  color: var(--via-ink-2, #5E6B82);
+}
+
+.via-ms__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-space-2_5);
+  width: 100%;
+  padding: var(--via-space-1_5) var(--via-space-2_5) var(--via-space-1_5) var(--via-space-3);
+  background: var(--via-material-control-fill);
+  -webkit-backdrop-filter: var(--via-material-control-blur);
+  backdrop-filter: var(--via-material-control-blur);
+  border: 1px solid var(--via-border, #D0D5DD);
+  border-radius: var(--via-radius-sm);
+  color: var(--via-text-primary);
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  min-height: 36px;
+  /* era um <button>: herda as métricas dele (o combobox de verdade é o
+     .via-ms__combobox que cobre a caixa — os chips com "remover" ficam fora) */
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  font-size: var(--via-fs-caption);
+  line-height: normal;
+  transition:
+    border-color var(--via-dur-quick) var(--via-ease-snap),
+    background var(--via-dur-quick) var(--via-ease-snap),
+    box-shadow var(--via-dur-base) var(--via-ease-snap),
+    transform var(--via-dur-base) var(--via-ease-snap);
+  box-shadow:
+    0 1px 0 var(--via-edge-hi) inset,
+    0 1px 2px var(--via-shadow-ink-03);
+}
+
+.via-ms:not(.is-disabled) .via-ms__trigger:active {
+  transform: scale(var(--via-press-scale));
+  transition-duration: var(--via-dur-press);
+}
+
+.via-ms--sm .via-ms__trigger { padding: var(--via-space-1) var(--via-space-2) var(--via-space-1) var(--via-space-2_5); min-height: 30px; }
+
+.via-ms:not(.is-disabled) .via-ms__trigger:hover {
+  border-color: var(--via-navy-22);
+}
+
+.via-ms__trigger.is-open {
+  border-color: var(--via-navy);
+  background: var(--via-material-control-fill);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 0 0 3px var(--via-navy-10),
+    0 6px 14px -8px var(--via-shadow-ink-14);
+}
+
+/* Botão role=combobox · cobre a caixa inteira (clique em qualquer ponto abre) */
+.via-ms__combobox {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  color: inherit;
+  font: inherit;
+  cursor: inherit;
+}
+
+.via-ms__combobox:focus-visible {
+  outline: var(--via-focus-width) solid var(--via-focus-color);
+  outline-offset: var(--via-focus-offset);
+}
+
+.via-ms__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--via-space-1);
+  flex: 1;
+}
+
+.via-ms__placeholder {
+  color: var(--via-ink-3, #6B7891);
+  font-weight: var(--via-fw-regular);
+  padding: var(--via-space-1) 0;
+}
+
+.via-ms__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-space-0_5);
+  padding: var(--via-space-0_5) 3px var(--via-space-0_5) var(--via-space-2);
+  font-size: var(--via-fs-label);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: -0.004em;
+  color: var(--via-text-primary);
+  background: linear-gradient(180deg, var(--via-navy-08), var(--via-navy-04));
+  border: 1px solid var(--via-navy-14);
+  border-radius: var(--via-radius-pill);
+}
+
+.via-ms__chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--via-radius-pill);
+  background: transparent;
+  border: none;
+  color: var(--via-text-primary);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity var(--via-dur-quick) var(--via-ease-snap), background var(--via-dur-quick) var(--via-ease-snap);
+  /* acima do combobox que cobre a caixa */
+  position: relative;
+  z-index: 1;
+}
+.via-ms__chip-remove:hover { opacity: 1; background: var(--via-navy-12); }
+
+.via-ms__chev {
+  color: var(--via-ink-2, #5E6B82);
+  flex-shrink: 0;
+  transition: transform var(--via-dur-base) var(--via-ease-enter), color var(--via-dur-quick) var(--via-ease-snap);
+}
+.via-ms__trigger.is-open .via-ms__chev { color: var(--via-text-primary); }
+
+.via-ms.has-error .via-ms__trigger { border-color: rgba(184, 92, 92, 0.40); }
+
+.via-ms.is-disabled .via-ms__trigger {
+  background: var(--via-gray-100, #F0F2F5);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.via-ms__list {
+  --via-rim: var(--via-material-thick-rim);
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: var(--via-z-dropdown, 1100);
+  margin: 0;
+  padding: var(--via-space-1);
+  list-style: none;
+  background: var(--via-material-thick-fill);
+  -webkit-backdrop-filter: var(--via-material-thick-blur);
+  backdrop-filter: var(--via-material-thick-blur);
+  border: var(--via-material-thick-ring);
+  border-radius: var(--via-radius-sm);
+  box-shadow: var(--via-material-thick-shadow);
+  max-height: 280px;
+  overflow-y: auto;
+  /* Entra em quick, sai em press · escala nasce no trigger (transform-origin
+     posto pela camada de overlay, acompanha o flip) */
+  transition:
+    opacity var(--via-dur-quick) var(--via-ease-enter),
+    scale var(--via-dur-quick) var(--via-ease-enter);
+}
+
+@starting-style {
+  .via-ms__list { opacity: 0; scale: var(--via-enter-scale); }
+}
+
+/* Saída: um degrau mais curta, acelerando; reabrir no meio reverte */
+.via-ms__list[data-state='closed'] {
+  opacity: 0;
+  scale: var(--via-enter-scale);
+  transition-duration: var(--via-dur-press);
+  transition-timing-function: var(--via-ease-exit);
+}
+
+.via-ms__option {
+  display: flex;
+  align-items: center;
+  gap: var(--via-space-2_5);
+  padding: 7px var(--via-space-2);
+  border-radius: var(--via-radius-xs);
+  font-size: var(--via-fs-caption);
+  font-weight: var(--via-fw-medium);
+  letter-spacing: -0.006em;
+  color: var(--via-text-primary);
+  cursor: pointer;
+  transition: background var(--via-dur-quick) var(--via-ease-snap);
+}
+.via-ms__option:hover:not(.is-disabled) { background: var(--via-navy-06); }
+.via-ms__option.is-active:not(.is-disabled) { background: var(--via-navy-06); }
+.via-ms__option.is-selected { background: var(--via-navy-04); }
+.via-ms__option.is-selected.is-active:not(.is-disabled) { background: var(--via-navy-08); }
+.via-ms__option.is-disabled { color: var(--via-ink-3, #6B7891); cursor: not-allowed; opacity: 0.6; }
+
+.via-ms__option-check {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--via-surface);
+  border: 1.5px solid var(--via-border, #D0D5DD);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--via-dur-quick) var(--via-ease-snap), border-color var(--via-dur-quick) var(--via-ease-snap);
+}
+.via-ms__option.is-selected .via-ms__option-check {
+  background: linear-gradient(180deg, var(--via-navy), var(--via-navy-deep));
+  border-color: var(--via-navy, #0A1F3B);
+  color: var(--via-white);
+}
+
+.via-ms__hint {
+  margin: 0;
+  font-size: var(--via-fs-label);
+  color: var(--via-ink-3, #6B7891);
+  letter-spacing: -0.004em;
+  line-height: 1.4;
+}
+.via-ms__hint.is-error { color: var(--via-coral-dark, #8C2C2C); }
+.via-ms__count { font-family: var(--via-font-mono, monospace); }
+
+@media (prefers-reduced-motion: reduce) {
+  /* a lista (data-state) fica fora: em reduced-motion ela troca escala por
+     crossfade sozinha (tokens de distância zeram) */
+  .via-ms__chev, .via-ms__trigger, .via-ms__option { transition: none !important; animation: none !important; }
+}

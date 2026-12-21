@@ -1,0 +1,57 @@
+/* =============================================================================
+   A página da versão final: a grade e as medidas da D (Topo.module.css, .dvd-raiz) e, aqui, o que o
+   funil da B precisa na raiz.
+
+   A dobra 1 em 1440 × 900 (área visível de ~820 px abaixo do topo de 76 px), a conta da D:
+     herói 80 · gap 20 · fileira 2 (284: o "Precisa de você" e o Contexto com 132 cada, o anel e a
+     Saúde) · gap 20 · fileira 3 (132) · gap 20 = 556
+     → o cartão do funil começa em ~556; o título, os nomes e os números vão até ~140 px dele, e o
+       começo das barras espia nos últimos ~100 px da tela.
+   ============================================================================= */
+
+.raiz {
+  /* Um código só para as partes de cada etapa, na página toda (o funil, o Fluxo dos capítulos, as
+     barras dos que saíram e todas as legendas): avançaram na tinta de dado (--sb-azul); ainda estão no
+     azul-aço claro (--dvb-ainda); perdidos no cinza sólido (--dvb-perdido, 3:1 contra a superfície);
+     sem resposta na hachura (--dvb-hachura: o fio diagonal a cada 5 px, na tinta dos perdidos). */
+  --dvb-ainda: color-mix(in srgb, var(--via-chart-3) 50%, var(--sb-branco));
+  --dvb-perdido: var(--sb-borda-campo);
+  --dvb-hachura: repeating-linear-gradient(
+    135deg,
+    var(--sb-borda-campo) 0 1px,
+    transparent 1px calc(5px * 0.7071)
+  );
+  /* A Nina é a tinta de dado cheia; a equipe, o azul-aço em listras (o segundo canal, além do tom). */
+  --dvb-equipe: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--via-chart-3) 80%, var(--sb-branco)) 0 2px,
+    color-mix(in srgb, var(--via-chart-3) 42%, var(--sb-branco)) 2px 4px
+  );
+  /* As etapas no anel de agora, da mais fraca à mais forte: a rampa de dado da VIA. O Ganho é o passo
+     mais forte (a VIA não dá cor a categoria: o verde é só de status). */
+  --dvb-etapa-1: color-mix(in srgb, var(--via-chart-5) 60%, var(--via-chart-4));
+  --dvb-etapa-2: var(--via-chart-4);
+  --dvb-etapa-3: var(--via-chart-3);
+  --dvb-etapa-4: var(--via-chart-2);
+  --dvb-ganho: var(--via-chart-1);
+  /* As dicas de dentro dos cartões de vidro: o material espesso com um fundo sólido por baixo (o desfoque
+     não alcança o que está fora do cartão, e o texto de trás atravessava). A sombra é a do balão da VIA
+     (o fio de 1 px, a luz do topo e o assento curto). */
+  --dvb-fundo-dica: var(--via-material-thick-fill), var(--via-surface-elev);
+  --dvb-sombra-dica:
+    0 0 0 1px var(--via-border-soft), inset 0 1px 0 var(--via-edge-hi),
+    0 8px 18px -6px var(--via-shadow-ink-30), 0 2px 6px -2px var(--via-shadow-ink-14);
+  /* nada da página alarga o documento (o celular em 390 px nunca rola para o lado) */
+  max-width: 100%;
+}
+
+/* No escuro a rampa da VIA corre ao contrário (chart-1 é o passo mais apagado): a etapa mais fraca
+   continua a mais perto do fundo, e quem ainda está se afasta do cinza dos perdidos. */
+:global(:root[data-theme='dark']) .raiz {
+  --dvb-ainda: color-mix(in srgb, var(--via-chart-1) 55%, var(--sb-branco));
+  --dvb-etapa-1: color-mix(in srgb, var(--via-chart-1) 50%, var(--sb-branco));
+  --dvb-etapa-2: color-mix(in srgb, var(--via-chart-1) 85%, var(--sb-branco));
+  --dvb-etapa-3: var(--via-chart-2);
+  --dvb-etapa-4: var(--via-chart-4);
+  --dvb-ganho: var(--via-text-primary);
+}

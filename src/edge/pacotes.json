@@ -1,0 +1,54 @@
+{
+  "aviso": "Gerado por npm run edge:gerar (scripts/edge/gerar.mjs). Não edite à mão.",
+  "esbuild": "0.25.12",
+  "funcoes": {
+    "nina-ligacoes": {
+      "versao": "06b0d8abb53c7b6b2ec7c6fb990075fd98cab70a0479c37ee37f6b82f811c9b0",
+      "index.ts": {
+        "bytes": 58,
+        "sha256": "8a8e91e7854fd8365fc578e1c06f3d4d87dbcd7f049d82edcd2bb1da333b0dc4"
+      },
+      "pacote.js": {
+        "bytes": 430541,
+        "sha256": "254434b2cd7ebe5af81fd8efc4ebfbcf819d444bc0bb66a69cd733702d71ceee"
+      },
+      "nativos": [
+        "node:async_hooks",
+        "node:crypto",
+        "node:process"
+      ]
+    },
+    "nina-whatsapp": {
+      "versao": "4ed2a3eb7bc643613a3277df5a1adea90e3a35f383c028be37a6436ba029812d",
+      "index.ts": {
+        "bytes": 58,
+        "sha256": "8a8e91e7854fd8365fc578e1c06f3d4d87dbcd7f049d82edcd2bb1da333b0dc4"
+      },
+      "pacote.js": {
+        "bytes": 299920,
+        "sha256": "c776bbff1bd648af0abd05e153c7b2a4680f05730b2253fd3887995d21ce7053"
+      },
+      "nativos": [
+        "node:async_hooks",
+        "node:process"
+      ]
+    },
+    "nina-worker": {
+      "versao": "1d3f40c90a38f1546e008bd9fa9f801711acefe18357b2f611afa6630b318a44",
+      "index.ts": {
+        "bytes": 58,
+        "sha256": "8a8e91e7854fd8365fc578e1c06f3d4d87dbcd7f049d82edcd2bb1da333b0dc4"
+      },
+      "pacote.js": {
+        "bytes": 1546129,
+        "sha256": "f5919ace897ca6fe903326e336f04f86510ce33b4a36a8be12c6240b19aad7a8"
+      },
+      "nativos": [
+        "node:async_hooks",
+        "node:buffer",
+        "node:crypto",
+        "node:process"
+      ]
+    }
+  }
+}

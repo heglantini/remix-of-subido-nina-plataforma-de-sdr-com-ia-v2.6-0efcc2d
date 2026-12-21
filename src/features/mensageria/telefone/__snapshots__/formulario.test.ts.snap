@@ -1,0 +1,46 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`validarFormulario > SIP genérico com ACL e com digest: os corpos da importação 1`] = `
+{
+  "inbound_trunk_config": {
+    "allowed_addresses": [
+      "200.1.2.3",
+      "200.1.2.0/24",
+    ],
+    "media_encryption": "required",
+  },
+  "label": "Nina (telefone) 11111111-0000-4000-8000-000000000001",
+  "outbound_trunk_config": {
+    "address": "sip.operadora.com.br",
+    "media_encryption": "required",
+    "transport": "tls",
+  },
+  "phone_number": "+551133334444",
+  "provider": "sip_trunk",
+}
+`;
+
+exports[`validarFormulario > SIP genérico com ACL e com digest: os corpos da importação 2`] = `
+{
+  "inbound_trunk_config": {
+    "credentials": {
+      "password": "senha-secreta-9",
+      "username": "entrada",
+    },
+    "media_encryption": "required",
+  },
+  "label": "Nina (telefone) 11111111-0000-4000-8000-000000000001",
+  "outbound_trunk_config": {
+    "address": "sip.operadora.com.br",
+    "credentials": {
+      "password": "senha-secreta-9",
+      "username": "saida",
+    },
+    "custom_from_domain": "operadora.com.br",
+    "media_encryption": "required",
+    "transport": "tls",
+  },
+  "phone_number": "+551133334444",
+  "provider": "sip_trunk",
+}
+`;

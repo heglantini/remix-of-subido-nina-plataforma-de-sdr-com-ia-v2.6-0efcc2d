@@ -1,0 +1,54 @@
+.avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-family: var(--sb-fonte);
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-forte);
+  line-height: 1;
+  letter-spacing: var(--sb-ls-sigla);
+  user-select: none;
+}
+
+.avatar[data-tamanho='p'] {
+  width: 32px;
+  height: 32px;
+  font-size: var(--sb-fs-meta);
+}
+
+.avatar[data-tamanho='g'] {
+  width: var(--sb-controle);
+  height: var(--sb-controle);
+}
+
+/* Iniciais no neutro; o tom "navy" é o orbe da VIA (navy nos dois temas, com o fio que separa no escuro). */
+.avatar[data-tom='azul'] {
+  background: var(--sb-azul-claro);
+  color: var(--sb-tinta);
+}
+
+.avatar[data-tom='navy'] {
+  background:
+    radial-gradient(circle at 32% 22%, color-mix(in srgb, var(--via-white) 30%, transparent), transparent 54%),
+    linear-gradient(150deg, var(--via-navy) 0%, var(--via-navy-deep) 100%);
+  box-shadow:
+    inset 0 1.5px 0 var(--via-edge-hi),
+    0 0 0 1.5px var(--via-surface),
+    0 5px 12px -4px var(--via-shadow-ink-20);
+  color: var(--via-white);
+}
+
+.avatar[data-tom='neutro'] {
+  background: var(--sb-canvas);
+  color: var(--sb-tinta-2);
+}
+
+.foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

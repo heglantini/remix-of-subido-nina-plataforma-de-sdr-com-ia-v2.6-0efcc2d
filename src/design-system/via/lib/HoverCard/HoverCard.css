@@ -1,0 +1,98 @@
+/* ============================================
+   <HoverCard> · floating card on hover · liquid glass
+   ============================================ */
+.via-hovercard-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Transparent to layout — the trigger renders exactly as if unwrapped. */
+.via-hovercard__trigger {
+  display: contents;
+}
+
+.via-hovercard {
+  --via-rim: var(--via-material-thick-rim);
+  position: absolute;
+  z-index: var(--via-z-popover, 1100);
+  min-width: 240px;
+  max-width: 320px;
+  background: var(--via-material-thick-fill);
+  -webkit-backdrop-filter: var(--via-material-thick-blur);
+  backdrop-filter: var(--via-material-thick-blur);
+  border: var(--via-material-thick-ring);
+  border-radius: var(--via-radius-lg, 14px);
+  box-shadow: var(--via-material-thick-shadow);
+  /* Entra em quick, sai em press · só opacity + scale (propriedade própria,
+     compõe com o translate estático de cada placement) */
+  transition:
+    opacity var(--via-dur-quick) var(--via-ease-enter),
+    scale var(--via-dur-quick) var(--via-ease-enter);
+  isolation: isolate;
+}
+
+.via-hovercard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px 180px at 0% 0%, var(--via-navy-04), transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.via-hovercard__body {
+  padding: var(--via-space-3_5) var(--via-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--via-space-2);
+  font-family: var(--via-font, 'Geist', system-ui, sans-serif);
+}
+
+/* --- Sides ---
+   Origem espacial (WWDC): transform-origin aponta pro trigger — o scale
+   nasce dele (a camada de overlay troca pelo centro real e acompanha o
+   flip). `scale` é propriedade própria: compõe com o translate estático. */
+.via-hovercard--bottom {
+  top: calc(100% + 8px);
+  transform-origin: top center;
+}
+.via-hovercard--top {
+  bottom: calc(100% + 8px);
+  transform-origin: bottom center;
+}
+.via-hovercard--left {
+  right: calc(100% + 8px); top: 50%; transform: translateY(-50%);
+  transform-origin: right center;
+}
+.via-hovercard--right {
+  left: calc(100% + 8px); top: 50%; transform: translateY(-50%);
+  transform-origin: left center;
+}
+
+/* Cross-axis alignment */
+.via-hovercard--bottom.via-hovercard--align-start,
+.via-hovercard--top.via-hovercard--align-start    { left: 0; }
+.via-hovercard--bottom.via-hovercard--align-center,
+.via-hovercard--top.via-hovercard--align-center   { left: 50%; transform: translateX(-50%); }
+.via-hovercard--bottom.via-hovercard--align-end,
+.via-hovercard--top.via-hovercard--align-end      { right: 0; }
+
+.via-hovercard--bottom.via-hovercard--align-start { transform-origin: top left; }
+.via-hovercard--bottom.via-hovercard--align-end   { transform-origin: top right; }
+.via-hovercard--top.via-hovercard--align-start    { transform-origin: bottom left; }
+.via-hovercard--top.via-hovercard--align-end      { transform-origin: bottom right; }
+
+@starting-style {
+  .via-hovercard { opacity: 0; scale: var(--via-enter-scale); }
+}
+
+/* Saída: um degrau mais curta, acelerando; voltar o mouse no meio reverte */
+.via-hovercard[data-state='closed'] {
+  opacity: 0;
+  scale: var(--via-enter-scale);
+  transition-duration: var(--via-dur-press);
+  transition-timing-function: var(--via-ease-exit);
+}
+

@@ -1,0 +1,113 @@
+/* O convite discreto do Dashboard: uma linha, sem pedir atenção. */
+
+.faixa {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-esp-3);
+  margin-bottom: var(--sb-esp-5);
+  padding: var(--sb-esp-2) var(--sb-esp-2) var(--sb-esp-2) var(--sb-esp-3);
+  border-radius: var(--sb-r-pilula);
+  background: var(--via-material-control-fill);
+  box-shadow: var(--sb-sombra-card);
+  width: fit-content;
+  max-width: 100%;
+  animation: la-dash-entra var(--via-dur-page) var(--via-ease-enter) 0.2s both;
+}
+
+.texto {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  line-height: 1.35;
+  color: var(--sb-tinta);
+}
+
+.link,
+.fechar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sb-esp-1);
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--sb-r-pilula);
+  background: transparent;
+  color: var(--sb-tinta);
+  font: inherit;
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-forte);
+  cursor: pointer;
+  transition:
+    background-color var(--app-t-state),
+    scale var(--via-dur-base) var(--via-ease-snap);
+}
+
+.link {
+  padding: 0 var(--sb-esp-3);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.fechar {
+  width: 44px;
+  color: var(--sb-tinta-3);
+}
+
+.link:hover,
+.fechar:hover {
+  background: var(--via-navy-06);
+  color: var(--sb-tinta);
+}
+
+.link:active,
+.fechar:active {
+  scale: var(--via-press-scale);
+}
+
+.link:focus-visible,
+.fechar:focus-visible {
+  outline: none;
+  box-shadow: var(--sb-anel);
+}
+
+@keyframes la-dash-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .faixa {
+    width: auto;
+    border-radius: var(--sb-r-card);
+  }
+
+  .texto {
+    flex: 1;
+  }
+
+  /* no celular o texto do convite já diz: o botão fica só com a seta, com o nome para o leitor de tela */
+  .link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faixa {
+    animation: none;
+  }
+}

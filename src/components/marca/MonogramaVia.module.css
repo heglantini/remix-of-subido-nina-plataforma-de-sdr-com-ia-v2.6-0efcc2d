@@ -1,0 +1,6 @@
+/* Tinta de apoio nos dois temas, acima do contraste de 4,5:1. A classe repetida vence a do BrandLogo no
+   escuro ([data-theme] + classe) em qualquer ordem de carga do CSS. */
+.monograma.monograma.monograma {
+  display: block;
+  color: var(--via-text-soft);
+}

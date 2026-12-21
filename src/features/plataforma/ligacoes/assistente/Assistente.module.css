@@ -1,0 +1,445 @@
+/* O assistente "Configurar ligações": as peças que as três variações usam iguais (o que cada passo
+   faz), o convite da área e o cartão de acrescentar o outro tipo. Só tokens; os dois temas saem
+   deles. As variações (VarianteA, VarianteB e VarianteC) têm o próprio CSS. */
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- o bloco de um passo ---------- */
+
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-4);
+  min-width: 0;
+}
+
+.texto {
+  margin: 0;
+  font-size: var(--sb-fs-corpo);
+  line-height: var(--sb-lh-corpo);
+  color: var(--sb-tinta-2);
+  text-wrap: pretty;
+}
+
+.subtitulo {
+  margin: 0;
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sb-esp-2);
+}
+
+/* o recado de um passo (o que a Meta disse, o que falta): um bloco calmo, sem cor de alarme */
+.nota {
+  margin: 0;
+  padding: var(--sb-esp-3) var(--sb-esp-4);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-azul-nevoa);
+  box-shadow: inset 0 0 0 1px var(--sb-linha);
+  font-size: var(--sb-fs-corpo);
+  line-height: 1.5;
+  color: var(--sb-tinta);
+  text-wrap: pretty;
+}
+
+/* ---------- o ícone do tipo ---------- */
+
+.tipoIcone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--sb-r-item);
+  background: var(--sb-azul-claro);
+  color: var(--sb-tinta);
+}
+
+.tipoIcone[data-tamanho="p"] {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--sb-r-mini);
+}
+
+.tipoIcone[data-tamanho="g"] {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--sb-r-card);
+}
+
+.tipoIcone img {
+  display: block;
+}
+
+/* ---------- deu certo ---------- */
+
+.sucesso {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-esp-3);
+  margin: 0;
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-medio);
+  line-height: 1.4;
+  color: var(--sb-tinta);
+}
+
+.sucessoDisco {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sb-navy);
+  color: var(--sb-tinta-inversa);
+  animation: la-assenta var(--via-dur-panel) var(--sb-ease-mola-leve) both;
+}
+
+/* ---------- a ativação andando ---------- */
+
+.andamento {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-3);
+  padding: var(--sb-esp-4);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-azul-nevoa);
+  box-shadow: inset 0 0 0 1px var(--sb-linha);
+}
+
+.andamentoCab {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-esp-3);
+  margin: 0;
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta);
+}
+
+.andamentoPassos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.andamentoPassos li {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-esp-3);
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.4;
+  color: var(--sb-tinta-3);
+  transition: color var(--app-t-touch);
+}
+
+.andamentoPassos li > span:first-child {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--sb-linha-forte);
+  transition:
+    background-color var(--app-t-touch),
+    box-shadow var(--app-t-touch);
+}
+
+.andamentoPassos li[data-estado="ok"] {
+  color: var(--sb-tinta-2);
+}
+
+.andamentoPassos li[data-estado="ok"] > span:first-child {
+  background: var(--sb-navy);
+  box-shadow: none;
+  color: var(--sb-tinta-inversa);
+}
+
+.andamentoPassos li[data-estado="agora"] {
+  color: var(--sb-tinta);
+  font-weight: var(--sb-peso-medio);
+}
+
+.andamentoPassos li[data-estado="agora"] > span:first-child {
+  box-shadow: inset 0 0 0 5px var(--sb-navy);
+}
+
+/* ---------- formulários curtos (a chave da voz) ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-4);
+  min-width: 0;
+}
+
+.vozOk {
+  gap: var(--sb-esp-3);
+}
+
+.vozOkLinha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sb-esp-2) var(--sb-esp-4);
+}
+
+/* ---------- o resumo ---------- */
+
+.resumo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resumoLinha {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-esp-3);
+  padding: var(--sb-esp-3) var(--sb-esp-4);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-branco);
+  box-shadow: inset 0 0 0 1px var(--sb-linha);
+  text-align: left;
+}
+
+.resumoTexto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.4;
+  color: var(--sb-tinta-2);
+}
+
+.resumoTexto b {
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+  color: var(--sb-tinta);
+}
+
+.resumoEstado {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--sb-linha-forte);
+  color: var(--sb-tinta-3);
+}
+
+/* o estado é do disco e do texto ao lado, sem depender da cor: cheio com o check (feito), o anel com
+   o traço (ficou para depois) e o sinal de "não dá" (indisponível) */
+.resumoLinha[data-estado="feito"] .resumoEstado {
+  background: var(--sb-navy);
+  box-shadow: none;
+  color: var(--sb-tinta-inversa);
+}
+
+.resumoLinha[data-estado="indisponivel"] .resumoEstado {
+  box-shadow: none;
+}
+
+.resumoLinha:not([data-estado="feito"]) {
+  background: var(--sb-azul-nevoa);
+}
+
+.resumoLinha:not([data-estado="feito"]) > :first-child {
+  opacity: 0.7;
+}
+
+/* ---------- o convite (no lugar dos dois cartões, quando nada está ligado) ---------- */
+
+.espera {
+  min-height: 132px;
+}
+
+.convite {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sb-esp-6);
+  padding: var(--sb-esp-6) var(--sb-esp-7);
+  overflow: hidden;
+  border-radius: var(--sb-r-card);
+  /* um brilho leve de navy vindo do canto da arte: a profundidade do cartão, sem cor nova */
+  background:
+    radial-gradient(ellipse 28rem 16rem at 0% 0%, var(--via-navy-05), transparent 70%),
+    var(--sb-branco);
+  box-shadow: var(--sb-sombra-card);
+  animation: la-sobe var(--via-dur-page) var(--via-ease-enter) both;
+}
+
+.conviteArte {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+/* os dois tipos, um por cima da ponta do outro */
+.conviteDupla {
+  display: flex;
+  align-items: center;
+}
+
+.conviteDupla > * {
+  box-shadow:
+    0 0 0 3px var(--sb-branco),
+    0 10px 22px -12px var(--via-shadow-ink-30);
+}
+
+.conviteDupla > :last-child {
+  margin-left: -14px;
+  translate: 0 10px;
+}
+
+.conviteTexto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-1);
+  min-width: 0;
+}
+
+.conviteTexto h2 {
+  margin: 0;
+  font-size: var(--sb-fs-secao);
+  font-weight: var(--sb-peso-forte);
+  line-height: var(--sb-lh-titulo);
+  letter-spacing: var(--sb-ls-secao);
+  color: var(--sb-tinta);
+  text-wrap: balance;
+}
+
+.conviteTexto h2:focus-visible {
+  outline: none;
+}
+
+.conviteTexto p {
+  margin: 0;
+  max-width: 46ch;
+  font-size: var(--sb-fs-corpo);
+  line-height: var(--sb-lh-corpo);
+  color: var(--sb-tinta-2);
+  text-wrap: pretty;
+}
+
+.conviteAcoes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sb-esp-2);
+}
+
+/* a faixa de retomar (o caminho ficou pela metade): o mesmo convite, mais baixo, em cima dos cartões */
+.convite[data-compacto] {
+  gap: var(--sb-esp-5);
+  padding: var(--sb-esp-5) var(--sb-esp-6);
+}
+
+.convite[data-compacto] .conviteTexto h2 {
+  font-size: var(--sb-fs-cartao);
+  line-height: var(--sb-lh-cartao);
+  letter-spacing: 0;
+}
+
+.convite[data-compacto] .conviteTexto p {
+  max-width: 60ch;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.5;
+}
+
+.convite[data-compacto] .conviteDupla > :last-child {
+  margin-left: -10px;
+  translate: 0 8px;
+}
+
+/* ---------- acrescentar o outro tipo (no lugar do cartão dele) ---------- */
+
+.acrescentar {
+  animation: la-sobe var(--via-dur-page) var(--via-ease-enter) both;
+}
+
+.acrescentarTexto {
+  margin: 0;
+}
+
+@keyframes la-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes la-assenta {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .convite {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sb-esp-4) var(--sb-esp-5);
+    padding: var(--sb-esp-5);
+  }
+
+  .conviteAcoes {
+    grid-column: 1 / -1;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 599px) {
+  .acoes > button {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .convite,
+  .acrescentar,
+  .sucessoDisco {
+    animation: none;
+  }
+
+  .andamentoPassos li,
+  .andamentoPassos li > span:first-child {
+    transition: none;
+  }
+}
